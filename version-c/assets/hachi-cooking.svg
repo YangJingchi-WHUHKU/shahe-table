@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-labelledby="title desc">
+  <title id="title">小八在沙河小窝煮饭</title>
+  <desc id="desc">蓝刘海的白色小猫小八系着浅蓝围裙，手拿木饭勺，守着一锅热饭。</desc>
+  <defs>
+    <pattern id="tile" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M52 0H0V52" fill="none" stroke="#b9cfc9" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="window" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcecf0"/>
+      <stop offset="1" stop-color="#fff3cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="430" rx="5" fill="#f8f1de"/>
+  <path d="M0 0H560V265H0Z" fill="url(#tile)" opacity=".62"/>
+  <path d="M0 268H560V430H0Z" fill="#d6b58c"/>
+  <path d="M0 308H560M0 364H560M82 268L44 430M218 268L205 430M358 268L390 430M484 268L540 430" stroke="#b58f67" stroke-width="2" opacity=".45"/>
+  <g stroke="#645043" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 69H187V208H28Z" fill="url(#window)" stroke-width="6"/>
+    <path d="M107 70V207M29 137H186" fill="none" stroke-width="5"/>
+    <path d="M42 182V160H61V182M70 181V145H89V181M121 181V155H142V181M151 181V164H172V181" fill="#c7b7a0" stroke="none"/>
+    <path d="M20 68H197M21 210H196" fill="none" stroke-width="8"/>
+    <path d="M429 0V70" fill="none" stroke-width="5"/>
+    <path d="M395 99Q399 66 429 66Q459 66 464 99Z" fill="#e8bd72" stroke-width="5"/>
+    <path d="M413 101Q429 124 445 101" fill="#fae7a9" stroke="none" opacity=".8"/>
+    <path d="M484 212V118Q484 104 471 104H459" fill="none" stroke-width="5"/>
+    <path d="M440 105H480L469 134H448Z" fill="#a7bfa9" stroke-width="4"/>
+    <path d="M459 100Q434 79 449 58Q469 73 459 100ZM463 96Q472 66 496 70Q494 92 463 96Z" fill="#91ad82" stroke-width="4"/>
+    <path d="M83 253Q163 238 236 251L233 276H84Z" fill="#b78457" stroke-width="6"/>
+    <path d="M100 274L93 352M216 274L225 348" fill="none" stroke-width="8"/>
+    <path d="M378 257Q377 250 389 250H505Q518 250 516 262V359Q516 373 502 373H390Q378 373 378 359Z" fill="#f4eee0" stroke-width="6"/>
+    <path d="M377 290H516" fill="none" stroke-width="4"/>
+    <path d="M400 325Q425 306 451 325Q452 349 426 351Q401 348 400 325Z" fill="#d7e8eb" stroke-width="4"/>
+    <path d="M413 326Q426 316 438 326" fill="none" stroke-width="3"/>
+    <path d="M409 372V389M488 372V389" fill="none" stroke-width="6"/>
+    <path d="M316 296Q291 281 282 310L280 348Q313 357 346 345L350 309Q342 291 316 296Z" fill="#faf9f1" stroke-width="6"/>
+    <path d="M304 306H328M303 321H329" stroke="#99bac6" stroke-width="4"/>
+    <path d="M179 210Q151 183 155 141L155 111Q156 91 171 96L205 122Q246 101 287 119L323 91Q341 82 343 105L340 148Q344 194 317 216Q290 239 242 238Q202 238 179 210Z" fill="#fffdf5" stroke-width="7"/>
+    <path d="M157 143V111Q157 94 173 102L206 126Q246 104 287 122L323 94Q338 86 340 107L339 145Q315 136 304 152Q291 139 277 148Q264 131 247 146Q234 130 218 145Q192 127 174 148Z" fill="#8fb9ce" stroke-width="6"/>
+    <path d="M168 115L177 132M326 111L314 127" fill="none" stroke="#e7c6c1" stroke-width="6"/>
+    <path d="M202 172Q210 181 219 171M273 170Q281 181 290 170" fill="none" stroke-width="5"/>
+    <path d="M241 180Q247 175 253 180Q251 187 247 187Q243 186 241 180ZM247 188V196M247 195Q237 202 231 193M247 195Q257 202 264 192" fill="none" stroke-width="4"/>
+    <path d="M188 188L194 184M195 197L201 191M204 201L210 195M292 190L298 184M299 197L305 191M308 199L313 193" fill="none" stroke="#d5a39c" stroke-width="4"/>
+    <path d="M202 221Q177 232 179 273L188 314Q201 330 248 329Q295 330 314 312L314 263Q314 233 290 221Z" fill="#fffdf5" stroke-width="7"/>
+    <path d="M210 223Q247 245 286 223L299 297Q252 315 198 296Z" fill="#abcad5" stroke-width="5"/>
+    <path d="M210 223Q215 250 243 249Q271 252 286 223" fill="none" stroke-width="4"/>
+    <path d="M203 238Q180 234 164 263M287 235Q312 232 327 257" fill="none" stroke-width="16"/>
+    <path d="M171 261L131 223" fill="none" stroke-width="12"/>
+    <path d="M132 224L103 147" fill="none" stroke="#a4774d" stroke-width="8"/>
+    <path d="M93 120Q107 109 117 122L120 153Q111 167 98 157Z" fill="#c59b6e" stroke-width="5"/>
+    <path d="M311 270Q337 297 365 271" fill="none" stroke="#8fb9ce" stroke-width="12"/>
+    <path d="M383 274Q381 252 400 252H500Q519 252 518 274L506 324Q449 344 394 324Z" fill="#849b9e" stroke-width="6"/>
+    <ellipse cx="449" cy="273" rx="67" ry="20" fill="#fff9dc" stroke-width="6"/>
+    <path d="M376 250L360 240M523 250L540 239" fill="none" stroke-width="7"/>
+    <path d="M411 234Q393 216 410 198M447 232Q429 209 448 186M483 234Q467 215 483 197" fill="none" stroke="#fffdf5" stroke-width="7"/>
+    <path d="M161 351Q238 332 324 351" fill="none" stroke="#a98059" stroke-width="4" opacity=".55"/>
+  </g>
+  <g fill="#76604b" font-family="Kaiti SC, STKaiti, KaiTi, cursive" font-size="17" transform="rotate(-4 407 55)">
+    <text x="343" y="46">今天也要好好吃饭</text>
+    <path d="M342 54Q402 64 472 53" fill="none" stroke="#b7866c" stroke-width="2"/>
+  </g>
+</svg>

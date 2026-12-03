@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img"><defs>
+    <g id="plate">
+      <ellipse cx="80" cy="89" rx="62" ry="10" fill="#728ca3" opacity=".15"/>
+      <ellipse cx="80" cy="78" rx="60" ry="23" fill="#fffaf2" stroke="#cdbba9" stroke-width="2"/>
+      <ellipse cx="80" cy="73" rx="49" ry="19" fill="#e8eef0"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0C-16-13-13-25-3-18C5-13 4-4 0 0Z" fill="#8fae88"/>
+      <path d="M0 0C8-16 20-13 16-3C13 4 5 3 0 0Z" fill="#6f9475"/>
+    </g>
+    <g id="carrot">
+      <path d="M0 0C5-5 12-4 13 2C14 8 8 12 2 9C-2 7-3 3 0 0Z" fill="#e8a16f"/>
+    </g>
+    <g id="tomato">
+      <path d="M0 4C0-3 8-7 15-4C22-1 22 8 16 12C10 17 1 12 0 4Z" fill="#dc7f70"/>
+      <path d="M8-4L9-9M8-5L3-7M10-5L15-8" fill="none" stroke="#76957a" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+    <use href="#plate"/>
+    <ellipse cx="81" cy="69" rx="41" ry="12" fill="#a5b88b"/>
+    <g stroke="#6d8e63" stroke-width="6" stroke-linecap="round"><path d="M57 73L67 53M80 75L82 47M101 72L96 54"/></g>
+    <g fill="#73976c" stroke="#567b58" stroke-width="1.5">
+      <circle cx="61" cy="46" r="15"/><circle cx="48" cy="52" r="11"/><circle cx="72" cy="52" r="13"/>
+      <circle cx="86" cy="39" r="16"/><circle cx="75" cy="34" r="11"/><circle cx="99" cy="43" r="12"/>
+      <circle cx="108" cy="56" r="14"/><circle cx="94" cy="57" r="13"/>
+    </g>
+    <g fill="#a7bb91"><circle cx="56" cy="41" r="4"/><circle cx="82" cy="31" r="4"/><circle cx="101" cy="52" r="4"/></g>
+    <g fill="#f4e4c1"><ellipse cx="46" cy="68" rx="5" ry="2" transform="rotate(24 46 68)"/><ellipse cx="113" cy="65" rx="5" ry="2" transform="rotate(-18 113 65)"/><ellipse cx="83" cy="63" rx="4" ry="2"/></g>
+  </svg>

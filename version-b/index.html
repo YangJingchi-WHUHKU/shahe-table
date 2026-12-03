@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3ecdd">
+  <meta name="description" content="沙河晚间食堂：给两个人的晚饭，认真点菜，好好吃饭。">
+  <title>沙河晚间食堂｜今天也好好吃饭</title>
+  <link rel="icon" href="assets/hachi-official.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../shared/menu-data.js" defer></script>
+  <script src="ingredients.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到今晚菜单</a>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M5 3.5h14v17l-2.4-1.5-2.3 1.5-2.3-1.5-2.3 1.5-2.3-1.5L5 20.5z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M7 3v4M17 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M4 10h16c0 5-3 8-8 8s-8-3-8-8ZM8 21h8M8 7c-2-2 2-2 0-4M13 7c-2-2 2-2 0-4M18 7c-2-2 2-2 0-4"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19c.3-4 2.2-6 5.5-6s5.2 2 5.5 6M15 14c3.5-.6 5.2 1 5.5 4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.5h10l4 4v13H5zM14 3.5v5h5M8.5 12h7M8.5 16h5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h4l1.5-3h6l1.5 3h4v12h-17z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.4 1 6.1-5.4-2.9L6.6 20l1-6.1-4.5-4.4 6.2-.9z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 3.5h6L16 6H8l1-2.5ZM6.5 6l1 14h9l1-14M10 10v6M14 10v6"/></symbol>
+    <symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M7 3v7M4.5 3v4.5A2.5 2.5 0 0 0 7 10a2.5 2.5 0 0 0 2.5-2.5V3M7 10v11M16 3c-2 3-2 7 0 9h3V3h-3ZM17.5 12v9"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5.5 9v11h13V9M9.5 20v-6h5v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M19 12a7 7 0 0 0-12-5L4 10M5 12a7 7 0 0 0 12 5l3-3"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="1"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 3-4 5 6"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 10h16l-2 10H6L4 10ZM8 10l4-7 4 7M3 10h18M9 14v3M15 14v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M16 8V3.5H4v13h4M12 12h4M12 16h4"/></symbol>
+    <symbol id="i-stick" viewBox="0 0 24 24"><path d="m9 3 6 1-2 17-6-1L9 3ZM9 7l6 1M8 15l6 1"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="沙河晚间食堂首页">
+      <img src="assets/hachi-official.png" width="54" height="50" alt="小八官方角色照片">
+      <span class="brand-type"><strong>沙河晚间食堂</strong><small>SHAHE SUPPER PRESS</small></span>
+    </a>
+    <nav class="header-nav" aria-label="主要导航">
+      <button class="header-nav-link is-active" type="button" data-go-view="menu">晚间菜单</button>
+      <button class="header-nav-link" type="button" data-go-view="kitchen">厨房小票 <span class="nav-dot" data-order-dot hidden></span></button>
+      <button class="header-nav-link" type="button" data-go-view="memories">吃饭月历</button>
+    </nav>
+    <button class="tonight-button" type="button" data-open-planner aria-label="打开今晚菜单">
+      <svg class="icon"><use href="#i-ticket"/></svg>
+      <span>今晚</span><span class="count-badge" data-draft-count>0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="issue-line"><span>沙河生活晚报 · 晚餐专刊</span><span>NO. 001</span></div>
+        <p class="hero-date" id="today-label">傍晚，到家以后</p>
+        <h1 id="hero-title"><span>沙河</span><span class="title-second">晚间食堂</span></h1>
+        <p class="hero-english">SUPPER FOR TWO, AFTER THE CITY</p>
+        <p class="hero-intro">下班的地铁把人送回沙河，<br>小屋的灯把一日三餐留给我们。<br>今晚不赶时间，点几道想吃的，好好吃饭。</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" data-go-view="menu">看看今晚吃什么<svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="text-button" type="button" data-open-random><svg class="icon"><use href="#i-dice"/></svg>不知道吃什么，抓一桌</button>
+        </div>
+        <div class="handnote" aria-label="手写注记：房子是租来的，晚饭是自己的">
+          <svg viewBox="0 0 50 32" aria-hidden="true"><path d="M2 23c10-15 25-16 40-10M35 6l9 7-9 6"/></svg>
+          <span>房子是租来的，<br>晚饭是自己的。</span>
+        </div>
+      </div>
+
+      <figure class="hero-scene">
+        <div class="scene-tape scene-tape-left" aria-hidden="true"></div>
+        <div class="scene-tape scene-tape-right" aria-hidden="true"></div>
+        <svg viewBox="0 0 760 610" role="img" aria-labelledby="scene-title scene-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="scene-title">沙河出租屋里的晚饭时光</title>
+          <desc id="scene-desc">傍晚的小屋里，窗外是抽象的北京楼宇。暖灯照着木桌、两只杯子和热饭，桌边贴着一张小八的官方角色照片。</desc>
+          <defs>
+            <linearGradient id="dusk-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c5cf"/><stop offset=".63" stop-color="#e8c4a4"/><stop offset="1" stop-color="#ce8870"/></linearGradient>
+            <linearGradient id="lamp-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5cd74" stop-opacity=".48"/><stop offset="1" stop-color="#f5cd74" stop-opacity="0"/></linearGradient>
+            <linearGradient id="wood" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#a8774e"/><stop offset=".5" stop-color="#bc9164"/><stop offset="1" stop-color="#9d6e49"/></linearGradient>
+            <pattern id="gingham" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#f5ead5"/><rect width="17" height="34" fill="#bc6754" opacity=".17"/><rect width="34" height="17" fill="#bc6754" opacity=".17"/><rect width="17" height="17" fill="#a85443" opacity=".17"/></pattern>
+            <pattern id="cloth-grid" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#e8e0cd"/><path d="M0 0H20M0 0V20" stroke="#879078" stroke-width="2" opacity=".45"/></pattern>
+            <filter id="scene-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#39291e" flood-opacity=".18"/></filter>
+          </defs>
+          <path d="M24 27 735 17l10 554-716 17Z" fill="#eee4d0" stroke="#48362b" stroke-width="2" filter="url(#scene-shadow)"/>
+          <path d="M45 51 713 40l5 385-669 8Z" fill="#e6dbc5"/>
+
+          <!-- city window -->
+          <g>
+            <rect x="430" y="99" width="242" height="230" fill="#6c4a35" stroke="#49362b" stroke-width="4"/>
+            <rect x="443" y="112" width="216" height="202" fill="url(#dusk-sky)"/>
+            <circle cx="604" cy="168" r="25" fill="#f3d49a" opacity=".85"/>
+            <path d="M443 245h21v69h-21zM465 218h26v96h-26zM494 239h19v75h-19zM515 198h31v116h-31zM550 227h20v87h-20zM574 180h24v134h-24zM602 216h22v98h-22zM628 234h31v80h-31z" fill="#777875" opacity=".72"/>
+            <path d="M523 198v-25M532 198v-38M585 180v-23" stroke="#666e6d" stroke-width="3"/>
+            <g fill="#f2d28c" opacity=".86"><path d="M473 237h5v7h-5zM484 252h5v7h-5zM523 218h5v7h-5zM535 236h5v7h-5zM582 201h5v7h-5zM582 224h5v7h-5zM610 238h5v7h-5zM639 251h5v7h-5z"/></g>
+            <path d="M551 111v204M442 213h218" stroke="#6c4a35" stroke-width="8"/>
+            <path d="M430 329h242l10 12H420z" fill="#8d6141" stroke="#49362b" stroke-width="3"/>
+            <path d="M417 83h255v29H417z" fill="url(#gingham)" stroke="#7e4b3d" stroke-width="2"/>
+            <path d="M417 112v15l21-5 21 5 21-5 21 5 21-5 21 5 21-5 21 5 21-5 21 5 21-5 24 5v-15Z" fill="url(#gingham)" stroke="#7e4b3d" stroke-width="2"/>
+          </g>
+
+          <!-- wall details -->
+          <g stroke="#654937" stroke-width="2">
+            <rect x="80" y="103" width="136" height="112" fill="#f5eedd" transform="rotate(-3 80 103)"/>
+            <path d="m95 182 30-37 23 22 24-34 29 47" fill="#aab19a" transform="rotate(-3 80 103)"/>
+            <circle cx="116" cy="132" r="13" fill="#d69a69" stroke="none"/>
+            <rect x="253" y="115" width="93" height="126" fill="#f7efdf"/>
+            <path d="M253 151h93M276 115v17M323 115v17"/>
+            <text x="267" y="143" font-family="serif" font-size="14" fill="#a34b39" stroke="none">十二月</text>
+            <text x="273" y="197" font-family="serif" font-size="42" fill="#4c3a2f" stroke="none">晚饭</text>
+            <path d="M267 213h64" stroke-dasharray="3 3"/>
+          </g>
+          <path d="M65 269h310v14H65z" fill="#8b6347" stroke="#543e2e" stroke-width="3"/>
+          <path d="M89 269v45M350 269v45" stroke="#543e2e" stroke-width="5"/>
+          <g transform="translate(98 214)"><path d="M12 55h53l-5-44H17z" fill="#a95843" stroke="#513c2e" stroke-width="2"/><path d="M38 14C1 6 15-20 38 7 25-24 52-25 43 8 61-17 78 4 45 17" fill="#7e8b70" stroke="#4d5e4b" stroke-width="2"/></g>
+          <g transform="translate(290 235)"><path d="M0 34h54l-4-27H5z" fill="#e2d6bf" stroke="#513c2e" stroke-width="2"/><path d="M12 7V0M25 7V-4M38 7V1" stroke="#513c2e" stroke-width="3"/></g>
+
+          <!-- pendant and honey light -->
+          <path d="M328 50v91" stroke="#43352b" stroke-width="4"/>
+          <path d="M292 155q4-45 36-45t38 45z" fill="#a94e3b" stroke="#51372a" stroke-width="3"/>
+          <ellipse cx="329" cy="156" rx="37" ry="9" fill="#f5d492" stroke="#51372a" stroke-width="3"/>
+          <path d="m277 160-85 291h284l-96-291z" fill="url(#lamp-light)"/>
+
+          <!-- table and cloth -->
+          <path d="m35 404 682-12 16 143-704 18z" fill="url(#wood)" stroke="#513a2b" stroke-width="3"/>
+          <path d="m54 431 648-13M48 474l662-17M51 514l654-21" stroke="#7d5438" stroke-width="2" opacity=".45"/>
+          <path d="m125 390 486-7 33 149-526 17z" fill="url(#gingham)" stroke="#8c5242" stroke-width="2"/>
+          <path d="m118 532 3 27 16-8 17 9 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8 17-8 17 8" fill="url(#gingham)" stroke="#8c5242" stroke-width="2"/>
+
+          <!-- dinner plates -->
+          <g stroke="#5c4636" stroke-width="2.5">
+            <ellipse cx="311" cy="427" rx="102" ry="35" fill="#f4eddc"/>
+            <ellipse cx="311" cy="424" rx="78" ry="26" fill="#e2d4b8"/>
+            <path d="M252 420q59-57 120 0-51 39-120 0" fill="#d79954"/>
+            <path d="m267 410 13-10 14 10 16-15 16 13 15-7 16 16" fill="#798567"/>
+            <ellipse cx="491" cy="457" rx="63" ry="25" fill="#f4eddc"/>
+            <ellipse cx="491" cy="453" rx="43" ry="17" fill="#b66948"/>
+            <path d="m461 451 15-10 11 9 10-11 22 14" fill="#edc074"/>
+            <path d="m216 384 153 55M222 378l152 55" stroke="#62422d" stroke-width="4"/>
+            <path d="m468 407 113 51M474 400l113 51" stroke="#62422d" stroke-width="4"/>
+          </g>
+          <!-- two cups -->
+          <g stroke="#5b4332" stroke-width="2.5">
+            <path d="M164 354h57l-5 67q-22 15-45 0z" fill="#a8c6d0"/>
+            <path d="M219 369q29-3 24 19t-25 11" fill="none"/>
+            <ellipse cx="192" cy="354" rx="28" ry="8" fill="#d5e3e5"/>
+            <ellipse cx="192" cy="355" rx="20" ry="5" fill="#75513a" stroke="none"/>
+            <path d="M574 339h53l-2 63q-22 15-44 0z" fill="#e9dfca"/>
+            <path d="M626 353q27-3 22 18t-24 11" fill="none"/>
+            <ellipse cx="601" cy="339" rx="27" ry="8" fill="#f5ecda"/>
+            <ellipse cx="601" cy="340" rx="19" ry="5" fill="#75513a" stroke="none"/>
+          </g>
+          <g class="steam-lines" fill="none" stroke="#f2e7d1" stroke-width="3" stroke-linecap="round"><path d="M177 337c-15-17 15-19 0-40"/><path d="M198 335c-15-17 15-19 0-40"/><path d="M590 321c-15-17 15-19 0-40"/><path d="M610 319c-15-17 15-19 0-40"/></g>
+
+          <g transform="translate(62 343) rotate(-7)"><rect width="107" height="38" fill="#f4ecd9" stroke="#684b37" stroke-width="2"/><text x="13" y="25" font-family="monospace" font-size="15" fill="#9e4d3c">18:30 · 沙河</text></g>
+        </svg>
+        <img class="hero-hachi-photo" src="assets/hachi-official.png" width="730" height="939" alt="穿着蓝色裙子的小八官方原图，淡粉色背景像一张贴在晚报上的角色照片">
+        <figcaption><span>图 / 小屋与小八的今日现场</span><span>两只杯子，一盏灯，一顿刚好的晚饭。</span></figcaption>
+      </figure>
+
+      <aside class="hero-margin-note" aria-label="食堂原则"><span>OUR SMALL RULE</span><p>再晚，也要<br>坐下来吃饭。</p><i></i><small>小八保育版</small></aside>
+    </section>
+
+    <section class="daily-strip" aria-label="今日供应信息">
+      <div><span class="strip-label">TODAY'S SUPPER</span><strong>今日供应 <span id="dish-total">14</span> 道</strong></div>
+      <div><span>8 道家常小菜 · 6 种围炉火锅</span></div>
+      <div><span>下班以后，不赶时间</span></div>
+      <div class="strip-stamp">好好吃饭<br><small>EVERY DAY</small></div>
+    </section>
+
+    <section class="workspace" id="workspace" aria-labelledby="workspace-title">
+      <header class="workspace-heading">
+        <div>
+          <p class="eyebrow" id="view-eyebrow">THE SUPPER MENU · 今晚吃点什么</p>
+          <h2 id="workspace-title">今晚，想吃什么？</h2>
+        </div>
+        <p id="view-description">不用想得太隆重。几道家常菜，两只碗，就是一天里很好的收尾。</p>
+      </header>
+
+      <div class="view-tabs" role="tablist" aria-label="食堂内容">
+        <button id="tab-menu" role="tab" type="button" aria-selected="true" aria-controls="panel-menu" data-view="menu"><svg class="icon"><use href="#i-note"/></svg><span>晚间菜单</span></button>
+        <button id="tab-kitchen" role="tab" type="button" aria-selected="false" aria-controls="panel-kitchen" tabindex="-1" data-view="kitchen"><svg class="icon"><use href="#i-kitchen"/></svg><span>厨房接单台</span><span class="tab-count" data-kitchen-count hidden>0</span></button>
+        <button id="tab-memories" role="tab" type="button" aria-selected="false" aria-controls="panel-memories" tabindex="-1" data-view="memories"><svg class="icon"><use href="#i-calendar"/></svg><span>吃饭月历</span></button>
+      </div>
+
+      <section class="view-panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu">
+        <div class="menu-toolbar">
+          <div class="category-filters" aria-label="菜品分类">
+            <button type="button" class="filter-button is-active" data-filter="全部" aria-pressed="true">全部 14</button>
+            <button type="button" class="filter-button" data-filter="小菜" aria-pressed="false">家常小菜 8</button>
+            <button type="button" class="filter-button" data-filter="火锅" aria-pressed="false">围炉火锅 6</button>
+          </div>
+          <button class="random-button" type="button" data-open-random><svg class="icon"><use href="#i-dice"/></svg>今晚抽签 <span>两道小菜加一种火锅</span></button>
+        </div>
+
+        <div class="menu-layout">
+          <div>
+            <div class="menu-caption"><span id="results-count">14 道候选</span><span>实物菜图 · 小菜与火锅都能自由点</span></div>
+            <div class="dish-grid" id="dish-grid"></div>
+          </div>
+          <aside class="planner-preview" aria-label="今晚已选">
+            <div class="pin" aria-hidden="true"></div>
+            <p class="eyebrow">TONIGHT'S NOTE</p>
+            <h3>今晚的菜单</h3>
+            <div id="planner-preview-list" class="planner-preview-list"></div>
+            <button class="shopping-preview-button" type="button" data-open-shopping><svg class="icon"><use href="#i-basket"/></svg><span><strong>照菜单买齐食材</strong><small data-shopping-preview-meta>先选菜，自动汇总采购单</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="button button-primary button-full" type="button" data-open-planner>写给厨房的小票<svg class="icon"><use href="#i-arrow"/></svg></button>
+            <p class="draft-save-note"><svg class="icon"><use href="#i-check"/></svg>草稿留在这个浏览器，明天打开也在</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view-panel" id="panel-kitchen" role="tabpanel" aria-labelledby="tab-kitchen" hidden>
+        <div class="local-demo-note"><svg class="icon"><use href="#i-home"/></svg><p><strong>同一台设备上的厨房小窗口</strong>订单只保存在这个浏览器，适合点开菜单后，把屏幕递给家里的大厨；不跨设备推送，也不会上传。</p></div>
+        <div class="kitchen-board-heading"><div><span class="status-light"></span><strong>晚间灶上</strong></div><p id="kitchen-status-summary">现在没有等待出餐的小票</p></div>
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+
+      <section class="view-panel" id="panel-memories" role="tabpanel" aria-labelledby="tab-memories" hidden>
+        <div class="memory-layout">
+          <div class="calendar-paper">
+            <div class="calendar-header">
+              <button class="icon-button" type="button" id="previous-month" aria-label="上个月"><svg class="icon"><use href="#i-left"/></svg></button>
+              <div><p class="eyebrow">OUR SUPPER CALENDAR</p><h3 id="calendar-title" aria-live="polite"></h3></div>
+              <button class="icon-button" type="button" id="next-month" aria-label="下个月"><svg class="icon"><use href="#i-right"/></svg></button>
+            </div>
+            <div class="weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="weekend">六</span><span class="weekend">日</span></div>
+            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="吃饭记录月历"></div>
+            <div class="calendar-footer"><span><i class="meal-dot"></i>有饭吃的日子</span><button class="text-button" id="current-month" type="button">回到本月</button></div>
+          </div>
+          <aside class="monthly-letter" id="monthly-summary"></aside>
+        </div>
+        <div class="recent-memories"><div class="section-rule"><h3>最近的饭后小记</h3><span>留一张桌边的照片，留一句那天的话</span></div><div id="recent-memory-list"></div></div>
+      </section>
+    </section>
+
+    <section class="closing-note" aria-label="食堂寄语">
+      <img src="assets/hachi-official.png" width="112" height="105" loading="lazy" alt="粉色背景里的小八官方角色照片">
+      <div><p>沙河晚间食堂 · 仅供两个人与一只馋嘴小猫</p><h2>今天辛苦啦。<br>先吃饭，别的事吃完再说。</h2></div>
+      <button class="button button-outline" type="button" data-go-view="menu">再去看看菜单<svg class="icon"><use href="#i-arrow"/></svg></button>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>SHAHE SUPPER PRESS · EST. AT HOME</span><p>房子是租来的，晚饭是自己的。</p><span>小八敬上</span></footer>
+
+  <button class="mobile-planner" type="button" data-open-planner><svg class="icon"><use href="#i-ticket"/></svg><span>今晚菜单</span><strong data-draft-count>0</strong></button>
+  <noscript><div class="noscript-note">打开 JavaScript 后，就能点菜、抽签并给厨房递小票了。</div></noscript>
+
+  <dialog id="planner-dialog" class="drawer-dialog" aria-labelledby="planner-title">
+    <div class="dialog-paper planner-paper">
+      <header class="dialog-header"><div><p class="eyebrow">ORDER TO THE KITCHEN</p><h2 id="planner-title">写给厨房的小票</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="关闭今晚菜单"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <div class="planner-body">
+        <div id="planner-items" class="planner-items"></div>
+        <button class="shopping-inline-entry" type="button" data-open-shopping><svg class="icon"><use href="#i-basket"/></svg><span><strong>这顿要买什么？</strong><small id="shopping-inline-meta">按 2 人份生成商店购物单</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="planner-settings" id="planner-settings">
+          <div class="setting-row"><label><svg class="icon"><use href="#i-users"/></svg>几个人吃饭</label><div class="stepper"><button type="button" id="fewer-diners" aria-label="减少一人"><svg class="icon"><use href="#i-minus"/></svg></button><output id="diner-count" aria-live="polite">2 人</output><button type="button" id="more-diners" aria-label="增加一人"><svg class="icon"><use href="#i-plus"/></svg></button></div></div>
+          <div class="setting-field"><label for="taste-select">今晚的口味</label><select id="taste-select"><option value="按菜单原味">按菜单原味</option><option value="清淡一点">清淡一点</option><option value="少辣">少辣</option><option value="可以辣一点">可以辣一点</option></select></div>
+          <div class="setting-field"><div class="label-line"><label for="order-note">给大厨留句话 <span>可以不写</span></label><small id="note-count">0 / 120</small></div><textarea id="order-note" maxlength="120" rows="3" placeholder="比如：米饭多一点，汤先不要放香菜……"></textarea></div>
+        </div>
+      </div>
+      <footer class="planner-footer"><div class="planner-total"><span>今晚合计</span><strong id="planner-total">0 道 · 2 人</strong></div><button class="button button-primary button-full" id="submit-order" type="button">递给小厨，生成订单<svg class="icon"><use href="#i-ticket"/></svg></button><p>这只是家里的点菜小票，不需要付款。</p></footer>
+    </div>
+  </dialog>
+
+  <dialog id="random-dialog" class="paper-dialog random-dialog" aria-labelledby="random-title" aria-describedby="random-intro">
+    <div class="dialog-paper">
+      <header class="dialog-header"><div><p class="eyebrow">HACHI'S WOODEN FORTUNE</p><h2 id="random-title">小八抽签，今晚吃哪桌？</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="关闭今晚抽签"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <p class="dialog-intro" id="random-intro"></p>
+      <div class="draw-ceremony" id="draw-ceremony">
+        <div class="draw-ceremony-visual">
+          <figure class="draw-friends-photo"><img src="assets/chiikawa-trio.png" width="2276" height="984" alt="小八、吉伊和乌萨奇穿着小裙子的三人官方合影"><figcaption>今天也有朋友来等开饭</figcaption></figure>
+        <div class="fortune-tube" aria-hidden="true">
+          <span class="tube-stick tube-stick-one"><i>晚</i></span><span class="tube-stick tube-stick-two"><i>饭</i></span><span class="tube-stick tube-stick-three"><i>香</i></span>
+          <svg viewBox="0 0 160 92"><path d="M27 19h106l-12 64H39L27 19Z" fill="#a9794d" stroke="#513829" stroke-width="2.5"/><path d="M24 18q56-12 112 0l-2 12q-54-9-108 0l-2-12Z" fill="#d2ad79" stroke="#513829" stroke-width="2.5"/><path d="M48 35 53 72M72 32l3 43M99 32l-4 43M119 34l-7 40" stroke="#795334" stroke-width="2" opacity=".65"/><path d="M57 50q23-13 46 0v18q-23 13-46 0Z" fill="#eee2c8" stroke="#513829" stroke-width="1.5"/><text x="80" y="65" text-anchor="middle" fill="#a34d3b" font-family="serif" font-size="15">小八</text></svg>
+        </div>
+        </div>
+        <div class="draw-ceremony-copy"><span class="eyebrow">TWO DISHES · ONE HOTPOT</span><p id="draw-status" role="status" aria-live="polite">两根小菜签，一根火锅签。</p><button class="button button-primary" id="start-draw" type="button"><svg class="icon"><use href="#i-stick"/></svg>摇一摇，抽 2 菜 1 锅</button></div>
+      </div>
+      <div id="random-dishes" class="random-dishes" aria-label="抽中的两道小菜和一种火锅"></div>
+      <div class="fortune-note" id="fortune-note" hidden></div>
+      <p class="random-local-note">木签与签语都在本地随机生成，只是今晚的小游戏，不是 AI 推荐或运势预测。</p>
+      <footer class="dialog-actions"><button class="button button-outline" id="reroll-dishes" type="button" disabled><svg class="icon"><use href="#i-refresh"/></svg>重新抽 2 菜 1 锅</button><button class="button button-primary" id="add-random-dishes" type="button" disabled>2 菜 1 锅全加入<svg class="icon"><use href="#i-plus"/></svg></button></footer>
+    </div>
+  </dialog>
+
+  <dialog id="shopping-dialog" class="paper-dialog shopping-dialog" aria-labelledby="shopping-title" aria-describedby="shopping-explain">
+    <div class="dialog-paper">
+      <header class="dialog-header"><div><p class="eyebrow">THE GROCERY RECEIPT</p><h2 id="shopping-title">小八的商店购物单</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="关闭采购清单"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <div class="receipt-meta"><span id="shopping-dish-summary">0 道菜 · 2 人</span><span>BASE / 2 PEOPLE</span></div>
+      <p class="dialog-intro" id="shopping-explain">数字是按 2 人基准随用餐人数换算的采购参考；同分类、同名、同单位的食材已跨菜合并。「适量」请按口味与家中库存取用，不硬凑克数。</p>
+      <div class="shopping-progress"><label for="shopping-progress-bar"><span>采购进度</span><strong id="shopping-progress-text">0 / 0</strong></label><progress id="shopping-progress-bar" value="0" max="0">0 / 0</progress></div>
+      <div id="shopping-groups" class="shopping-groups"></div>
+      <div id="shopping-empty" class="shopping-empty" hidden><img src="assets/hachi-official.png" width="84" height="79" alt=""><h3>购物单还等着一张菜单</h3><p>先选几道今晚想吃的菜，小八再把要买的食材逐项列清。</p></div>
+      <div class="shopping-copy-tools">
+        <p id="shopping-copy-status" role="status" aria-live="polite"></p>
+        <label id="shopping-fallback-label" for="shopping-copy-fallback" hidden>自动复制不可用，请手动复制下面已选中的文字：</label>
+        <textarea id="shopping-copy-fallback" rows="7" readonly hidden></textarea>
+      </div>
+      <footer class="dialog-actions shopping-actions"><button class="button button-outline" id="clear-shopping-checks" type="button" disabled><svg class="icon"><use href="#i-refresh"/></svg>清空勾选</button><button class="button button-primary" id="copy-shopping" type="button" disabled><svg class="icon"><use href="#i-copy"/></svg>复制购物清单</button></footer>
+    </div>
+  </dialog>
+
+  <dialog id="review-dialog" class="paper-dialog review-dialog" aria-labelledby="review-title">
+    <div class="dialog-paper">
+      <header class="dialog-header"><div><p class="eyebrow">AFTER SUPPER NOTES</p><h2 id="review-title">出餐啦，记得这顿饭</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="关闭餐后小记"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <div class="supper-celebration" id="supper-celebration" aria-hidden="true" hidden>
+        <div class="celebration-ribbons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <img class="supper-hachi" src="assets/hachi-official.png" width="730" height="939" alt="">
+        <svg class="supper-bowl" viewBox="0 0 190 130">
+          <g class="completion-steam" fill="none" stroke="#a34d3b" stroke-width="3" stroke-linecap="round"><path d="M65 59c-17-16 15-18 0-39"/><path d="M95 53c-17-16 15-18 0-39"/><path d="M125 59c-17-16 15-18 0-39"/></g>
+          <g class="bowl-lid" stroke="#513829" stroke-width="2.5"><ellipse cx="95" cy="65" rx="63" ry="15" fill="#a8cad8"/><path d="M84 49q11-15 22 0" fill="#a8cad8"/></g>
+          <g stroke="#513829" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="95" cy="72" rx="64" ry="18" fill="#e8c894"/><path d="M31 72h128q-9 50-64 50T31 72Z" fill="#fbf7ec"/><path d="M75 122h40" fill="none"/></g>
+          <path d="M56 72q12-16 24 0t24 0 24 0" fill="none" stroke="#788269" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="paper-seal">今日开饭<small>HOT & READY</small></span>
+      </div>
+      <div id="review-dishes" class="review-dishes"></div>
+      <fieldset class="rating-field"><legend>这顿饭，给几颗星？</legend><div class="rating-stars" id="rating-stars" role="group" aria-label="餐后评分"></div><p id="rating-caption" aria-live="polite">把今天的心情，留在小票背面。</p></fieldset>
+      <div class="photo-field"><label class="upload-button" for="meal-photo" role="button" tabindex="0"><svg class="icon"><use href="#i-camera"/></svg><span>放一张这顿饭的照片</span><small>只存在这个浏览器</small></label><input id="meal-photo" type="file" accept="image/jpeg,image/png,image/webp" hidden><div id="photo-preview" class="photo-preview" hidden></div></div>
+      <div class="setting-field"><label for="review-note">饭后留一句 <span>可以不写</span></label><textarea id="review-note" maxlength="160" rows="3" placeholder="今天的哪一口，想留到以后？"></textarea></div>
+      <footer class="dialog-actions"><button class="button button-primary button-full" id="save-review" type="button">存好这顿晚饭<svg class="icon"><use href="#i-check"/></svg></button></footer>
+    </div>
+  </dialog>
+
+  <dialog id="day-dialog" class="paper-dialog day-dialog" aria-labelledby="day-title">
+    <div class="dialog-paper">
+      <header class="dialog-header"><div><p class="eyebrow">A DAY WITH SUPPER</p><h2 id="day-title">这一天的晚饭</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="关闭当日吃饭记录"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <div id="day-records" class="day-records"></div>
+    </div>
+  </dialog>
+
+  <div class="order-performance" id="order-performance" aria-hidden="true" hidden><img src="assets/hachi-official.png" width="108" height="102" alt=""><div class="flying-order-ticket"><span>SHAHE KITCHEN</span><strong id="flying-order-number">S001</strong><i></i><i></i><i></i></div><p>小八接稳了，小票进厨房</p></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

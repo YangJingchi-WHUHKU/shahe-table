@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" role="img" aria-labelledby="title desc">
+  <title id="title">租房里的小饭桌</title>
+  <desc id="desc">奶油色墙边，一张木质小桌摆着两副碗筷，窗边有绿植和蓝格餐布。</desc>
+  <defs>
+    <pattern id="gingham" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#f4f3e8"/>
+      <path d="M0 7H28V21H0Z" fill="#b8d2d8" opacity=".65"/>
+      <path d="M7 0H21V28H7Z" fill="#b8d2d8" opacity=".65"/>
+      <path d="M7 7H21V21H7Z" fill="#91b5c2" opacity=".65"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="410" rx="5" fill="#f4e9d3"/>
+  <path d="M0 316H560V410H0Z" fill="#c8a47d"/>
+  <path d="M0 350H560M40 316L20 410M215 316L200 410M395 316L417 410" stroke="#a98560" stroke-width="2" opacity=".5"/>
+  <g stroke="#6a5545" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 45H190V207H42Z" fill="#d8e8e7" stroke-width="6"/>
+    <path d="M116 46V206M43 126H190" fill="none" stroke-width="5"/>
+    <path d="M45 68Q89 78 116 61Q150 42 187 65" fill="none" stroke="#fffdf4" stroke-width="15"/>
+    <path d="M44 184V163H65V184M76 184V148H93V184M123 184V158H142V184M149 184V138H177V184" fill="#bfbaa7" stroke="none"/>
+    <path d="M31 45H200M31 209H201" fill="none" stroke-width="8"/>
+    <path d="M418 87V170" fill="none" stroke-width="5"/>
+    <path d="M384 174H455L446 234H394Z" fill="#b78965" stroke-width="5"/>
+    <path d="M421 165Q384 146 401 115Q426 130 421 165ZM423 165Q430 116 462 123Q460 153 423 165ZM420 145Q390 124 402 96Q424 110 420 145ZM426 144Q426 100 450 94Q459 125 426 144Z" fill="#97ab83" stroke-width="4"/>
+    <path d="M122 268L92 390M434 268L460 390M181 268L168 365M388 268L402 364" fill="none" stroke-width="11"/>
+    <path d="M79 237Q70 223 91 223H471Q490 223 481 241L464 274H96Z" fill="#bb8c5e" stroke-width="6"/>
+    <path d="M98 239H463L454 263H106Z" fill="url(#gingham)" stroke-width="3"/>
+    <path d="M159 202Q154 214 161 229Q186 242 217 229Q224 215 217 202Z" fill="#f6f2e6" stroke-width="5"/>
+    <ellipse cx="188" cy="202" rx="30" ry="10" fill="#eac780" stroke-width="4"/>
+    <path d="M242 197L289 218M247 190L294 212" fill="none" stroke-width="4"/>
+    <path d="M312 201Q306 214 314 229Q340 240 370 229Q378 214 371 201Z" fill="#d9e7e6" stroke-width="5"/>
+    <ellipse cx="342" cy="201" rx="30" ry="10" fill="#f3d49d" stroke-width="4"/>
+    <path d="M386 190L423 219M381 197L418 225" fill="none" stroke-width="4"/>
+    <path d="M95 298H140V373H95ZM403 299H448V373H403Z" fill="#abc3c8" stroke-width="5"/>
+    <path d="M88 299H147M396 299H455M101 373L95 399M135 373L140 399M411 373L405 399M442 373L448 399" fill="none" stroke-width="6"/>
+    <path d="M250 247V270Q275 282 299 270V247" fill="#f5e8c8" stroke-width="4"/>
+    <path d="M250 247Q260 236 273 247Q286 236 299 247" fill="#d9b88c" stroke-width="4"/>
+    <path d="M243 283H307" fill="none" stroke="#87634b" stroke-width="3"/>
+  </g>
+  <g fill="#896c53" font-family="Kaiti SC, STKaiti, KaiTi, cursive" font-size="19" transform="rotate(2 310 110)">
+    <text x="226" y="109">两副碗筷，就很像家。</text>
+  </g>
+</svg>

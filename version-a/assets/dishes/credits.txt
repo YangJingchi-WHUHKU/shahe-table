@@ -1,0 +1,25 @@
+Local dish/ingredient photographs
+Source: Unsplash; license: https://unsplash.com/license
+Files were resized and converted to WebP; no runtime hotlinking is required.
+
+tomato-beef.webp | Photo by Nathan Dumlao on Unsplash | https://unsplash.com/photos/cooked-food-in-white-ceramic-bowl-1lAIRAsv3C4 | https://images.unsplash.com/photo-1608500218861-01091cdc501e
+cream-chicken.webp | Photo by Zayed Ahmed Zadu on Unsplash | https://unsplash.com/photos/a-plate-with-rice-mixed-vegetables-and-creamy-chicken-ITh60nlLTFk | https://images.unsplash.com/photo-1784902540709-082442918309
+broccoli.webp | Photo by Louis Hansel on Unsplash | https://unsplash.com/photos/green-broccoli-on-brown-wooden-chopping-board-h39GHaRssNo | https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c
+peach-yogurt.webp | Photo by Sara Iovino on Unsplash | https://unsplash.com/photos/sliced-fruit-in-white-ceramic-bowl-wF9-2UljgVE | https://images.unsplash.com/photo-1600707482842-ea7ec73daa90
+sweet-dumpling.webp | Photo by zheng juan on Unsplash | https://unsplash.com/photos/bowl-with-food-MeOcZyu5BM0 | https://images.unsplash.com/photo-1545217431-172646ec8de6
+garlic-shrimp.webp | Photo by Mika Baumeister on Unsplash | https://unsplash.com/photos/a-frying-pan-filled-with-cooked-shrimp-MfGOZ4EhSsM | https://images.unsplash.com/photo-1633504581786-316c8002b1b9
+mushroom-greens.webp | Photo by Harrison Chang on Unsplash | https://unsplash.com/photos/two-plates-of-food-on-a-wooden-table-VLO2S36I7Gc | https://images.unsplash.com/photo-1740797936284-fc9637e0f28b
+mapo-tofu.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/mapo-tofu-with-green-onions-zEY4cH_QADs | https://images.unsplash.com/photo-1788603930622-636954e00065
+melon-meatball-soup.webp | Photo by Hanxiao Xu on Unsplash | https://unsplash.com/photos/green-vegetable-on-white-ceramic-bowl-PtrSnLg8hzc | https://images.unsplash.com/photo-1603087132487-c420466d5856
+pepper-pork.webp | Photo by tommao wang on Unsplash | https://unsplash.com/photos/stir-fried-green-peppers-and-meat-on-a-plate-2BisSMbmSaM | https://images.unsplash.com/photo-1758762582827-e26f67c5eb6e
+teriyaki-salmon.webp | Photo by Michael Kahn on Unsplash | https://unsplash.com/photos/a-black-bowl-filled-with-meat-and-broccoli-uLQEP0a5DOg | https://images.unsplash.com/photo-1684815595429-cf46bff6294f
+dumplings.webp | Photo by charlesdeluvio on Unsplash | https://unsplash.com/photos/three-white-dimsum-on-brown-bowl-D-vDQMTfAAU | https://images.unsplash.com/photo-1496116218417-1a781b1c416c
+potato-shreds.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/potato-stir-fry-and-cucumber-salad-aAnJsjLdXuM | https://images.unsplash.com/photo-1789999376136-f55049c3a26d
+chicken-soba.webp | Photo by Donghun Shin on Unsplash | https://unsplash.com/photos/a-close-up-of-a-plate-of-food-on-a-table-HMs8QhgJUTM | https://images.unsplash.com/photo-1692934938643-326c3970825f
+scallion-noodles.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/scallion-oil-noodles-with-chili-sauce-x7obWmL_fZg | https://images.unsplash.com/photo-1791409484396-38d424cd1c70
+pumpkin-porridge.webp | Photo by Theo Lonic on Unsplash | https://unsplash.com/photos/a-bowl-of-yellow-food-with-chopped-nuts-yK4K9DKU40I | https://images.unsplash.com/photo-1783153978844-3d4dbbc06f94
+tomato-egg.webp | Photo by Helen Van on Unsplash | https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-6QE9lltiDvc | https://images.unsplash.com/photo-1629180052394-bedb0e4445fd
+corn-rib-soup.webp | Photo by Estúdio Bloom on Unsplash | https://unsplash.com/photos/yellow-corn-on-white-ceramic-plate-Sk8eWqGLG18 | https://images.unsplash.com/photo-1590005176489-db2e714711fc
+cucumber-shrimp.webp | Photo by Hong Nguyen on Unsplash | https://unsplash.com/photos/a-plate-of-salad-with-shrimp-looks-appetizing-s1FitAZpDi8 | https://images.unsplash.com/photo-1749146878349-b6dc0f931d5d
+tofu-tomato-soup.webp | Photo by Fernando Lavin on Unsplash | https://unsplash.com/photos/a-white-bowl-filled-with-soup-on-top-of-a-tiled-floor-nowTu3Mo5ls | https://images.unsplash.com/photo-1684866907269-2248f7334a09
+teriyaki-chicken-rice.webp | Photo by Travis Palma on Unsplash | https://unsplash.com/photos/glazed-chicken-rice-bowl-with-sesame-R_KF4TPN8jk | https://images.unsplash.com/photo-1791386797753-52e421960216

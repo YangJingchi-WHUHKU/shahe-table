@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="小八的奶油小窝，为两个人的北京小家点菜、下厨并收藏每一餐。">
+  <meta name="theme-color" content="#f8f3e9">
+  <title>小八，开饭啦！｜小八的奶油小窝</title>
+  <link rel="icon" href="assets/hachi-official.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../shared/menu-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5M17 3v5M3 10h18M7 14h3M14 14h3M7 18h3"/></symbol>
+      <symbol id="i-pot" viewBox="0 0 24 24"><path d="M5 10h14l-1 8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3l-1-8ZM3 11H1M21 11h2M8 6c-2-2 2-3 0-5M13 6c-2-2 2-3 0-5M18 6c-2-2 2-3 0-5"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M17 14l3 3-3 3M4 17h3c2 0 3-2 4-4M14 8c1-1 2-1 3-1h3M17 4l3 3-3 3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
+      <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 10h18c0 6-3 10-9 10S3 16 3 10ZM5 21h14M8 6c-2-2 2-3 0-5M14 6c-2-2 2-3 0-5"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.3.9-4.6 4.4 1.1 6.1-5.5-2.9L6.5 20l1.1-6.1L3 9.5l6.3-.9L12 3Z"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v14H4V7Z"/><circle cx="12" cy="13" r="4"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h14v18H5V3ZM9 8h6M9 12h6M9 16h4"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 2-8 7-8s7 3 7 8M17 5c3 0 4 2 4 4s-1 4-4 4M18 14c3 1 4 3 4 7"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21S3 16 3 9c0-4 5-6 9-2 4-4 9-2 9 2 0 7-9 12-9 12Z"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c0 6-2 10-7 10 5 0 7 3 7 10 0-7 3-10 8-10-5 0-8-4-8-10Z"/></symbol>
+      <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 10h14M8 5v2M8 13v4"/></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 4 4 3-3 5 5"/></symbol>
+      <symbol id="i-basket" viewBox="0 0 24 24"><path d="m4 10 3 11h10l3-11ZM2 10h20M9 10l3-7 3 7M9 14v3M15 14v3"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5M12 13h5M12 17h5"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C9 1 3 7 5 15c2 7 13 7 15-12ZM3 22 15 10M8 17l-1-6M11 14h6"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand view-link" type="button" data-view-target="menu" aria-label="回到小八的菜单首页">
+        <span class="brand-mark brand-photo" aria-hidden="true"><img src="assets/hachi-official.png" width="48" height="48" alt=""></span>
+        <span class="brand-copy"><strong>小八的家庭食堂</strong><small>HACHI’S CREAMY LITTLE HOME</small></span>
+      </button>
+      <nav class="main-nav" aria-label="主要页面">
+        <button class="nav-link view-link is-active" type="button" data-view-target="menu" aria-current="page">今晚点菜</button>
+        <button class="nav-link view-link" type="button" data-view-target="calendar">饭桌日历</button>
+      </nav>
+      <div class="header-actions">
+        <button class="button button-quiet kitchen-trigger" type="button" data-open-dialog="kitchen-dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-pot"/></svg><span>厨房接单台</span><span class="order-dot" id="pending-order-count" hidden>0</span>
+        </button>
+        <button class="ticket-shortcut" type="button" id="receipt-shortcut" aria-label="查看今晚的小票">
+          <svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg><span class="ticket-shortcut-label">今晚小票</span><span class="ticket-count" id="header-draft-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div id="view-menu" class="app-view">
+      <section class="hero page-shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow reveal reveal-1"><span class="little-line"></span> OUR LITTLE HOME · BEIJING</p>
+          <h1 id="hero-title" class="reveal reveal-2">小八，<br><span>开饭啦！</span></h1>
+          <p class="hero-intro reveal reveal-3">沙河的小家不大，<br>刚好装下两个人、一口锅，<br>和每一顿想认真吃的饭。</p>
+          <div class="hero-actions reveal reveal-4">
+            <button class="button button-primary" type="button" id="start-order">看看今晚吃什么<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="text-link view-link" type="button" data-view-target="calendar">翻翻我们的饭桌日历<span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="home-caption reveal reveal-5">
+            <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
+            <span>两个人 · 一间小厨房 · 好多顿饭</span>
+          </div>
+        </div>
+        <div class="hero-visual reveal reveal-3">
+          <div class="hero-real-collage">
+            <svg class="collage-room-lines" viewBox="0 0 760 620" aria-hidden="true">
+              <g fill="none" stroke="#b48e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".58">
+                <rect x="535" y="246" width="153" height="137" rx="23" fill="#f8eee5"/>
+                <path d="M611 247v136M535 314h153M524 386h174"/>
+                <path d="M578 400c-18-23-11-47 2-43 13 7 10 27 3 43m2-1c1-28 19-44 30-34 4 15-13 31-28 37"/>
+                <path d="M558 400h55l-7 42c-3 13-34 13-39 0Z" fill="#dca698"/>
+                <path d="M80 465h173M96 463v25M234 463v25M104 437h43l-5 24h-33Zm56 7h36l-4 17h-28Z" fill="#f9f3e9"/>
+              </g>
+            </svg>
+            <figure class="hero-official-frame">
+              <img src="assets/hachi-official.png" width="730" height="939" alt="真正的蓝色刘海小八，戴着蓝色蝴蝶结，穿蓝色裙子，举起双手开心地笑。" fetchpriority="high">
+              <figcaption><span>今天的主理人</span><strong>是真正的小八呀</strong></figcaption>
+            </figure>
+            <figure class="hero-trio-frame">
+              <img src="assets/chiikawa-trio.png" width="2276" height="984" alt="小八、吉伊和乌萨奇穿着蝴蝶结裙子的三人合影。" fetchpriority="high">
+              <figcaption>一起吃饭，就是好日子</figcaption>
+            </figure>
+            <div class="collage-today-tag"><svg class="icon" aria-hidden="true"><use href="#i-bowl"/></svg><span>沙河小家 · 今晚开饭</span></div>
+          </div>
+          <div class="hand-note" aria-label="小八的今日便签">
+            <span class="note-pin" aria-hidden="true"></span>
+            <small>小八的今日便签</small>
+            <strong>不用想太多，<br>先好好吃饭。</strong>
+            <svg viewBox="0 0 45 24" aria-hidden="true"><path d="M3 18C10 5 15 25 23 9C28 0 32 11 42 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <p class="illustration-caption"><span>01</span> 今晚也由小八来掌勺</p>
+        </div>
+      </section>
+
+      <section class="ordering-section page-shell" id="ordering" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="little-line"></span> A LITTLE MENU FOR TWO</p>
+            <h2 id="menu-title">今晚，想吃点什么？</h2>
+            <p>看中就放进小票。没有固定口味，只有今天想吃的心。</p>
+          </div>
+          <button class="button button-random" type="button" id="random-pick">
+            <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>抽 2 菜 1 锅
+          </button>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="按菜品类型筛选">
+          <button class="filter-chip is-active" type="button" data-category="all" aria-pressed="true">全部餐品<span id="all-dish-count">14</span></button>
+          <button class="filter-chip" type="button" data-category="dish" aria-pressed="false">家常小菜<span id="small-dish-count">8</span></button>
+          <button class="filter-chip" type="button" data-category="hotpot" aria-pressed="false">围炉火锅<span id="hotpot-count">6</span></button>
+        </div>
+
+        <div id="random-results" class="random-results" hidden aria-live="polite"></div>
+
+        <div class="ordering-layout">
+          <div>
+            <div class="menu-grid" id="menu-grid"></div>
+            <div class="menu-footnote"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>做过几次、上次什么时候吃，都只从你们真实的完成记录里算。</span></div>
+          </div>
+
+          <aside class="receipt-wrap" id="receipt" aria-labelledby="receipt-title">
+            <div class="fridge-handle" aria-hidden="true"></div>
+            <span class="fridge-magnet magnet-one" aria-hidden="true"></span><span class="fridge-magnet magnet-two" aria-hidden="true"></span>
+            <form class="receipt-paper" id="order-form">
+              <div class="receipt-heading">
+                <p>TONIGHT’S LITTLE LIST</p>
+                <h3 id="receipt-title">今晚的小票</h3>
+                <span id="receipt-date"></span>
+              </div>
+              <div id="receipt-items" class="receipt-items"></div>
+              <button class="shopping-entry" type="button" id="open-shopping" aria-haspopup="dialog">
+                <span class="shopping-entry-icon"><svg class="icon" aria-hidden="true"><use href="#i-basket"/></svg></span>
+                <span><strong>照着小票去买菜</strong><small id="shopping-entry-hint">选好菜后，小八自动汇总食材</small></span>
+                <span class="shopping-entry-count" id="shopping-entry-count">0</span>
+              </button>
+              <div class="people-setting">
+                <label><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>几位吃饭？</label>
+                <div class="stepper">
+                  <button type="button" id="people-minus" aria-label="减少一位"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <output id="people-count" aria-live="polite">2 位</output>
+                  <button type="button" id="people-plus" aria-label="增加一位"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+              <div class="note-setting">
+                <label for="order-note"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>给小八的口味小纸条</label>
+                <textarea id="order-note" rows="3" maxlength="160" placeholder="比如：这道少辣一点，口味清淡些……"></textarea>
+                <small><span id="note-count">0</span>/160 · 不想写也可以</small>
+              </div>
+              <button class="button button-submit" type="submit" id="submit-order" disabled>把今晚交给小八<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="receipt-footnote">写好会送到本机的厨房接单台<br>不用登录，也不会把照片或小票上传</p>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-calendar" class="app-view page-shell calendar-view" hidden>
+      <section class="calendar-heading" aria-labelledby="calendar-title">
+        <div>
+          <p class="eyebrow"><span class="little-line"></span> OUR TABLE, OUR LITTLE DAYS</p>
+          <h1 id="calendar-title">有饭吃的日子，<span>都好好收着。</span></h1>
+          <p>一顿一餐都是两个人自己的记录，不预置任何虚构回忆。</p>
+        </div>
+        <button class="button button-primary view-link" type="button" data-view-target="menu">再计划一顿饭<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </section>
+
+      <div class="calendar-layout">
+        <section class="calendar-card" aria-label="饭桌月历">
+          <div class="calendar-toolbar">
+            <button class="icon-button" type="button" id="previous-month" aria-label="上一个月"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <div><p id="calendar-year"></p><h2 id="calendar-month" aria-live="polite"></h2></div>
+            <button class="icon-button" type="button" id="next-month" aria-label="下一个月"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="weekend">六</span><span class="weekend">日</span></div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+          <div class="calendar-legend"><span><i class="legend-dot"></i>有饭吃的日子</span><button type="button" class="text-link" id="today-button">回到今天</button></div>
+        </section>
+
+        <aside class="month-note" aria-labelledby="month-note-title">
+          <span class="tape" aria-hidden="true"></span>
+          <p class="eyebrow">HACHI’S MONTHLY NOTE</p>
+          <h2 id="month-note-title">小八的当月便签</h2>
+          <div id="month-summary"></div>
+          <div class="month-note-bottom"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><p>重要的不是做了多少顿，<br>是每一顿都记得一起吃饭。</p></div>
+        </aside>
+      </div>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="history-heading"><div><p class="eyebrow">LITTLE MEALS, WARM MEMORIES</p><h2 id="history-title">这个月吃过的饭</h2></div><button class="text-link" type="button" id="clear-date-filter" hidden>查看整月记录</button></div>
+        <div id="history-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer page-shell">
+    <div><svg class="icon" aria-hidden="true"><use href="#i-bowl"/></svg><span>小八的奶油小窝</span></div>
+    <p>在北京沙河，认真过两个人的小日子。</p>
+    <small>本地私人演示 · 数据仅保存在当前浏览器</small>
+  </footer>
+
+  <dialog id="kitchen-dialog" class="app-dialog kitchen-dialog" aria-labelledby="kitchen-title">
+    <div class="dialog-surface">
+      <header class="dialog-header">
+        <div><p class="eyebrow">THE TINIEST KITCHEN DESK</p><h2 id="kitchen-title">小八的厨房接单台</h2></div>
+        <button class="icon-button dialog-close" type="button" aria-label="关闭厨房接单台"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="local-demo-note"><svg class="icon" aria-hidden="true"><use href="#i-fridge"/></svg><p><strong>这是同一浏览器里的本地演示。</strong>订单只保存在这台设备的当前浏览器，不会跨设备推送，也没有真正的远程厨房。</p></div>
+      <div class="kitchen-columns" id="kitchen-orders"></div>
+    </div>
+  </dialog>
+
+  <dialog id="shopping-dialog" class="app-dialog shopping-dialog" aria-labelledby="shopping-title">
+    <div class="dialog-surface">
+      <header class="dialog-header shopping-header">
+        <div><p class="eyebrow">HACHI’S LITTLE MARKET LIST</p><h2 id="shopping-title">小八陪你，照单买菜</h2><p id="shopping-summary">每道菜以 2 人份为基准，按当前用餐人数换算。</p></div>
+        <button class="icon-button dialog-close" type="button" aria-label="关闭采购清单"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div id="shopping-progress" class="shopping-progress" aria-live="polite"></div>
+      <div id="shopping-content" class="shopping-content"></div>
+      <div id="shopping-copy-feedback" class="copy-feedback" role="status" aria-live="polite"></div>
+      <div id="shopping-copy-manual" class="shopping-copy-manual" hidden>
+        <label for="shopping-copy-fallback">浏览器没有允许自动复制。文本已选好，请按 Ctrl / ⌘ + C 复制：</label>
+        <textarea id="shopping-copy-fallback" rows="7" readonly></textarea>
+      </div>
+      <footer class="shopping-footer">
+        <p><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>只合并同名、同类且同单位的食材；「适量」请按口味和家中库存准备，不硬凑克数。</p>
+        <button class="button button-primary" type="button" id="copy-shopping"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制购物清单</span></button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="success-dialog" class="app-dialog success-dialog" aria-labelledby="success-title">
+    <div class="dialog-surface success-surface">
+      <button class="icon-button dialog-close success-close" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="submission-scene is-receiving" id="submission-scene" aria-hidden="true">
+        <div class="submission-ticket"><svg class="icon"><use href="#i-ticket"/></svg><span></span><span></span><span></span></div>
+        <img src="assets/hachi-official.png" width="180" height="180" alt="">
+        <svg class="submission-pot" viewBox="0 0 82 70"><path d="M13 32h56l-5 26c-2 8-40 8-43 0Z" fill="#aac5d2" stroke="#637f8b" stroke-width="2"/><path d="M8 33H2M74 33h6" stroke="#637f8b" stroke-width="5" stroke-linecap="round"/><ellipse cx="41" cy="32" rx="28" ry="7" fill="#fff2d9" stroke="#637f8b" stroke-width="2"/><path d="M30 21c-8-7 7-9 0-17M50 21c-8-7 7-9 0-17" fill="none" stroke="#aab1a5" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <p class="eyebrow">A LITTLE TICKET, A WARM MEAL</p>
+      <h2 id="success-title">小八踮起脚，接住小票</h2>
+      <p id="success-copy"></p>
+      <div class="success-actions" id="success-actions" hidden><button class="button button-primary" type="button" id="success-open-kitchen">去看看厨房<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="text-link dialog-close" type="button">继续看看菜单</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="feast-dialog" class="app-dialog feast-dialog" aria-labelledby="feast-title">
+    <div class="dialog-surface feast-surface">
+      <button class="icon-button dialog-close feast-close" type="button" aria-label="暂时关闭开饭演出"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="ribbon-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="feast-scene" aria-hidden="true">
+        <img class="feast-hachi" src="assets/hachi-official.png" width="175" height="175" alt="">
+        <svg class="feast-bowl" viewBox="0 0 200 170">
+          <g class="feast-steam" fill="none" stroke="#99a99f" stroke-width="3" stroke-linecap="round"><path d="M73 77c-15-15 15-20 1-36"/><path d="M101 70c-15-15 15-20 1-36"/><path d="M130 77c-15-15 15-20 1-36"/></g>
+          <path d="M34 92h133l-13 46c-7 22-94 22-106 0Z" fill="#a9c4d1" stroke="#607f8d" stroke-width="2.5"/><path d="M51 132q48 28 99 0" fill="none" stroke="#dce9e8" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="100" cy="91" rx="67" ry="17" fill="#fff4de" stroke="#607f8d" stroke-width="2.5"/><ellipse cx="100" cy="91" rx="51" ry="10" fill="#e9c493"/><g fill="#7f9c75"><circle cx="76" cy="88" r="4"/><circle cx="118" cy="94" r="5"/></g><g fill="#d9866c"><circle cx="96" cy="92" r="6"/><circle cx="137" cy="88" r="5"/></g>
+          <g class="feast-lid"><path d="M42 66q10-44 58-44t58 44Z" fill="#a9c4d1" stroke="#607f8d" stroke-width="2.5"/><path d="M89 22V13h22v9" fill="#e6ab98" stroke="#607f8d" stroke-width="2.5"/><path d="M36 67h128" stroke="#607f8d" stroke-width="6" stroke-linecap="round"/><path d="M62 49q35-26 72 0" fill="none" stroke="#dce9e8" stroke-width="3" stroke-linecap="round"/></g>
+        </svg>
+      </div>
+      <p class="eyebrow">LIFT THE LID, DINNER IS READY</p>
+      <h2 id="feast-title">碗盖打开，今天也好好吃饭</h2>
+      <p id="feast-copy"></p>
+      <div class="feast-actions"><button class="button button-primary" type="button" id="feast-rate">收进日历，补个评分<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="text-link dialog-close" type="button">先去饭桌，稍后再写</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="rating-dialog" class="app-dialog rating-dialog" aria-labelledby="rating-title">
+    <form class="dialog-surface" id="rating-form">
+      <header class="dialog-header">
+        <div><p class="eyebrow">AFTER A GOOD MEAL</p><h2 id="rating-title">这一餐，吃得怎么样？</h2></div>
+        <button class="icon-button dialog-close" type="button" aria-label="稍后再评，关闭窗口"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <p class="rating-meal-name" id="rating-meal-name"></p>
+      <fieldset class="rating-stars"><legend>给这一餐打分</legend><div id="rating-star-buttons"></div><output id="rating-label" aria-live="polite">点一颗小星星，留下今天的心情</output></fieldset>
+      <label class="field-label" for="rating-review">再留一句话 <span>选填</span></label>
+      <textarea id="rating-review" rows="3" maxlength="240" placeholder="今天最喜欢哪一道？下次想记住什么？"></textarea>
+      <div class="photo-field">
+        <label class="photo-upload" for="meal-photo"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>添一张这餐的照片<small>只存进当前浏览器，不会上传</small></span></label>
+        <input class="visually-hidden" type="file" id="meal-photo" accept="image/*">
+        <div id="photo-preview" hidden></div>
+      </div>
+      <button class="button button-submit" type="submit">收好这一餐<svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+      <button class="text-link rating-later dialog-close" type="button">稍后再写，先去饭桌日历</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><div class="noscript-note">请打开 JavaScript，小八才能帮你保存小票和做饭记录。</div></noscript>
+</body>
+</html>

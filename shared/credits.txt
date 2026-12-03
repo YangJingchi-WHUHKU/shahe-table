@@ -1,0 +1,8 @@
+Shared food photographs are stored locally; no runtime hotlinks.
+
+hotpot-ingredients.webp: Photo by Seungmin Yoon on Unsplash, https://unsplash.com/photos/a-table-laden-with-ingredients-for-a-hot-pot-meal-5DKV_xsuw9o, Unsplash License.
+budae-jjigae.webp: Photo by kps7942 on Pixabay, https://pixabay.com/photos/korean-food-food-ramen-dish-meal-6211497/, Pixabay Content License.
+tom-yum.webp: Photo by Waratharn on Pixabay, https://pixabay.com/photos/spicy-prawn-soup-hot-and-sour-soup-2251015/, Pixabay Content License.
+dishes/*: authors and source pages listed in dishes/credits.txt. Raw hotpot ingredient photographs are not represented as a specific finished dish.
+
+The original Chiikawa character reference was supplied privately by the user; pixel/cinema/garden/convenience/pop-up pages do not need to display that character.

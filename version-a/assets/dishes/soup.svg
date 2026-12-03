@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img"><defs>
+    <g id="plate">
+      <ellipse cx="80" cy="89" rx="62" ry="10" fill="#728ca3" opacity=".15"/>
+      <ellipse cx="80" cy="78" rx="60" ry="23" fill="#fffaf2" stroke="#cdbba9" stroke-width="2"/>
+      <ellipse cx="80" cy="73" rx="49" ry="19" fill="#e8eef0"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0C-16-13-13-25-3-18C5-13 4-4 0 0Z" fill="#8fae88"/>
+      <path d="M0 0C8-16 20-13 16-3C13 4 5 3 0 0Z" fill="#6f9475"/>
+    </g>
+    <g id="carrot">
+      <path d="M0 0C5-5 12-4 13 2C14 8 8 12 2 9C-2 7-3 3 0 0Z" fill="#e8a16f"/>
+    </g>
+    <g id="tomato">
+      <path d="M0 4C0-3 8-7 15-4C22-1 22 8 16 12C10 17 1 12 0 4Z" fill="#dc7f70"/>
+      <path d="M8-4L9-9M8-5L3-7M10-5L15-8" fill="none" stroke="#76957a" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+    <ellipse cx="80" cy="94" rx="61" ry="9" fill="#728ca3" opacity=".14"/>
+    <path d="M27 46H133L126 79C120 100 44 100 34 79Z" fill="#b8cbd2" stroke="#7d9ba9" stroke-width="2"/>
+    <path d="M24 50C17 48 15 59 23 63M136 50C145 48 146 59 137 63" fill="none" stroke="#7d9ba9" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="80" cy="47" rx="54" ry="19" fill="#f8f1da" stroke="#7d9ba9" stroke-width="2"/>
+    <ellipse cx="80" cy="49" rx="47" ry="14" fill="#e6c886"/>
+    <g fill="#f2e6bd" stroke="#d2ba82"><path d="M46 43L61 39L68 51L54 56Z"/><path d="M90 42L105 45L102 56L87 54Z"/></g>
+    <g fill="#edbd6f"><circle cx="77" cy="45" r="5"/><circle cx="85" cy="53" r="5"/><circle cx="113" cy="47" r="4"/></g>
+    <g fill="#f4efe0" stroke="#cbb898"><path d="M62 48L76 43L83 52L70 58Z"/><path d="M105 47L116 43L120 51L111 56Z"/></g>
+    <use href="#leaf" x="65" y="37" transform="scale(.65) translate(35 20)"/>
+  </svg>

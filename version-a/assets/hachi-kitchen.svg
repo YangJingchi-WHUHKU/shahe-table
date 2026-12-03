@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-labelledby="title desc">
+  <title id="title">小八在奶油色的小厨房里做晚饭</title>
+  <desc id="desc">蓝色刘海的小八围着蜜桃粉围裙，拿着木勺站在炉灶前。旁边有窗户、绿植、两只小碗和轻轻升起的热气。</desc>
+  <style>
+    .steam-line { animation: steam-rise 3.8s ease-in-out infinite; transform-origin: center bottom; }
+    .steam-two { animation-delay: -1.5s; }
+    .steam-three { animation-delay: -2.6s; }
+    @keyframes steam-rise { 0%,100% { opacity: .25; transform: translateY(4px); } 50% { opacity: .8; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .steam-line { animation: none; opacity: .55; } }
+  </style>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6eff1"/><stop offset="1" stop-color="#f9eee3"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bed6e1"/><stop offset="1" stop-color="#f7dfd1"/></linearGradient>
+    <linearGradient id="counter" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9ed"/><stop offset="1" stop-color="#eedcc6"/></linearGradient>
+    <pattern id="floor" width="76" height="54" patternUnits="userSpaceOnUse"><rect width="76" height="54" fill="#eadbc9"/><rect width="38" height="27" fill="#f7ecdd"/><rect x="38" y="27" width="38" height="27" fill="#f7ecdd"/></pattern>
+    <pattern id="gingham" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#f8ddd2"/><rect width="11" height="22" fill="#f2cbbb" opacity=".55"/><rect width="22" height="11" fill="#f2cbbb" opacity=".55"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#657d87" flood-opacity=".18"/></filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#6a5548" flood-opacity=".14"/></filter>
+    <clipPath id="roomClip"><path d="M82 612V190C82 100 156 39 247 39H648C743 39 818 112 818 202V612Z"/></clipPath>
+    <clipPath id="windowClip"><rect x="134" y="115" width="222" height="200" rx="26"/></clipPath>
+  </defs>
+
+  <ellipse cx="455" cy="666" rx="359" ry="26" fill="#8aa0a8" opacity=".15"/>
+  <g filter="url(#shadow)">
+    <path d="M66 618V188C66 88 149 18 246 18H654C758 18 835 101 835 199V618L806 647H96Z" fill="#fdf6e9" stroke="#cbb9a7" stroke-width="3"/>
+    <path d="M835 198L858 215V622L806 647L806 611V201Z" fill="#d9c3ae"/>
+    <path d="M96 618H806L835 590V617L806 647H96L66 618Z" fill="#d7c0a8"/>
+    <path d="M82 612V190C82 100 156 39 247 39H648C743 39 818 112 818 202V612Z" fill="url(#wall)"/>
+  </g>
+
+  <g clip-path="url(#roomClip)">
+    <rect x="79" y="487" width="742" height="139" fill="url(#floor)"/>
+    <path d="M80 486H820" stroke="#c6af9c" stroke-width="5"/>
+    <path d="M112 69C259 21 562 20 765 82" fill="none" stroke="#fffdf5" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+    <g fill="none" stroke="#c4d8dd" stroke-width="2" opacity=".42"><path d="M412 74V472M477 70V472M542 71V472"/><path d="M86 358H809M86 420H809"/></g>
+  </g>
+
+  <!-- the little window -->
+  <g filter="url(#soft)">
+    <rect x="121" y="102" width="248" height="230" rx="35" fill="#fff8ec" stroke="#bba895" stroke-width="3"/>
+    <g clip-path="url(#windowClip)">
+      <rect x="134" y="115" width="222" height="200" fill="url(#sky)"/>
+      <g fill="#fffaf1" opacity=".85"><path d="M131 167C137 151 151 151 158 160C164 142 192 146 193 164C210 159 219 172 214 181H132Z"/><path d="M265 135C272 123 285 126 288 136C300 122 320 130 319 143C333 141 340 151 335 158H264Z"/></g>
+      <circle cx="300" cy="168" r="23" fill="#f9d7a6" opacity=".9"/>
+      <path d="M125 266L171 231L210 267L251 220L304 269L367 235V326H125Z" fill="#a8bdba" opacity=".52"/>
+      <g fill="#9aafb3" opacity=".55"><path d="M148 251H177V316H148Z"/><path d="M186 271H222V316H186Z"/><path d="M269 252H301V316H269Z"/><path d="M310 269H340V316H310Z"/></g>
+      <g fill="#f8e5c8" opacity=".9"><path d="M155 263H163V271H155ZM155 281H163V289H155ZM277 263H285V271H277ZM318 280H326V288H318Z"/></g>
+    </g>
+    <path d="M245 115V315M134 215H356" stroke="#fff8ec" stroke-width="10"/>
+    <rect x="134" y="115" width="222" height="200" rx="26" fill="none" stroke="#bba895" stroke-width="3"/>
+    <path d="M109 323H382" stroke="#b69f8c" stroke-width="12" stroke-linecap="round"/>
+    <path d="M104 316H385" stroke="#fff6e8" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <path d="M113 93C91 147 91 227 107 278C120 264 135 251 140 227V108Z" fill="#eeb9aa" stroke="#b89284" stroke-width="2.5"/>
+  <path d="M110 98C101 150 102 215 111 253" fill="none" stroke="#f8d8cb" stroke-width="10" stroke-linecap="round"/>
+  <path d="M98 237Q120 248 139 234" fill="none" stroke="#a88276" stroke-width="5"/>
+  <circle cx="99" cy="239" r="6" fill="#f7dfcf" stroke="#a88276" stroke-width="2"/>
+
+  <!-- plant -->
+  <g transform="translate(275 257)" filter="url(#soft)">
+    <path d="M25 52C11 28 9 9 20 4C33 12 35 30 30 52M31 49C32 19 48 0 59 6C62 25 48 42 35 54M23 48C10 43-2 29 3 20C17 17 27 34 27 49" fill="#87a084" stroke="#637e68" stroke-width="2"/>
+    <path d="M29 52C28 30 23 19 19 10M31 51C39 28 48 16 56 10" fill="none" stroke="#637e68" stroke-width="1.8"/>
+    <path d="M7 49H54L48 86C45 98 17 98 13 86Z" fill="#d89e8d" stroke="#a4776c" stroke-width="2.5"/>
+    <path d="M5 48H56V60H5Z" fill="#f0c4b2" stroke="#a4776c" stroke-width="2.5"/>
+    <path d="M18 66H44" stroke="#f4d5c6" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- shelf and lamp -->
+  <g filter="url(#soft)">
+    <path d="M561 151H752" stroke="#9f8671" stroke-width="10" stroke-linecap="round"/>
+    <path d="M574 153V176M738 153V176" stroke="#9f8671" stroke-width="4"/>
+    <g stroke="#8b99a0" stroke-width="2">
+      <path d="M584 113H624L620 145H588Z" fill="#b6cbd5"/><path d="M584 113Q604 123 624 113" fill="#e4eef0"/>
+      <path d="M636 122H674L671 145H640Z" fill="#f1c4b4"/><path d="M636 122Q655 132 674 122" fill="#fbe5d9"/>
+      <path d="M690 91H725V143H690Z" fill="#faf3e4"/><path d="M696 105H719M696 114H719" stroke="#d2ad91"/>
+    </g>
+    <path d="M713 79C699 64 714 53 720 65C725 49 741 58 734 71C728 80 720 84 713 79Z" fill="#e9a99e"/>
+  </g>
+  <path d="M480 20V99" stroke="#7e6c5e" stroke-width="3"/>
+  <path d="M432 132Q440 91 480 91Q520 91 529 132Z" fill="#e9b39f" stroke="#9a7d70" stroke-width="3" filter="url(#soft)"/>
+  <path d="M432 132H529" stroke="#fff0d5" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="480" cy="146" rx="66" ry="23" fill="#f9dfb4" opacity=".18"/>
+
+  <!-- hachi body behind the counter -->
+  <g stroke="#65554a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M370 444C365 395 389 371 433 365C478 358 523 365 545 398C555 414 557 448 551 485H374Z" fill="#fffdf7"/>
+    <path d="M397 386Q440 407 515 383L532 485H385Z" fill="#eeb3a4"/>
+    <path d="M410 389L407 372M502 388L509 369" fill="none"/>
+    <path d="M416 431H502L505 479H410Z" fill="url(#gingham)" stroke="#c88f81" stroke-width="2.4"/>
+    <path d="M437 409Q454 425 472 408" fill="none" stroke="#f9ded3" stroke-width="7"/>
+
+    <!-- ears and face -->
+    <path d="M353 258C335 236 337 208 350 196C367 190 385 211 391 228M505 225C518 202 540 195 552 208C563 224 554 250 541 264" fill="#fffdf8"/>
+    <path d="M351 247C345 229 347 214 353 211C365 212 373 224 375 235M522 235C530 217 540 213 546 219C550 228 544 243 537 250" fill="#efc4b7" stroke="none"/>
+    <path d="M352 258C350 228 385 207 433 205C492 199 535 223 545 266C557 303 548 354 519 378C490 404 401 402 370 373C338 344 332 294 352 258Z" fill="#fffdf8" filter="url(#soft)"/>
+
+    <!-- blue fringe -->
+    <path d="M356 267C358 226 393 207 437 207C484 204 521 220 537 249C522 244 511 246 500 250C499 268 486 278 471 281C476 267 475 258 472 250C457 270 433 281 410 280C424 269 429 258 429 247C407 267 382 274 356 267Z" fill="#9fb9d2" stroke="#647b91"/>
+    <path d="M371 244C384 226 405 220 422 218M446 216C459 214 475 216 484 220" fill="none" stroke="#c9dae7" stroke-width="6"/>
+
+    <!-- face -->
+    <path d="M384 300Q396 310 409 300M473 300Q486 310 498 299" fill="none"/>
+    <path d="M436 308Q442 314 448 308M442 314V322M442 322Q434 329 429 321M442 322Q449 330 456 321" fill="none" stroke-width="2.6"/>
+    <g fill="#efb3aa" stroke="none" opacity=".72"><ellipse cx="383" cy="328" rx="22" ry="12"/><ellipse cx="499" cy="328" rx="22" ry="12"/></g>
+    <g stroke="#bd7d77" stroke-width="2.2"><path d="M373 326L378 334M382 324L386 333M492 325L496 333M501 324L505 332"/></g>
+
+    <!-- paws, spoon and tiny neckerchief -->
+    <path d="M381 397C357 403 346 427 355 446C363 458 382 449 397 432" fill="#fffdf8"/>
+    <path d="M520 395C545 388 564 383 579 371C588 366 599 374 593 385C581 407 553 423 531 426" fill="#fffdf8"/>
+    <path d="M578 376L617 318" fill="none" stroke="#a47c56" stroke-width="8"/>
+    <ellipse cx="624" cy="307" rx="12" ry="20" fill="#c79b6b" transform="rotate(34 624 307)" stroke="#8c6e50"/>
+    <path d="M418 383L453 399L484 381L476 412L453 403L431 414Z" fill="#f5c9b9"/>
+    <circle cx="453" cy="400" r="8" fill="#f8dfce"/>
+  </g>
+
+  <!-- stove -->
+  <g filter="url(#soft)" stroke="#756554" stroke-width="2.5">
+    <path d="M577 448H736L724 493H587Z" fill="#a2b4b9"/>
+    <path d="M593 456H719" stroke="#dae5e4" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="611" cy="478" r="7" fill="#f7e8d3"/><circle cx="700" cy="478" r="7" fill="#f7e8d3"/>
+    <path d="M614 422H704L697 456C691 471 626 471 620 456Z" fill="#9fb9c7"/>
+    <ellipse cx="659" cy="422" rx="46" ry="13" fill="#e9d4b2"/>
+    <path d="M608 425H593M709 425H725" stroke="#617b89" stroke-width="8"/>
+    <path d="M627 421Q659 404 692 421" fill="#f2d4aa"/>
+    <g fill="#d68869" stroke="none"><circle cx="642" cy="419" r="6"/><circle cx="677" cy="421" r="7"/></g>
+    <g fill="#7f9b74" stroke="none"><circle cx="656" cy="417" r="4"/><circle cx="686" cy="417" r="3"/></g>
+  </g>
+  <g fill="none" stroke="#b6aaa0" stroke-width="4" stroke-linecap="round" opacity=".78">
+    <path class="steam-line steam-one" d="M635 397C620 380 646 371 634 353C628 344 632 337 638 331"/>
+    <path class="steam-line steam-two" d="M661 398C648 383 674 368 660 350C653 340 660 330 664 324"/>
+    <path class="steam-line steam-three" d="M686 398C676 383 697 374 687 358C681 349 685 341 691 335"/>
+  </g>
+
+  <!-- foreground counter -->
+  <g filter="url(#soft)">
+    <path d="M200 486H604L626 516H183Z" fill="#fff8e9" stroke="#bba48d" stroke-width="3"/>
+    <path d="M198 516H608V623H198Z" fill="url(#counter)" stroke="#bba48d" stroke-width="3"/>
+    <path d="M216 531H590V608H216Z" fill="none" stroke="#d7c2aa" stroke-width="2"/>
+    <path d="M230 516V623M575 516V623" stroke="#c8ad94" stroke-width="3"/>
+    <path d="M393 516H513L506 598H399Z" fill="url(#gingham)" stroke="#c99987" stroke-width="2"/>
+    <path d="M399 598L409 611L419 598L430 611L440 598L451 611L461 598L472 611L482 598L493 611L506 598" fill="#f2cbbb" stroke="#c99987" stroke-width="2"/>
+  </g>
+
+  <!-- two bowls for two people -->
+  <g filter="url(#soft)" stroke="#7c8f97" stroke-width="2.2">
+    <ellipse cx="289" cy="488" rx="47" ry="11" fill="#8ba6b6" opacity=".2" stroke="none"/>
+    <path d="M250 457H326L318 484C312 499 265 499 258 484Z" fill="#b5cede"/>
+    <ellipse cx="288" cy="457" rx="38" ry="12" fill="#f8f0df"/>
+    <ellipse cx="288" cy="458" rx="29" ry="8" fill="#e7c486" stroke="none"/>
+    <path d="M268 461Q288 470 308 461" fill="none" stroke="#f5e2b9" stroke-width="3"/>
+    <path d="M337 450L365 488" stroke="#9c795c" stroke-width="5"/>
+    <path d="M344 447L372 485" stroke="#c49b77" stroke-width="5"/>
+  </g>
+  <g filter="url(#soft)" stroke="#ae8379" stroke-width="2.2">
+    <ellipse cx="548" cy="491" rx="39" ry="9" fill="#9a7b73" opacity=".15" stroke="none"/>
+    <path d="M516 464H580L573 486C566 499 529 499 523 486Z" fill="#efb6a7"/>
+    <ellipse cx="548" cy="464" rx="32" ry="10" fill="#fff0df"/>
+    <ellipse cx="548" cy="465" rx="24" ry="6" fill="#f0cf9d" stroke="none"/>
+    <path d="M508 453L490 490M514 455L497 492" stroke="#b58a69" stroke-width="4.5"/>
+  </g>
+
+  <!-- house details -->
+  <g transform="translate(709 514)" stroke="#8b7565" stroke-width="2.3" filter="url(#soft)">
+    <path d="M0 26H61V103H0Z" fill="#e6b7a4"/>
+    <path d="M7 35H54V95H7Z" fill="#f8e7d3"/>
+    <circle cx="44" cy="64" r="4" fill="#9b826c"/>
+    <path d="M-8 26H69L57 10H5Z" fill="#b2c6cf"/>
+  </g>
+  <g transform="translate(127 533) rotate(-8)">
+    <path d="M0 0H54V67H0Z" fill="#fffaf0" stroke="#b8a38e" stroke-width="2"/>
+    <path d="M10 15H43M10 25H38M10 35H44M10 45H31" stroke="#b5c3c4" stroke-width="3" stroke-linecap="round"/>
+    <path d="M34-6C27-16 42-21 44-10C50-19 63-9 55-1C50 4 40 4 34-6Z" fill="#e9a99c" stroke="#ae8077" stroke-width="1.8"/>
+  </g>
+  <g fill="#a68f7d" font-family="sans-serif" text-anchor="middle"><text x="451" y="676" font-size="14" letter-spacing="4">OUR LITTLE HOME</text></g>
+  <g fill="#e4a694"><path d="M775 381C765 366 781 357 787 369C793 354 810 365 800 378C793 387 783 390 775 381Z"/><path d="M164 390C157 379 169 373 174 381C179 371 190 379 184 388C178 395 170 396 164 390Z"/></g>
+</svg>
