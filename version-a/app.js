@@ -26,11 +26,11 @@
 
   const SHARED_RECIPES = (Array.isArray(window.HOME_RECIPES) ? window.HOME_RECIPES : []).map(recipe => ({
     ...recipe,
-    categoryName: recipe.kind === 'hotpot' ? '一起涮锅' : recipe.category,
-    seal: recipe.kind === 'hotpot' ? 'ONE WARM POT' : 'HOME KITCHEN',
+    categoryName: recipe.categoryName || (recipe.kind === 'hotpot' ? '一起涮锅' : recipe.category),
+    seal: recipe.seal || (recipe.kind === 'hotpot' ? 'ONE WARM POT' : 'HOME KITCHEN'),
     ingredients: recipe.ingredients.map(ingredient => food(ingredient.name, ingredient.amount, ingredient.unit, ingredient.group))
   }));
-  const DISHES = SHARED_RECIPES.filter(recipe => recipe.kind === 'dish');
+  const DISHES = SHARED_RECIPES.filter(recipe => recipe.kind === 'dish' && !isSoupDish(recipe));
   const HOTPOTS = SHARED_RECIPES.filter(recipe => recipe.kind === 'hotpot');
   const RECIPES = [...SHARED_RECIPES, ...LEGACY_RECIPES];
   const RECIPE_BY_ID = new Map(RECIPES.map(recipe => [recipe.id, recipe]));
@@ -41,6 +41,17 @@
     'army-stew': '韩式部队锅实拍：拉面、午餐肉、年糕与蔬菜',
     'tom-yum-pot': '冬阴功海鲜锅实拍：鲜虾、香茅与柠檬'
   };
+  const MENU_PAGE_SIZE = 12;
+  const BASE_FILTERS = [
+    { id: 'all', label: '全部餐品', kind: 'all' },
+    { id: 'dish', label: '家常小菜', kind: 'dish' },
+    { id: 'hotpot', label: '围炉火锅', kind: 'hotpot' }
+  ];
+  const TAG_LABELS = {
+    quick: '快手小菜', meat: '肉香菜肴', vegetable: '清爽素菜', 'egg-tofu': '蛋与豆腐',
+    seafood: '鱼虾海鲜', staple: '米饭面食', regional: '地方风味', spicy: '香辣风味'
+  };
+  const CATALOG_FILTERS = buildCatalogFilters();
 
   const FORTUNES = [
     '锅里咕嘟咕嘟，今天的不开心先放一放。',
@@ -61,6 +72,9 @@
 
   let state = loadState();
   let currentCategory = 'all';
+  let currentSearch = '';
+  let currentMenuPage = 1;
+  let showAllRecipes = false;
   let randomPicks = [];
   let randomMessage = '';
   let randomFortune = '';
@@ -173,14 +187,86 @@
     'sweet-dumpling': ['sweet-dumpling.webp', '酒酿小圆子实拍']
   };
 
+  function normalizedText(value) {
+    return String(value ?? '').trim().toLocaleLowerCase('zh-CN');
+  }
+
+  function isSoupDish(recipe) {
+    const labels = [recipe.category, recipe.categoryName, ...(Array.isArray(recipe.tags) ? recipe.tags : [])].map(normalizedText);
+    return labels.some(label => ['soup', 'soups', '汤', '汤品', '汤菜', '暖汤', '暖汤粥'].includes(label));
+  }
+
+  function buildCatalogFilters() {
+    const source = window.HOME_FILTERS;
+    const sourceEntries = Array.isArray(source)
+      ? source
+      : Array.isArray(source?.filters)
+        ? source.filters
+        : source && typeof source === 'object'
+          ? Object.entries(source).map(([id, value]) => typeof value === 'string' ? { id, label: value, tag: id } : { id, ...value })
+          : [];
+    const supplied = sourceEntries.map((entry, index) => {
+      if (typeof entry === 'string') return { id: normalizedText(entry), label: TAG_LABELS[normalizedText(entry)] || entry, kind: null, tags: [normalizedText(entry)] };
+      if (!entry || typeof entry !== 'object') return null;
+      const id = normalizedText(entry.id ?? entry.slug ?? entry.value ?? entry.tag ?? entry.key ?? `filter-${index}`);
+      const kindCandidate = normalizedText(entry.kind ?? entry.type ?? entry.value ?? entry.id ?? entry.key);
+      const kind = ['all', 'dish', 'hotpot'].includes(kindCandidate) ? kindCandidate : ['all', 'dish', 'hotpot'].includes(id) ? id : null;
+      const rawTags = kind ? [] : entry.tags ?? entry.tag ?? entry.values ?? entry.value ?? entry.category ?? entry.id ?? entry.key ?? id;
+      const tags = (Array.isArray(rawTags) ? rawTags : [rawTags]).map(normalizedText).filter(Boolean);
+      const rawLabel = entry.label ?? entry.name ?? entry.title ?? entry.categoryName;
+      const label = typeof rawLabel === 'string' ? rawLabel : TAG_LABELS[id] || TAG_LABELS[tags[0]] || id;
+      return { id, label, kind, tags };
+    }).filter(filter => filter && filter.id);
+    const filters = BASE_FILTERS.map(base => {
+      const match = supplied.find(filter => filter.id === base.id || filter.kind === base.kind);
+      return match ? { ...base, label: match.label } : { ...base, tags: [] };
+    });
+    supplied.forEach(filter => {
+      if (!filter.kind && !filters.some(item => item.id === filter.id)) filters.push(filter);
+    });
+    Object.entries(TAG_LABELS).forEach(([tag, label]) => {
+      const exists = filters.some(filter => filter.id === tag || filter.tags?.includes(tag));
+      if (!exists && SHARED_RECIPES.some(recipe => Array.isArray(recipe.tags) && recipe.tags.map(normalizedText).includes(tag))) {
+        filters.push({ id: tag, label, kind: null, tags: [tag] });
+      }
+    });
+    return filters.filter(filter => filter.kind === 'all' || SHARED_RECIPES.some(recipe => filterMatches(recipe, filter)));
+  }
+
+  function filterMatches(dish, filter) {
+    if (!filter || filter.kind === 'all') return true;
+    if (filter.kind) return dish.kind === filter.kind;
+    const dishTerms = [dish.category, dish.categoryName, dish.seal, ...(Array.isArray(dish.tags) ? dish.tags : [])].map(normalizedText);
+    return (filter.tags || []).some(tag => dishTerms.includes(normalizedText(tag)));
+  }
+
+  function recipeSearchText(dish) {
+    const aliases = [dish.aliases, dish.alias, dish.alternateNames, dish.keywords, dish.searchText].flat(2).filter(value => typeof value === 'string' || typeof value === 'number');
+    const tags = (Array.isArray(dish.tags) ? dish.tags : []).flatMap(tag => {
+      const filter = CATALOG_FILTERS.find(item => !item.kind && item.tags?.includes(normalizedText(tag)));
+      const label = filter?.label || TAG_LABELS[tag] || '';
+      return [tag, filter?.id || '', label, label.replace(/\s+/gu, '')];
+    });
+    const ingredients = (dish.ingredients || []).map(ingredient => ingredient.name);
+    return normalizedText([dish.name, dish.category, dish.categoryName, dish.seal, ...aliases, ...tags, ...ingredients].filter(Boolean).join(' '));
+  }
+
+  function searchMatches(dish, query) {
+    const normalizedQuery = normalizedText(query);
+    if (!normalizedQuery) return true;
+    const haystack = recipeSearchText(dish);
+    return normalizedQuery.split(/\s+/u).every(term => haystack.includes(term));
+  }
+
   function dishImage(dish, className = '') {
     if (dish.image) {
-      const alt = CURRENT_PHOTO_ALTS[dish.id] || `${dish.name}的菜品实拍`;
-      return `<img class="dish-photo ${className}" src="${escapeHTML(dish.image)}" width="960" height="720" loading="lazy" alt="${escapeHTML(alt)}">`;
+      const alt = dish.imageAlt || dish.alt || CURRENT_PHOTO_ALTS[dish.id] || `${dish.name}的菜品实拍`;
+      return `<img class="dish-photo ${className}" src="${escapeHTML(dish.image)}" width="960" height="720" loading="lazy" decoding="async" alt="${escapeHTML(alt)}">`;
     }
     const photo = DISH_PHOTOS[dish.id];
-    if (!photo) return `<img class="${className}" src="assets/dishes/${dish.art}.svg" width="160" height="120" loading="lazy" alt="${escapeHTML(dish.name)}的手绘菜品图">`;
-    return `<img class="dish-photo ${className}" src="assets/dishes/${photo[0]}" width="960" height="720" loading="lazy" alt="${photo[1]}：${escapeHTML(dish.name)}">`;
+    if (photo) return `<img class="dish-photo ${className}" src="assets/dishes/${photo[0]}" width="960" height="720" loading="lazy" decoding="async" alt="${photo[1]}：${escapeHTML(dish.name)}">`;
+    if (dish.art) return `<img class="${className}" src="assets/dishes/${escapeHTML(dish.art)}.svg" width="160" height="120" loading="lazy" decoding="async" alt="${escapeHTML(dish.name)}的手绘菜品图">`;
+    return `<span class="dish-name-art ${className}" role="img" aria-label="${escapeHTML(dish.name)}菜谱，暂无成品照片"><strong>${escapeHTML(dish.name)}</strong><small>小八的家常菜谱</small></span>`;
   }
 
   function getDishStats() {
@@ -196,25 +282,62 @@
     return stats;
   }
 
+  function activeCatalogFilter() {
+    return CATALOG_FILTERS.find(filter => filter.id === currentCategory) || CATALOG_FILTERS[0] || BASE_FILTERS[0];
+  }
+
+  function renderCategoryBar(searchedRecipes) {
+    $('#category-bar').innerHTML = CATALOG_FILTERS.map(filter => {
+      const active = filter.id === activeCatalogFilter().id;
+      const count = searchedRecipes.filter(recipe => filterMatches(recipe, filter)).length;
+      return `<button class="filter-chip ${active ? 'is-active' : ''}" type="button" data-category="${escapeHTML(filter.id)}" aria-pressed="${active}" aria-controls="menu-grid">${escapeHTML(filter.label)}<span>${count}</span></button>`;
+    }).join('');
+  }
+
   function renderMenu() {
     const stats = getDishStats();
-    const visibleDishes = currentCategory === 'all' ? SHARED_RECIPES : SHARED_RECIPES.filter(dish => dish.kind === currentCategory);
-    $('#menu-grid').innerHTML = visibleDishes.map(dish => {
-      const added = state.draft.includes(dish.id);
-      const dishStats = stats.get(dish.id);
-      const history = dishStats.count
-        ? `已经一起吃过 ${dishStats.count} 次 · 上次 ${formatShortDate(dishStats.last)}`
-        : '还没有做过 · 第一次也值得记下';
-      return `<article class="dish-card ${added ? 'is-selected' : ''}" data-dish-card="${dish.id}">
-        <div class="dish-art"><span class="dish-number">NO.${String(SHARED_RECIPES.indexOf(dish) + 1).padStart(2, '0')}</span>${dishImage(dish)}<span class="dish-category">${dish.categoryName}</span></div>
-        <div class="dish-info">
-          <div class="dish-title-row"><h3>${dish.name}</h3><span class="dish-time">${icon('clock')}约 ${dish.minutes} 分钟</span></div>
-          <p class="dish-description">${dish.description}</p>
-          <p class="dish-history">${history}</p>
-          <div class="dish-bottom"><span class="dish-seal">${dish.seal}</span><button class="dish-add ${added ? 'is-added' : ''}" type="button" data-add-dish="${dish.id}" aria-pressed="${added}" aria-label="${added ? '从今晚小票移除' : '把'}${dish.name}${added ? '' : '加入今晚小票'}">${icon(added ? 'check' : 'plus')}<span>${added ? '已加入' : '想吃'}</span></button></div>
-        </div>
-      </article>`;
-    }).join('');
+    const filter = activeCatalogFilter();
+    const searchedRecipes = SHARED_RECIPES.filter(dish => searchMatches(dish, currentSearch));
+    const visibleDishes = searchedRecipes.filter(dish => filterMatches(dish, filter));
+    const totalPages = Math.max(1, Math.ceil(visibleDishes.length / MENU_PAGE_SIZE));
+    currentMenuPage = Math.min(currentMenuPage, totalPages);
+    const shownDishes = showAllRecipes ? visibleDishes : visibleDishes.slice((currentMenuPage - 1) * MENU_PAGE_SIZE, currentMenuPage * MENU_PAGE_SIZE);
+    const query = currentSearch.trim();
+
+    renderCategoryBar(searchedRecipes);
+    $('#clear-search').hidden = !currentSearch;
+    $('#menu-result-summary').textContent = query
+      ? `${filter.label} · 找到 ${visibleDishes.length} 道与“${query}”有关的餐品`
+      : `${filter.label} · 共 ${visibleDishes.length} 道餐品`;
+
+    if (!shownDishes.length) {
+      $('#menu-grid').innerHTML = `<div class="menu-empty">${icon('search')}<h3>这一页还没有找到想吃的</h3><p>${query ? `没有餐品匹配“${escapeHTML(query)}”。试试番茄、土豆、豆腐，或清空后慢慢挑。` : '这个分类暂时空着，回全部餐品看看其他选择。'}</p><button class="button button-primary" type="button" id="empty-reset">${icon('close')}清空搜索和分类，看看全部</button></div>`;
+    } else {
+      $('#menu-grid').innerHTML = shownDishes.map(dish => {
+        const added = state.draft.includes(dish.id);
+        const dishStats = stats.get(dish.id) || { count: 0, last: null };
+        const history = dishStats.count
+          ? `已经一起吃过 ${dishStats.count} 次 · 上次 ${formatShortDate(dishStats.last)}`
+          : '还没有做过 · 第一次也值得记下';
+        return `<article class="dish-card ${added ? 'is-selected' : ''}" data-dish-card="${escapeHTML(dish.id)}">
+          <div class="dish-art"><span class="dish-number">NO.${String(SHARED_RECIPES.indexOf(dish) + 1).padStart(2, '0')}</span>${dishImage(dish)}<span class="dish-category">${escapeHTML(dish.categoryName)}</span></div>
+          <div class="dish-info">
+            <div class="dish-title-row"><h3>${escapeHTML(dish.name)}</h3><span class="dish-time">${icon('clock')}约 ${escapeHTML(dish.minutes)} 分钟</span></div>
+            <p class="dish-description">${escapeHTML(dish.description)}</p>
+            <p class="dish-history">${escapeHTML(history)}</p>
+            <div class="dish-bottom"><span class="dish-seal">${escapeHTML(dish.seal)}</span><button class="dish-add ${added ? 'is-added' : ''}" type="button" data-add-dish="${escapeHTML(dish.id)}" aria-pressed="${added}" aria-label="${added ? '从今晚小票移除' : '把'}${escapeHTML(dish.name)}${added ? '' : '加入今晚小票'}">${icon(added ? 'check' : 'plus')}<span>${added ? '已加入' : '想吃'}</span></button></div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    const paginated = visibleDishes.length > MENU_PAGE_SIZE;
+    $('#menu-pagination').hidden = !paginated;
+    $('#page-previous').disabled = showAllRecipes || currentMenuPage <= 1;
+    $('#page-next').disabled = showAllRecipes || currentMenuPage >= totalPages;
+    $('#page-status').textContent = showAllRecipes ? `全部 ${visibleDishes.length} 道` : `第 ${currentMenuPage} / ${totalPages} 页`;
+    $('#menu-show-all').textContent = showAllRecipes ? `改为每页 ${MENU_PAGE_SIZE} 道` : `一次展开全部 ${visibleDishes.length} 道`;
+    $('#menu-show-all').setAttribute('aria-pressed', String(showAllRecipes));
   }
 
   function shoppingSignature() {
@@ -657,17 +780,35 @@
   }
 
   function switchCategory(category) {
-    if (!['all', 'dish', 'hotpot'].includes(category)) return;
+    if (!CATALOG_FILTERS.some(filter => filter.id === category)) return;
     currentCategory = category;
+    currentSearch = '';
+    currentMenuPage = 1;
+    showAllRecipes = false;
+    $('#searchDishes').value = '';
     clearRandom();
     randomPicks = [];
-    $$('.filter-chip').forEach(chip => {
-      const active = chip.dataset.category === category;
-      chip.classList.toggle('is-active', active);
-      chip.setAttribute('aria-pressed', active);
-    });
     renderMenu();
     renderRandom();
+  }
+
+  function updateSearch(value) {
+    currentSearch = value;
+    currentMenuPage = 1;
+    showAllRecipes = false;
+    clearRandom();
+    randomPicks = [];
+    renderMenu();
+    renderRandom();
+  }
+
+  function changeMenuPage(delta) {
+    if (showAllRecipes) return;
+    const visibleCount = SHARED_RECIPES.filter(dish => filterMatches(dish, activeCatalogFilter()) && searchMatches(dish, currentSearch)).length;
+    const totalPages = Math.max(1, Math.ceil(visibleCount / MENU_PAGE_SIZE));
+    currentMenuPage = Math.max(1, Math.min(totalPages, currentMenuPage + delta));
+    renderMenu();
+    $('#menu-grid').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
   }
 
   function switchView(target, preserveScroll = false) {
@@ -974,7 +1115,29 @@
       renderShoppingProgress();
     });
 
-    $$('.filter-chip').forEach(button => button.addEventListener('click', () => switchCategory(button.dataset.category)));
+    $('#category-bar').addEventListener('click', event => {
+      const button = event.target.closest('[data-category]');
+      if (button) switchCategory(button.dataset.category);
+    });
+    $('#searchDishes').addEventListener('input', event => updateSearch(event.target.value));
+    $('#clear-search').addEventListener('click', () => {
+      $('#searchDishes').value = '';
+      updateSearch('');
+      $('#searchDishes').focus();
+    });
+    $('#menu-grid').addEventListener('click', event => {
+      if (!event.target.closest('#empty-reset')) return;
+      switchCategory('all');
+      $('#searchDishes').focus();
+    });
+    $('#page-previous').addEventListener('click', () => changeMenuPage(-1));
+    $('#page-next').addEventListener('click', () => changeMenuPage(1));
+    $('#menu-show-all').addEventListener('click', () => {
+      showAllRecipes = !showAllRecipes;
+      currentMenuPage = 1;
+      renderMenu();
+      if (!showAllRecipes) $('#menu-grid').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    });
 
     $('#random-pick').addEventListener('click', pickRandomDishes);
     $('#random-results').addEventListener('click', event => {
@@ -1062,9 +1225,6 @@
   }
 
   function init() {
-    $('#all-dish-count').textContent = SHARED_RECIPES.length;
-    $('#small-dish-count').textContent = DISHES.length;
-    $('#hotpot-count').textContent = HOTPOTS.length;
     syncShoppingScope();
     bindEvents();
     renderAll();

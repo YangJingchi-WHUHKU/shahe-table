@@ -1,0 +1,273 @@
+Catalog photo provenance — generated from actual local files on 2026-12-03
+Every HowToCook image below came from the exact recipe folder shown. Repository license: Unlicense.
+Repository: https://github.com/Anduin2017/HowToCook
+License: https://github.com/Anduin2017/HowToCook/blob/master/LICENSE
+Images were decoded successfully, resized to longest edge <= 900px, converted to WebP, and reviewed in contact sheets.
+
+kung-pao-chicken | dishes/meat_dish/宫保鸡丁/宫保鸡丁.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/宫保鸡丁/宫保鸡丁.jpg
+  local: shared/catalog/kung-pao-chicken.webp | 900x900 | Unlicense
+twice-cooked-pork | dishes/meat_dish/回锅肉/2.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/回锅肉/2.jpeg
+  local: shared/catalog/twice-cooked-pork.webp | 900x675 | Unlicense
+braised-pork | dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.jpeg
+  local: shared/catalog/braised-pork.webp | 900x675 | Unlicense
+sweet-sour-ribs | dishes/meat_dish/糖醋排骨/2.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/糖醋排骨/2.jpeg
+  local: shared/catalog/sweet-sour-ribs.webp | 900x675 | Unlicense
+mushroom-chicken | dishes/meat_dish/香菇滑鸡/香菇滑鸡.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/香菇滑鸡/香菇滑鸡.jpg
+  local: shared/catalog/mushroom-chicken.webp | 701x900 | Unlicense
+air-fryer-wings | dishes/semi-finished/空气炸锅鸡翅中/鸡翅中_0.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/semi-finished/空气炸锅鸡翅中/鸡翅中_0.jpg
+  local: shared/catalog/air-fryer-wings.webp | 900x675 | Unlicense
+big-plate-chicken | dishes/meat_dish/新疆大盘鸡/大盘鸡.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/新疆大盘鸡/大盘鸡.jpeg
+  local: shared/catalog/big-plate-chicken.webp | 900x676 | Unlicense
+black-pepper-beef | dishes/meat_dish/黑椒牛柳/黑椒牛柳.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/黑椒牛柳/黑椒牛柳.jpg
+  local: shared/catalog/black-pepper-beef.webp | 900x675 | Unlicense
+tomato-potato-beef | dishes/meat_dish/西红柿土豆炖牛肉/abaaba_1.png
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/西红柿土豆炖牛肉/abaaba_1.png
+  local: shared/catalog/tomato-potato-beef.webp | 675x900 | Unlicense
+boiled-beef | dishes/meat_dish/水煮牛肉/sznr1.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/水煮牛肉/sznr1.jpg
+  local: shared/catalog/boiled-beef.webp | 750x500 | Unlicense
+guizhou-chicken | dishes/meat_dish/贵州辣子鸡/贵州辣子鸡.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/贵州辣子鸡/贵州辣子鸡.jpg
+  local: shared/catalog/guizhou-chicken.webp | 897x900 | Unlicense
+dry-fried-chicken | dishes/meat_dish/干煸仔鸡/干煸仔鸡成品.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/干煸仔鸡/干煸仔鸡成品.jpg
+  local: shared/catalog/dry-fried-chicken.webp | 900x675 | Unlicense
+celery-pork | dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.jpg
+  local: shared/catalog/celery-pork.webp | 705x900 | Unlicense
+dace-lettuce | dishes/meat_dish/豆豉鲮鱼油麦菜/豆豉鲮鱼油麦菜成品.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/豆豉鲮鱼油麦菜/豆豉鲮鱼油麦菜成品.jpg
+  local: shared/catalog/dace-lettuce.webp | 675x900 | Unlicense
+beer-duck | dishes/meat_dish/啤酒鸭/啤酒鸭.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/啤酒鸭/啤酒鸭.jpg
+  local: shared/catalog/beer-duck.webp | 494x550 | Unlicense
+curry-beef | dishes/meat_dish/咖喱肥牛/咖喱肥牛.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/咖喱肥牛/咖喱肥牛.jpg
+  local: shared/catalog/curry-beef.webp | 900x675 | Unlicense
+winter-melon-pork | dishes/meat_dish/冬瓜酿肉/冬瓜酿肉成品.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/冬瓜酿肉/冬瓜酿肉成品.jpg
+  local: shared/catalog/winter-melon-pork.webp | 675x900 | Unlicense
+boiled-shrimp | dishes/aquatic/白灼虾/白灼虾.webp
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/白灼虾/白灼虾.webp
+  local: shared/catalog/boiled-shrimp.webp | 900x607 | Unlicense
+braised-prawns | dishes/aquatic/油焖大虾/油焖大虾.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/油焖大虾/油焖大虾.jpg
+  local: shared/catalog/braised-prawns.webp | 900x675 | Unlicense
+steamed-seabass | dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.jpg
+  local: shared/catalog/steamed-seabass.webp | 675x900 | Unlicense
+scallion-mandarin-fish | dishes/aquatic/葱油桂鱼/葱油桂鱼.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/葱油桂鱼/葱油桂鱼.jpg
+  local: shared/catalog/scallion-mandarin-fish.webp | 900x675 | Unlicense
+di-san-xian | dishes/vegetable_dish/地三鲜/地三鲜.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/地三鲜/地三鲜.jpg
+  local: shared/catalog/di-san-xian.webp | 668x597 | Unlicense
+dry-pot-cauliflower | dishes/vegetable_dish/干锅花菜/干锅花菜.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/干锅花菜/干锅花菜.jpg
+  local: shared/catalog/dry-pot-cauliflower.webp | 900x596 | Unlicense
+hand-torn-cabbage | dishes/vegetable_dish/手撕包菜/4.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/手撕包菜/4.jpeg
+  local: shared/catalog/hand-torn-cabbage.webp | 900x675 | Unlicense
+salt-pepper-corn | dishes/vegetable_dish/椒盐玉米/椒盐玉米.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/椒盐玉米/椒盐玉米.jpeg
+  local: shared/catalog/salt-pepper-corn.webp | 900x600 | Unlicense
+lotus-root-cubes | dishes/vegetable_dish/小炒藕丁/小炒藕丁.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/小炒藕丁/小炒藕丁.jpg
+  local: shared/catalog/lotus-root-cubes.webp | 900x675 | Unlicense
+braised-winter-melon | dishes/vegetable_dish/红烧冬瓜/2.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/红烧冬瓜/2.jpeg
+  local: shared/catalog/braised-winter-melon.webp | 900x675 | Unlicense
+wood-ear-salad | dishes/vegetable_dish/凉拌木耳/10.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/凉拌木耳/10.jpg
+  local: shared/catalog/wood-ear-salad.webp | 675x900 | Unlicense
+qianlong-cabbage | dishes/vegetable_dish/乾隆白菜/乾隆白菜.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/乾隆白菜/乾隆白菜.jpg
+  local: shared/catalog/qianlong-cabbage.webp | 900x505 | Unlicense
+tiger-peppers | dishes/vegetable_dish/虎皮青椒/虎皮青椒.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/虎皮青椒/虎皮青椒.jpg
+  local: shared/catalog/tiger-peppers.webp | 900x636 | Unlicense
+garlic-water-spinach | dishes/vegetable_dish/蒜蓉空心菜/1.JPG
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/蒜蓉空心菜/1.JPG
+  local: shared/catalog/garlic-water-spinach.webp | 675x900 | Unlicense
+onion-egg | dishes/vegetable_dish/洋葱炒鸡蛋/1.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/洋葱炒鸡蛋/1.jpeg
+  local: shared/catalog/onion-egg.webp | 900x675 | Unlicense
+spinach-egg | dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋.jpg
+  local: shared/catalog/spinach-egg.webp | 900x728 | Unlicense
+zucchini-egg | dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.jpeg
+  local: shared/catalog/zucchini-egg.webp | 400x400 | Unlicense
+silky-egg | dishes/vegetable_dish/炒滑蛋/炒滑蛋.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/炒滑蛋/炒滑蛋.jpg
+  local: shared/catalog/silky-egg.webp | 900x675 | Unlicense
+steamed-egg-custard | dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.jpg
+  local: shared/catalog/steamed-egg-custard.webp | 899x900 | Unlicense
+cabbage-egg-noodles | dishes/vegetable_dish/包菜炒鸡蛋粉丝/1.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/包菜炒鸡蛋粉丝/1.jpg
+  local: shared/catalog/cabbage-egg-noodles.webp | 900x675 | Unlicense
+bibimbap | dishes/staple/韩式拌饭/韩式拌饭.png
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/韩式拌饭/韩式拌饭.png
+  local: shared/catalog/bibimbap.webp | 414x308 | Unlicense
+shaanxi-noodles | dishes/staple/陕西油泼面/成品.png
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/陕西油泼面/成品.png
+  local: shared/catalog/shaanxi-noodles.webp | 400x480 | Unlicense
+henan-steamed-noodles | dishes/staple/河南蒸面条/河南蒸面条.png
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/河南蒸面条/河南蒸面条.png
+  local: shared/catalog/henan-steamed-noodles.webp | 640x853 | Unlicense
+gyudon | dishes/staple/日式肥牛丼饭/成品.png
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/日式肥牛丼饭/成品.png
+  local: shared/catalog/gyudon.webp | 877x534 | Unlicense
+ham-rice-ball | dishes/staple/火腿饭团/饭团.png
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/火腿饭团/饭团.png
+  local: shared/catalog/ham-rice-ball.webp | 602x564 | Unlicense
+fried-liangfen | dishes/staple/炒凉粉/炒凉粉成品.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/炒凉粉/炒凉粉成品.jpg
+  local: shared/catalog/fried-liangfen.webp | 835x900 | Unlicense
+sausage-claypot-rice | dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.png
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.png
+  local: shared/catalog/sausage-claypot-rice.webp | 630x469 | Unlicense
+taro-candy | dishes/dessert/反沙芋头/反沙芋头成品.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/反沙芋头/反沙芋头成品.jpg
+  local: shared/catalog/taro-candy.webp | 675x900 | Unlicense
+snow-crisp | dishes/dessert/雪花酥/雪花酥成品.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/雪花酥/雪花酥成品.jpg
+  local: shared/catalog/snow-crisp.webp | 900x900 | Unlicense
+herbal-jelly | dishes/dessert/龟苓膏/龟苓膏成品.jpg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/龟苓膏/龟苓膏成品.jpg
+  local: shared/catalog/herbal-jelly.webp | 296x197 | Unlicense
+lettuce-pancake | dishes/vegetable_dish/莴笋叶煎饼/3.jpeg
+  original: https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/莴笋叶煎饼/3.jpeg
+  local: shared/catalog/lettuce-pancake.webp | 900x675 | Unlicense
+
+Legacy local matching photographs
+tomato-egg | shared/assets/dishes/tomato-egg.webp
+  local: shared/catalog/tomato-egg.webp | Photo by Helen Van on Unsplash | https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-6QE9lltiDvc | https://images.unsplash.com/photo-1629180052394-bedb0e4445fd | Unsplash License
+garlic-shrimp | shared/assets/dishes/garlic-shrimp.webp
+  local: shared/catalog/garlic-shrimp.webp | Photo by Mika Baumeister on Unsplash | https://unsplash.com/photos/a-frying-pan-filled-with-cooked-shrimp-MfGOZ4EhSsM | https://images.unsplash.com/photo-1633504581786-316c8002b1b9 | Unsplash License
+teriyaki-chicken | shared/assets/dishes/teriyaki-chicken-rice.webp
+  local: shared/catalog/teriyaki-chicken.webp | Photo by Travis Palma on Unsplash | https://unsplash.com/photos/glazed-chicken-rice-bowl-with-sesame-R_KF4TPN8jk | https://images.unsplash.com/photo-1791386797753-52e421960216 | Unsplash License
+pepper-pork | shared/assets/dishes/pepper-pork.webp
+  local: shared/catalog/pepper-pork.webp | Photo by tommao wang on Unsplash | https://unsplash.com/photos/stir-fried-green-peppers-and-meat-on-a-plate-2BisSMbmSaM | https://images.unsplash.com/photo-1758762582827-e26f67c5eb6e | Unsplash License
+mushroom-greens | shared/assets/dishes/mushroom-greens.webp
+  local: shared/catalog/mushroom-greens.webp | Photo by Harrison Chang on Unsplash | https://unsplash.com/photos/two-plates-of-food-on-a-wooden-table-VLO2S36I7Gc | https://images.unsplash.com/photo-1740797936284-fc9637e0f28b | Unsplash License
+mapo-tofu | shared/assets/dishes/mapo-tofu.webp
+  local: shared/catalog/mapo-tofu.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/mapo-tofu-with-green-onions-zEY4cH_QADs | https://images.unsplash.com/photo-1788603930622-636954e00065 | Unsplash License
+teriyaki-salmon | shared/assets/dishes/teriyaki-salmon.webp
+  local: shared/catalog/teriyaki-salmon.webp | Photo by Michael Kahn on Unsplash | https://unsplash.com/photos/a-black-bowl-filled-with-meat-and-broccoli-uLQEP0a5DOg | https://images.unsplash.com/photo-1684815595429-cf46bff6294f | Unsplash License
+potato-shreds | shared/assets/dishes/potato-shreds.webp
+  local: shared/catalog/potato-shreds.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/potato-stir-fry-and-cucumber-salad-aAnJsjLdXuM | https://images.unsplash.com/photo-1789999376136-f55049c3a26d | Unsplash License
+tomato-beef-pot | shared/assets/dishes/tomato-beef.webp
+  local: shared/catalog/tomato-beef-pot.webp | Photo by Nathan Dumlao on Unsplash | https://unsplash.com/photos/cooked-food-in-white-ceramic-bowl-1lAIRAsv3C4 | https://images.unsplash.com/photo-1608500218861-01091cdc501e | Unsplash License
+army-stew | shared/assets/budae-jjigae.webp
+  local: shared/catalog/army-stew.webp | https://pixabay.com/photos/korean-food-food-ramen-dish-meal-6211497/ | Pixabay Content License
+tom-yum-pot | shared/assets/tom-yum.webp
+  local: shared/catalog/tom-yum-pot.webp | https://pixabay.com/photos/spicy-prawn-soup-hot-and-sour-soup-2251015/ | Pixabay Content License
+
+Ingredient-reference-only photographs (not represented as a specific finished hotpot)
+sukiyaki | https://unsplash.com/photos/a-table-laden-with-ingredients-for-a-hot-pot-meal-5DKV_xsuw9o | shared/catalog/hotpot-ingredients.webp | 火锅食材与涮锅场景参考，不作为该具体成品的实拍
+coconut-chicken | https://unsplash.com/photos/a-table-laden-with-ingredients-for-a-hot-pot-meal-5DKV_xsuw9o | shared/catalog/hotpot-ingredients.webp | 火锅食材与涮锅场景参考，不作为该具体成品的实拍
+spicy-hotpot | https://unsplash.com/photos/a-table-laden-with-ingredients-for-a-hot-pot-meal-5DKV_xsuw9o | shared/catalog/hotpot-ingredients.webp | 火锅食材与涮锅场景参考，不作为该具体成品的实拍
+
+No reliable matching photograph: image=null and explicit CSS/SVG fallback
+chaoshan-beef-pot | no unrelated substitute used
+mushroom-vegetable-pot | no unrelated substitute used
+sour-cabbage-pork-pot | no unrelated substitute used
+kimchi-tofu-pot | no unrelated substitute used
+cola-wings | no unrelated substitute used
+yellow-braised-chicken | no unrelated substitute used
+white-cut-chicken | no unrelated substitute used
+mouthwatering-chicken | no unrelated substitute used
+salt-baked-chicken | no unrelated substitute used
+garlic-ribs | no unrelated substitute used
+steamed-ribs-black-bean | no unrelated substitute used
+braised-pork-trotter | no unrelated substitute used
+beijing-pork | no unrelated substitute used
+yuxiang-pork | no unrelated substitute used
+cumin-beef | no unrelated substitute used
+scallion-beef | no unrelated substitute used
+curry-chicken | no unrelated substitute used
+braised-fish | no unrelated substitute used
+sweet-sour-fish | no unrelated substitute used
+pan-fried-hairtail | no unrelated substitute used
+garlic-vermicelli-shrimp | no unrelated substitute used
+spicy-shrimp | no unrelated substitute used
+celery-squid | no unrelated substitute used
+black-bean-clams | no unrelated substitute used
+shrimp-egg | no unrelated substitute used
+braised-tofu | no unrelated substitute used
+home-style-tofu | no unrelated substitute used
+tomato-tofu | no unrelated substitute used
+preserved-egg-tofu | no unrelated substitute used
+yuxiang-eggplant | no unrelated substitute used
+garlic-eggplant | no unrelated substitute used
+vinegar-cabbage | no unrelated substitute used
+garlic-broccoli | no unrelated substitute used
+dry-fried-green-beans | no unrelated substitute used
+oyster-lettuce | no unrelated substitute used
+garlic-spinach | no unrelated substitute used
+smashed-cucumber | no unrelated substitute used
+spinach-glass-noodle-salad | no unrelated substitute used
+vinegar-bean-sprouts | no unrelated substitute used
+king-oyster-mushroom-stirfry | no unrelated substitute used
+steamed-pumpkin | no unrelated substitute used
+chive-egg | no unrelated substitute used
+fried-rice-egg | no unrelated substitute used
+scallion-noodles | no unrelated substitute used
+tomato-egg-noodles | no unrelated substitute used
+fried-dumplings | no unrelated substitute used
+beef-chow-fun | no unrelated substitute used
+scallion-egg-pancake | no unrelated substitute used
+guizhou-sour-fish-pot | no unrelated substitute used
+cantonese-congee-pot | no unrelated substitute used
+
+Original shared/credits.txt notice (copied verbatim)
+==========================================
+Shared food photographs are stored locally; no runtime hotlinks.
+
+hotpot-ingredients.webp: Photo by Seungmin Yoon on Unsplash, https://unsplash.com/photos/a-table-laden-with-ingredients-for-a-hot-pot-meal-5DKV_xsuw9o, Unsplash License.
+budae-jjigae.webp: Photo by kps7942 on Pixabay, https://pixabay.com/photos/korean-food-food-ramen-dish-meal-6211497/, Pixabay Content License.
+tom-yum.webp: Photo by Waratharn on Pixabay, https://pixabay.com/photos/spicy-prawn-soup-hot-and-sour-soup-2251015/, Pixabay Content License.
+dishes/*: authors and source pages listed in dishes/credits.txt. Raw hotpot ingredient photographs are not represented as a specific finished dish.
+
+The original Chiikawa character reference was supplied privately by the user; pixel/cinema/garden/convenience/pop-up pages do not need to display that character.
+
+
+Original shared/assets/dishes/credits.txt notice (copied verbatim)
+====================================================
+Local dish/ingredient photographs
+Source: Unsplash; license: https://unsplash.com/license
+Files were resized and converted to WebP; no runtime hotlinking is required.
+
+tomato-beef.webp | Photo by Nathan Dumlao on Unsplash | https://unsplash.com/photos/cooked-food-in-white-ceramic-bowl-1lAIRAsv3C4 | https://images.unsplash.com/photo-1608500218861-01091cdc501e
+cream-chicken.webp | Photo by Zayed Ahmed Zadu on Unsplash | https://unsplash.com/photos/a-plate-with-rice-mixed-vegetables-and-creamy-chicken-ITh60nlLTFk | https://images.unsplash.com/photo-1784902540709-082442918309
+broccoli.webp | Photo by Louis Hansel on Unsplash | https://unsplash.com/photos/green-broccoli-on-brown-wooden-chopping-board-h39GHaRssNo | https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c
+peach-yogurt.webp | Photo by Sara Iovino on Unsplash | https://unsplash.com/photos/sliced-fruit-in-white-ceramic-bowl-wF9-2UljgVE | https://images.unsplash.com/photo-1600707482842-ea7ec73daa90
+sweet-dumpling.webp | Photo by zheng juan on Unsplash | https://unsplash.com/photos/bowl-with-food-MeOcZyu5BM0 | https://images.unsplash.com/photo-1545217431-172646ec8de6
+garlic-shrimp.webp | Photo by Mika Baumeister on Unsplash | https://unsplash.com/photos/a-frying-pan-filled-with-cooked-shrimp-MfGOZ4EhSsM | https://images.unsplash.com/photo-1633504581786-316c8002b1b9
+mushroom-greens.webp | Photo by Harrison Chang on Unsplash | https://unsplash.com/photos/two-plates-of-food-on-a-wooden-table-VLO2S36I7Gc | https://images.unsplash.com/photo-1740797936284-fc9637e0f28b
+mapo-tofu.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/mapo-tofu-with-green-onions-zEY4cH_QADs | https://images.unsplash.com/photo-1788603930622-636954e00065
+melon-meatball-soup.webp | Photo by Hanxiao Xu on Unsplash | https://unsplash.com/photos/green-vegetable-on-white-ceramic-bowl-PtrSnLg8hzc | https://images.unsplash.com/photo-1603087132487-c420466d5856
+pepper-pork.webp | Photo by tommao wang on Unsplash | https://unsplash.com/photos/stir-fried-green-peppers-and-meat-on-a-plate-2BisSMbmSaM | https://images.unsplash.com/photo-1758762582827-e26f67c5eb6e
+teriyaki-salmon.webp | Photo by Michael Kahn on Unsplash | https://unsplash.com/photos/a-black-bowl-filled-with-meat-and-broccoli-uLQEP0a5DOg | https://images.unsplash.com/photo-1684815595429-cf46bff6294f
+dumplings.webp | Photo by charlesdeluvio on Unsplash | https://unsplash.com/photos/three-white-dimsum-on-brown-bowl-D-vDQMTfAAU | https://images.unsplash.com/photo-1496116218417-1a781b1c416c
+potato-shreds.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/potato-stir-fry-and-cucumber-salad-aAnJsjLdXuM | https://images.unsplash.com/photo-1789999376136-f55049c3a26d
+chicken-soba.webp | Photo by Donghun Shin on Unsplash | https://unsplash.com/photos/a-close-up-of-a-plate-of-food-on-a-table-HMs8QhgJUTM | https://images.unsplash.com/photo-1692934938643-326c3970825f
+scallion-noodles.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/scallion-oil-noodles-with-chili-sauce-x7obWmL_fZg | https://images.unsplash.com/photo-1791409484396-38d424cd1c70
+pumpkin-porridge.webp | Photo by Theo Lonic on Unsplash | https://unsplash.com/photos/a-bowl-of-yellow-food-with-chopped-nuts-yK4K9DKU40I | https://images.unsplash.com/photo-1783153978844-3d4dbbc06f94
+tomato-egg.webp | Photo by Helen Van on Unsplash | https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-6QE9lltiDvc | https://images.unsplash.com/photo-1629180052394-bedb0e4445fd
+corn-rib-soup.webp | Photo by Estúdio Bloom on Unsplash | https://unsplash.com/photos/yellow-corn-on-white-ceramic-plate-Sk8eWqGLG18 | https://images.unsplash.com/photo-1590005176489-db2e714711fc
+cucumber-shrimp.webp | Photo by Hong Nguyen on Unsplash | https://unsplash.com/photos/a-plate-of-salad-with-shrimp-looks-appetizing-s1FitAZpDi8 | https://images.unsplash.com/photo-1749146878349-b6dc0f931d5d
+tofu-tomato-soup.webp | Photo by Fernando Lavin on Unsplash | https://unsplash.com/photos/a-white-bowl-filled-with-soup-on-top-of-a-tiled-floor-nowTu3Mo5ls | https://images.unsplash.com/photo-1684866907269-2248f7334a09
+teriyaki-chicken-rice.webp | Photo by Travis Palma on Unsplash | https://unsplash.com/photos/glazed-chicken-rice-bowl-with-sesame-R_KF4TPN8jk | https://images.unsplash.com/photo-1791386797753-52e421960216
+fried-dumplings.webp | Photo by Boggy B on Unsplash | https://unsplash.com/photos/fried-dumplings-arranged-on-a-rectangular-plate-z4DHopJ4bFI | https://images.unsplash.com/photo-1783636859089-089e7c5a8423
+

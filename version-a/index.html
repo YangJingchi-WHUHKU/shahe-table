@@ -13,6 +13,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <a href="../version-c/" style="position:fixed;right:14px;bottom:14px;z-index:1000;padding:6px 10px;border:1px solid #9b927f;border-radius:4px;color:#473f37;background:#fffaf0eb;font:12px/1.4 sans-serif;text-decoration:none;opacity:.78;">看看另一个方案</a>
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
@@ -41,6 +42,7 @@
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5M12 13h5M12 17h5"/></symbol>
       <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C9 1 3 7 5 15c2 7 13 7 15-12ZM3 22 15 10M8 17l-1-6M11 14h6"/></symbol>
       <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
     </defs>
   </svg>
 
@@ -126,10 +128,17 @@
           </button>
         </div>
 
-        <div class="filter-row" role="group" aria-label="按菜品类型筛选">
-          <button class="filter-chip is-active" type="button" data-category="all" aria-pressed="true">全部餐品<span id="all-dish-count">14</span></button>
-          <button class="filter-chip" type="button" data-category="dish" aria-pressed="false">家常小菜<span id="small-dish-count">8</span></button>
-          <button class="filter-chip" type="button" data-category="hotpot" aria-pressed="false">围炉火锅<span id="hotpot-count">6</span></button>
+        <div class="catalog-tools">
+          <div class="catalog-search-row">
+            <div class="dish-search" role="search">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <label class="visually-hidden" for="searchDishes">搜索菜名、别名、主要食材或分类</label>
+              <input id="searchDishes" type="search" placeholder="搜番茄 / 豆腐 / 鸡肉" autocomplete="off" enterkeyhint="search" aria-controls="menu-grid">
+              <button class="search-clear" id="clear-search" type="button" aria-label="清空搜索" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <p class="catalog-result-summary" id="menu-result-summary" aria-live="polite"></p>
+          </div>
+          <div class="filter-row" id="category-bar" role="group" aria-label="按餐品种类和标签筛选"></div>
         </div>
 
         <div id="random-results" class="random-results" hidden aria-live="polite"></div>
@@ -137,6 +146,14 @@
         <div class="ordering-layout">
           <div>
             <div class="menu-grid" id="menu-grid"></div>
+            <nav class="menu-pagination" id="menu-pagination" aria-label="菜谱分页" hidden>
+              <div class="page-steppers">
+                <button class="page-button" id="page-previous" type="button"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>上一页</button>
+                <output id="page-status" aria-live="polite"></output>
+                <button class="page-button" id="page-next" type="button">下一页<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+              </div>
+              <button class="text-link" id="menu-show-all" type="button"></button>
+            </nav>
             <div class="menu-footnote"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>做过几次、上次什么时候吃，都只从你们真实的完成记录里算。</span></div>
           </div>
 

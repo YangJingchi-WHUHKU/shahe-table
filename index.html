@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="今晚想去哪儿吃饭？从小八家庭食堂的八种生活风格里，挑一张喜欢的饭桌。">
+  <meta name="description" content="今晚想去哪儿吃饭？从小八家庭食堂的两种生活风格里，挑一张喜欢的饭桌。">
   <meta name="theme-color" content="#f3f1e8">
   <title>今晚想去哪儿吃饭？｜小八的家庭食堂</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d382c'/%3E%3Cg fill='%23f0d478'%3E%3Cpath d='M12 12h17v17H12zM35 12h17v17H35zM12 35h17v17H12zM35 35h17v17H35z'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d382c'/%3E%3Cg fill='%23f0d478'%3E%3Cpath d='M12 12h17v17H12zM35 12h17v17H35zM12 35h17v17H35zM35 35h17v17H35z'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="gallery.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="gallery.js" defer></script>
@@ -17,58 +17,45 @@
       <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
       <symbol id="icon-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
       <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></symbol>
-      <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="m4 6 2-2 12 12 2 2M4 18l2 2 5-5m3-3 4-4 2-2M16 4h5v5M16 15h5v5"/></symbol>
     </defs>
   </svg>
 
-  <a class="skip-link" href="#room-directory">跳到八间房的目录</a>
+  <a class="skip-link" href="#room-directory">跳到两种风格的目录</a>
 
   <header class="lobby-header">
     <a class="brand" href="./" aria-label="小八的家庭食堂，选房首页">
       <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="brand-copy">小八的家庭食堂<small>THE DINNER LOBBY</small></span>
     </a>
-    <p class="open-sign"><span aria-hidden="true"></span>八种日常 · 今晚开门</p>
+    <p class="open-sign"><span aria-hidden="true"></span>两种日常 · 今晚开门</p>
   </header>
 
   <main class="lobby" id="main">
     <div class="lobby-grid">
       <section class="lobby-intro" aria-labelledby="lobby-title">
         <div class="intro-copy">
-          <p class="eyebrow"><span>08</span> ROOMS FOR EVERYDAY LIFE</p>
+          <p class="eyebrow"><span>02</span> ROOMS FOR EVERYDAY LIFE</p>
           <h1 id="lobby-title">今晚想去<br><em>哪儿吃饭？</em></h1>
-          <p class="intro-description">八种生活风格，八张今晚的饭桌。<br>先挑一种喜欢，再走进去点菜。</p>
-        </div>
-
-        <div class="random-area" id="random-area">
-          <button class="random-button" id="random-room" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#icon-shuffle"/></svg>
-            <span>随机逛逛</span>
-            <small>本地随机 · 不是 AI 推荐</small>
-          </button>
-          <div class="random-result" id="random-result" hidden>
-            <p id="random-message" role="status" aria-live="polite" aria-atomic="true"></p>
-            <a id="random-link" href="./version-a/"><span>去这间</span><svg class="icon" aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
-          </div>
+          <p class="intro-description">两种生活风格，两张今晚的饭桌。<br>先挑一种喜欢，再走进去点菜。</p>
         </div>
 
         <section class="directory" id="room-directory" aria-labelledby="directory-title">
           <div class="directory-heading">
-            <h2 id="directory-title">八间小馆，先比再看</h2>
+            <h2 id="directory-title">两种风格，先比再看</h2>
             <p>先点选，再走进喜欢的房间 →</p>
           </div>
-          <div class="room-directory" role="tablist" aria-label="八种食堂风格" aria-orientation="vertical">
+          <noscript>
+            <nav class="no-js-versions" aria-label="无 JavaScript 时的版本入口">
+              <a href="./version-a/index.html">A · 奶油绘本</a>
+              <a href="./version-c/index.html">C · 生活手帐</a>
+            </nav>
+          </noscript>
+          <div class="room-directory" role="tablist" aria-label="两种食堂风格" aria-orientation="vertical">
             <div class="room-option" data-theme="a">
               <button class="room-select" id="room-tab-a" type="button" role="tab" data-room="a" aria-controls="room-panel-a" aria-selected="true" tabindex="0">
                 <span class="room-letter" aria-hidden="true">A</span><span class="room-name">奶油绘本<small>CREAM STORYBOOK</small></span>
               </button>
               <a class="room-direct" href="./version-a/" aria-label="直接进入 A 奶油绘本"><span class="direct-label">进入</span><svg class="icon" aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
-            </div>
-            <div class="room-option" data-theme="b">
-              <button class="room-select" id="room-tab-b" type="button" role="tab" data-room="b" aria-controls="room-panel-b" aria-selected="false" tabindex="-1">
-                <span class="room-letter" aria-hidden="true">B</span><span class="room-name">暖灯食堂<small>WARM LIGHT DINER</small></span>
-              </button>
-              <a class="room-direct" href="./version-b/" aria-label="直接进入 B 暖灯食堂"><span class="direct-label">进入</span><svg class="icon" aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
             </div>
             <div class="room-option" data-theme="c">
               <button class="room-select" id="room-tab-c" type="button" role="tab" data-room="c" aria-controls="room-panel-c" aria-selected="false" tabindex="-1">
@@ -76,42 +63,12 @@
               </button>
               <a class="room-direct" href="./version-c/" aria-label="直接进入 C 生活手帐"><span class="direct-label">进入</span><svg class="icon" aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
             </div>
-            <div class="room-option" data-theme="d">
-              <button class="room-select" id="room-tab-d" type="button" role="tab" data-room="d" aria-controls="room-panel-d" aria-selected="false" tabindex="-1">
-                <span class="room-letter" aria-hidden="true">D</span><span class="room-name">像素小食堂<small>PIXEL SUPPER CLUB</small></span>
-              </button>
-              <a class="room-direct" href="./version-d/" aria-label="直接进入 D 像素小食堂"><span class="direct-label">进入</span><svg class="icon" aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
-            </div>
-            <div class="room-option" data-theme="e">
-              <button class="room-select" id="room-tab-e" type="button" role="tab" data-room="e" aria-controls="room-panel-e" aria-selected="false" tabindex="-1">
-                <span class="room-letter" aria-hidden="true">E</span><span class="room-name">今晚开映<small>DINNER AT THE MOVIES</small></span>
-              </button>
-              <a class="room-direct" href="./version-e/" aria-label="直接进入 E 今晚开映"><span class="direct-label">进入</span><svg class="icon" aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
-            </div>
-            <div class="room-option" data-theme="f">
-              <button class="room-select" id="room-tab-f" type="button" role="tab" data-room="f" aria-controls="room-panel-f" aria-selected="false" tabindex="-1">
-                <span class="room-letter" aria-hidden="true">F</span><span class="room-name">玻璃花房<small>THE GLASSHOUSE</small></span>
-              </button>
-              <a class="room-direct" href="./version-f/" aria-label="直接进入 F 玻璃花房"><span class="direct-label">进入</span><svg class="icon" aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
-            </div>
-            <div class="room-option" data-theme="g">
-              <button class="room-select" id="room-tab-g" type="button" role="tab" data-room="g" aria-controls="room-panel-g" aria-selected="false" tabindex="-1">
-                <span class="room-letter" aria-hidden="true">G</span><span class="room-name">街角便利食堂<small>THE CORNER STORE</small></span>
-              </button>
-              <a class="room-direct" href="./version-g/" aria-label="直接进入 G 街角便利食堂"><span class="direct-label">进入</span><svg class="icon" aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
-            </div>
-            <div class="room-option" data-theme="h">
-              <button class="room-select" id="room-tab-h" type="button" role="tab" data-room="h" aria-controls="room-panel-h" aria-selected="false" tabindex="-1">
-                <span class="room-letter" aria-hidden="true">H</span><span class="room-name">立体折叠屋<small>A LITTLE FOLDING HOME</small></span>
-              </button>
-              <a class="room-direct" href="./version-h/" aria-label="直接进入 H 立体折叠屋"><span class="direct-label">进入</span><svg class="icon" aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
-            </div>
           </div>
         </section>
       </section>
 
-      <section class="room-stage" id="room-stage" data-stage="a" aria-label="当前房间的风格预览">
-        <div class="stage-topline"><p><span aria-hidden="true"></span> STYLE PREVIEW</p><span id="stage-count">01 — 08</span></div>
+      <section class="room-stage" id="room-stage" data-stage="a" aria-label="当前房间：奶油绘本的风格预览">
+        <div class="stage-topline"><p><span aria-hidden="true"></span> STYLE PREVIEW</p><span id="stage-count">01 — 02</span></div>
         <div class="stage-viewport">
           <div class="preview-room preview-a" id="room-panel-a" data-panel="a" role="tabpanel" tabindex="0" aria-labelledby="room-tab-a">
             <div class="storybook-page">
@@ -129,112 +86,18 @@
             </div>
           </div>
 
-          <div class="preview-room preview-b" id="room-panel-b" data-panel="b" role="tabpanel" tabindex="0" aria-labelledby="room-tab-b" hidden>
-            <div class="diner-night">
-              <p class="art-index">AFTER WORK <span>给晚归的人留盏灯</span></p>
-              <div class="diner-heading">暖灯<span>食堂</span></div>
-              <div class="diner-window" aria-hidden="true"><span class="neon-sign">夜<br>食</span><i></i><i></i><i></i><i></i><div class="city-lights"></div></div>
-              <div class="diner-lamp" aria-hidden="true"><span></span></div>
-              <div class="diner-table" aria-hidden="true"><span class="diner-bowl"></span><span class="tea-cup"></span><span class="steam-line"></span><span class="steam-line second"></span></div>
-              <span class="diner-closing">OPEN UNTIL THE MOON GOES TO SLEEP</span>
-            </div>
-          </div>
-
           <div class="preview-room preview-c" id="room-panel-c" data-panel="c" role="tabpanel" tabindex="0" aria-labelledby="room-tab-c" hidden>
             <div class="journal-board">
               <div class="journal-note">
                 <p class="art-index">TODAY'S LITTLE THINGS</p>
                 <h3>生活<br>手帐<span>。</span></h3>
-                <p class="journal-date">EVERYDAY / VOL. 03</p>
+                <p class="journal-date">EVERYDAY / VOL. 02</p>
                 <div class="journal-lines" aria-hidden="true"></div>
                 <span class="journal-scribble" aria-hidden="true">认真记下这一餐</span>
               </div>
               <div class="journal-photo" aria-hidden="true"><div class="photo-table"><span></span><i></i><i></i></div><small>DINNER, AT HOME.</small></div>
-              <div class="journal-ticket" aria-hidden="true"><span>NO. 003</span><strong>粗茶淡饭<br>也值得收藏</strong><i></i><small>留下真实的小事</small></div>
+              <div class="journal-ticket" aria-hidden="true"><span>NO. 002</span><strong>粗茶淡饭<br>也值得收藏</strong><i></i><small>留下真实的小事</small></div>
               <span class="paper-clip" aria-hidden="true"></span><span class="washi-tape" aria-hidden="true"></span>
-            </div>
-          </div>
-
-          <div class="preview-room preview-d" id="room-panel-d" data-panel="d" role="tabpanel" tabindex="0" aria-labelledby="room-tab-d" hidden>
-            <div class="pixel-world">
-              <div class="pixel-sky" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i></div>
-              <p class="pixel-logo">HUNGRY<span>?</span></p>
-              <p class="pixel-subtitle">PIXEL SUPPER CLUB <span>PLAYER 01</span></p>
-              <svg class="pixel-diner" viewBox="0 0 640 260" shape-rendering="crispEdges" aria-hidden="true">
-                <path fill="#e9a84c" d="M70 92h500v16H70zM54 108h532v12H54zM74 120h492v16H74z"/>
-                <path fill="#f2e2a3" d="M80 136h480v88H80z"/>
-                <path fill="#bd543b" d="M90 146h134v60H90zM382 146h164v60H382z"/>
-                <path fill="#203c40" d="M98 153h118v45H98zM390 153h148v45H390z"/>
-                <path fill="#659d77" d="M246 146h114v78H246z"/><path fill="#173837" d="M259 158h88v66H259z"/>
-                <path fill="#f7ce6b" d="M295 191h13v13h-13z"/>
-                <path fill="#1b3233" d="M64 224h512v12H64zM96 236h24v24H96zM520 236h24v24h-24z"/>
-                <path fill="#e9a84c" d="M30 75h580v13H30z"/>
-                <path fill="#ffe9ad" d="M50 47h538v26H50z"/>
-                <text x="319" y="67" text-anchor="middle" fill="#2c4741" font-family="monospace" font-size="20" font-weight="bold">OPEN  ·  24H</text>
-                <path fill="#f7ce6b" d="M110 168h16v16h-16zM147 168h16v16h-16zM183 168h16v16h-16zM414 169h16v16h-16zM457 169h16v16h-16zM499 169h16v16h-16z"/>
-              </svg>
-              <div class="pixel-ground" aria-hidden="true"></div>
-              <p class="pixel-prompt">PRESS START TO EAT <span aria-hidden="true">▶</span></p>
-            </div>
-          </div>
-
-          <div class="preview-room preview-e" id="room-panel-e" data-panel="e" role="tabpanel" tabindex="0" aria-labelledby="room-tab-e" hidden>
-            <div class="cinema">
-              <div class="cinema-curtain left" aria-hidden="true"></div><div class="cinema-curtain right" aria-hidden="true"></div>
-              <div class="cinema-beam" aria-hidden="true"></div>
-              <div class="cinema-screen">
-                <p class="art-index">TONIGHT'S FEATURE</p>
-                <h3>今晚<span>开映</span></h3>
-                <p class="screen-time">一顿好饭，正式开场。<span>20:00</span></p>
-              </div>
-              <div class="cinema-seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <p class="cinema-footer"><span>NOW SHOWING</span> NO PHONE. JUST DINNER.</p>
-            </div>
-          </div>
-
-          <div class="preview-room preview-f" id="room-panel-f" data-panel="f" role="tabpanel" tabindex="0" aria-labelledby="room-tab-f" hidden>
-            <div class="glasshouse">
-              <div class="glass-grid" aria-hidden="true"></div>
-              <div class="green-heading"><p class="art-index">THE GLASSHOUSE</p><h3>在绿意里<br>慢慢吃饭。</h3><span>LESS HURRY, MORE GREEN.</span></div>
-              <svg class="green-plant" viewBox="0 0 300 480" aria-hidden="true"><path d="M140 470c15-150 7-218-17-313M141 400c32-80 83-146 123-161M130 350C93 300 66 249 64 191" fill="none" stroke="#27563c" stroke-width="5"/><g fill="#306c44"><path d="M132 294c-66 10-99-54-94-110 52 7 88 43 94 110Z"/><path d="M146 354c70-6 112-51 114-116-63 3-106 44-114 116Z"/><path d="M124 202c-41-15-56-70-38-107 41 20 58 56 38 107Z"/></g><g fill="#639564"><path d="M165 305c5-72 45-114 112-130-2 71-40 119-112 130Z"/><path d="M133 412c-66-3-106-39-114-96 61-1 106 33 114 96Z"/><path d="M167 408c10-52 43-83 98-94-4 53-36 88-98 94Z"/></g><path fill="#e3b873" d="M85 446h132l-12 34H96Z"/></svg>
-              <div class="green-table" aria-hidden="true"><span></span><i></i><i></i></div>
-              <span class="glass-shine" aria-hidden="true"></span>
-            </div>
-          </div>
-
-          <div class="preview-room preview-g" id="room-panel-g" data-panel="g" role="tabpanel" tabindex="0" aria-labelledby="room-tab-g" hidden>
-            <div class="corner-store">
-              <div class="mart-stripes" aria-hidden="true"></div>
-              <div class="mart-heading"><span>街角</span><h3>便利食堂</h3><p>GOOD FOOD, CLOSE TO HOME.</p></div>
-              <span class="mart-24">24<small>H</small></span>
-              <div class="mart-shopfront" aria-hidden="true"><div class="mart-awning"></div><div class="shop-window"><div class="shelf"><i></i><i></i><i></i><i></i><i></i></div><div class="shelf"><i></i><i></i><i></i><i></i><i></i></div><span>欢迎回家</span></div><div class="shop-door"></div></div>
-              <div class="mart-receipt" aria-hidden="true"><span>TONIGHT'S RECEIPT</span><strong>一顿便饭</strong><i></i><small>THANK YOU, COME AGAIN.</small></div>
-            </div>
-          </div>
-
-          <div class="preview-room preview-h" id="room-panel-h" data-panel="h" role="tabpanel" tabindex="0" aria-labelledby="room-tab-h" hidden>
-            <div class="folding-home">
-              <p class="art-index">FOLD A LITTLE HAPPINESS <span>08</span></p>
-              <div class="fold-title"><span>立体</span><strong>折叠屋</strong><small>BUILD A HOME FOR DINNER.</small></div>
-              <svg class="fold-house" viewBox="0 0 570 420" aria-hidden="true">
-                <path fill="#cb9170" d="m56 314 243 96 216-90-236-85Z"/>
-                <path fill="#f2d4b0" d="m56 314 1-142 184-56 74 147-72 51Z"/>
-                <path fill="#e9ac89" d="m241 314 1-153 91-57 181 73 1 143-90 42Z"/>
-                <path fill="#c2684c" d="m57 172 133-108 152 40-101 57Z"/>
-                <path fill="#934d3b" d="m241 161 92-110 180 126-179-16Z"/>
-                <path fill="#f7e7c8" d="m91 194 88-23 2 75-88 23Z"/><path fill="#628d89" d="m99 194 73-17 1 61-73 20Z"/>
-                <path fill="#c7decc" d="m297 163 120 30v71l-120-22Z"/>
-                <path fill="#6f9e95" d="m307 169 100 24v61l-100-18Z"/>
-                <path fill="#375f54" d="m268 257 49 7v89l-49-16Z"/><path fill="#efc571" d="m309 300 5 1v6l-5-1Z"/>
-                <path fill="#f6e8cb" d="m136 316 65-22 57 26-66 21Z"/>
-                <path stroke="#956b4d" stroke-width="9" d="m141 322-4 29m111-24 9 20m-58-10 1 30"/>
-                <path fill="#d77954" d="m162 306 32-9 28 12-32 10Z"/>
-                <ellipse cx="189" cy="305" rx="15" ry="6" fill="#fff0ca"/>
-                <path fill="#6c9467" d="m388 301 12-38 7 3-7 32m-10 2-5-31 7-2 9 33m-10 2 20-32 7 4-22 30"/>
-                <path fill="#c38254" d="m374 304 46 11-8 40-44-16Z"/>
-                <path stroke="#bd795b" stroke-width="3" stroke-dasharray="7 7" d="m241 162 0 153 72 47M334 104v57l181 16"/>
-              </svg>
-              <p class="fold-caption">ONE CREASE. ONE TABLE. ONE HOME.</p>
             </div>
           </div>
         </div>
@@ -245,20 +108,20 @@
             <h2 id="stage-title">奶油绘本</h2>
             <p id="stage-copy">奶油色、圆滚滚的窗框，和小八一起把晚饭翻成温柔的一页。</p>
           </div>
-          <a class="enter-room" id="enter-room" href="./version-a/"><span id="enter-label">走进奶油绘本</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <a class="enter-room" id="enter-room" href="./version-a/" aria-label="走进奶油绘本"><span id="enter-label">走进奶油绘本</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
         </div>
       </section>
     </div>
 
     <aside class="return-guide" aria-label="回到选房大厅的方法">
       <svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg>
-      <p><strong>想换一间？</strong>在房间里打开 <code>../</code>，或用浏览器后退，就能回到选房大厅。</p>
+      <p><strong>想换一种？</strong>在房间里打开 <code>../</code>，或用浏览器后退，就能回到选房大厅。</p>
       <a href="./">选房首页<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
     </aside>
   </main>
 
   <footer class="lobby-footer">
-    <p>同一间小窝，八种打开方式。</p>
+    <p>同一间小窝，两种打开方式。</p>
     <p>无需登录 · 双击 index.html 也能逛 · 每个房间各存各的生活记录</p>
   </footer>
 </body>

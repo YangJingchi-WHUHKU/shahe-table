@@ -754,3 +754,96 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .has-meal-mark { font-size: 12px; }
 }
 .lucky-dish > img.lucky-art { object-fit: cover; border: 3px solid #fffef8; box-shadow: 1px 2px 0 #d8c7a8; }
+
+.menu-search { margin-top: 20px; }
+.menu-search > label { display: block; margin-bottom: 6px; color: var(--soft-ink); font-size: 14px; font-weight: 650; }
+.menu-search-field { display: flex; align-items: center; gap: 9px; }
+#menuSearch { flex: 1; width: 100%; min-width: 0; min-height: 48px; padding: 10px 13px; border: 1px solid #9fb9bd; border-radius: 2px; background: #fffdf7; font-size: 16px; line-height: 1.4; }
+#menuSearch::placeholder { color: #857c6d; opacity: 1; }
+#clearMenuSearch { flex: 0 0 auto; min-height: 44px; padding: 8px 13px; border: 1px solid #9fb9bd; background: #f2f6ee; color: #416c78; white-space: nowrap; }
+.menu-empty { margin: 20px 0 8px; padding: 25px 18px; border: 1px dashed #a9bcb6; background: #f5f7ee; text-align: center; }
+.menu-empty strong { display: block; font-family: var(--serif); font-size: 21px; overflow-wrap: anywhere; }
+.menu-empty p { margin: 7px 0 13px; color: var(--soft-ink); font-size: 16px; }
+.page-size-label { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; white-space: nowrap; }
+#menuPageSize { min-height: 44px; padding: 5px 8px; border: 1px solid #b4c3bc; background: #fffdf6; font-size: 14px; }
+.menu-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+.menu-pagination > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.menu-pagination button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 7px 10px; border: 1px solid #b4c6c9; background: #f7f8f0; color: #456f7a; font-size: 14px; }
+.menu-pagination button[aria-current="page"] { border-color: #668f9d; background: #668f9d; color: #fff; }
+.menu-pagination .icon { width: 16px; height: 16px; }
+.dish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px 13px; padding-top: 16px; }
+.dish-card,
+.dish-card:nth-child(odd),
+.dish-card:nth-child(even),
+.dish-card:nth-last-child(-n+2) { display: flex; flex-direction: column; min-width: 0; padding: 10px; gap: 0; border: 1px solid #d8cdb9; background: #fffdf5; box-shadow: 2px 3px 0 #e8dfce; }
+.dish-card.is-hotpot { background: #fff9e9; border-color: #ccb48f; }
+.dish-card > .dish-art { grid-row: auto; align-self: stretch; width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 0 0 10px; object-fit: cover; border: 3px solid #fffef8; box-shadow: 1px 2px 0 #d8c7a8; }
+.dish-info { flex: 1; min-width: 0; }
+.dish-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 7px; }
+.dish-heading h3 { font-size: 18px; line-height: 1.45; overflow-wrap: anywhere; }
+.dish-category { display: inline-block; color: #806e58; font-size: 12px; line-height: 1.5; letter-spacing: 0; white-space: normal; }
+.dish-description { display: -webkit-box; min-height: 3.3em; margin: 6px 0; overflow: hidden; color: var(--soft-ink); font-size: 16px; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.dish-meta { align-items: center; gap: 5px; color: #806e5b; font-size: 14px; }
+.dish-meta .icon { width: 16px; height: 16px; }
+.dish-footer { grid-column: auto; gap: 8px; align-items: flex-end; margin-top: auto; padding-top: 9px; }
+.dish-history { flex: 1; min-width: 0; max-width: none; color: #7d7062; font-size: 12px; line-height: 1.5; }
+.add-dish { min-width: 72px; min-height: 44px; padding: 7px 10px; font-size: 16px; }
+.dish-art-fallback { display: grid; place-items: center; align-content: center; gap: 4px; padding: 9px; background: #edf1e5; color: #607774; text-align: center; }
+.dish-art-fallback span { font-family: var(--serif); font-size: 18px; font-weight: 650; overflow-wrap: anywhere; }
+.dish-art-fallback small { font-size: 12px; }
+.lucky-dish .dish-art-fallback { width: 100%; height: 88px; }
+.lucky-dish .dish-art-fallback span { font-size: 16px; }
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .dish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .header-meta { flex-wrap: nowrap; }
+  .tiny-brand { flex: 0 1 auto; min-width: 0; }
+  .tiny-brand span { white-space: nowrap; }
+  .edition { flex: 0 1 auto; max-width: 155px; overflow: hidden; font-size: 9px; white-space: nowrap; text-overflow: ellipsis; }
+  .menu-search { margin-top: 16px; }
+  .menu-search > label { font-size: 16px; }
+  .menu-search-field { flex-wrap: wrap; }
+  #menuSearch { font-size: 16px; }
+  #clearMenuSearch { width: 100%; font-size: 16px; }
+  .category-filters { gap: 7px; }
+  .filter-button { padding-inline: 10px; font-size: 16px; }
+  .menu-result-row { align-items: flex-start; flex-wrap: wrap; font-size: 14px; }
+  .page-size-label { margin-left: auto; font-size: 16px; }
+  #menuPageSize { font-size: 16px; }
+  .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; padding-top: 12px; }
+  .dish-card,
+  .dish-card:nth-child(odd),
+  .dish-card:nth-child(even),
+  .dish-card:nth-last-child(-n+2) { padding: 7px; border: 1px solid #d8cdb9; }
+  .dish-card > .dish-art { margin-bottom: 8px; border-width: 2px; }
+  .dish-heading { display: block; }
+  .dish-heading h3 { font-size: 17px; }
+  .dish-category { display: inline-block; font-size: 12px; }
+  .dish-description { min-height: 3.3em; font-size: 16px; line-height: 1.65; -webkit-line-clamp: 2; }
+  .dish-meta { font-size: 14px; }
+  .dish-footer { flex-direction: column; align-items: stretch; gap: 7px; }
+  .dish-history { min-height: 2.9em; font-size: 12px; }
+  .add-dish { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; }
+  .menu-pagination { justify-content: center; }
+  .menu-pagination button { font-size: 16px; }
+  .menu-footnote { font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .menu-sheet { padding-left: 27px; padding-right: 7px; }
+  .dish-grid { gap: 8px 6px; }
+  .dish-card,
+  .dish-card:nth-child(odd),
+  .dish-card:nth-child(even),
+  .dish-card:nth-last-child(-n+2) { padding: 5px; }
+  .dish-heading h3 { font-size: 16px; }
+  .dish-category { display: inline-block; }
+  .dish-description { font-size: 16px; }
+  .add-dish { padding-inline: 5px; }
+  .menu-pagination { gap: 7px 4px; }
+  .menu-pagination button { padding-inline: 7px; }
+}

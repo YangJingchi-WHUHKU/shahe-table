@@ -2,9 +2,27 @@
 
 const LEGACY_STORAGE_KEY = "shahe-xiaowo-journal-c-v1";
 const STORAGE_KEY = "shahe-xiaowo-journal-c-v2";
-const CATEGORIES = ["全部", "非汤小菜", "六类火锅"];
 const SHOPPING_CATEGORIES = ["蔬菜菌菇", "肉蛋豆水产", "米面主食", "粮油调味"];
 const INGREDIENT_GROUPS = { vegetable: "蔬菜菌菇", protein: "肉蛋豆水产", staple: "米面主食", pantry: "粮油调味" };
+const FILTER_PRESETS = {
+  quick: { label: "快手菜", tag: "quick" },
+  meat: { label: "肉类", tag: "meat" },
+  vegetable: { label: "素菜", tag: "vegetable" },
+  "egg-tofu": { label: "蛋与豆制品", tag: "egg-tofu" },
+  seafood: { label: "海鲜", tag: "seafood" },
+  staple: { label: "主食", tag: "staple" },
+  regional: { label: "地方风味", tag: "regional" },
+  spicy: { label: "辣味", tag: "spicy" }
+};
+const LEGACY_INGREDIENT_CATEGORIES = {
+  "蔬菜": "蔬菜菌菇",
+  "菌菇干货": "蔬菜菌菇",
+  "肉蛋": "肉蛋豆水产",
+  "水产": "肉蛋豆水产",
+  "豆制品": "肉蛋豆水产",
+  "米面杂粮": "米面主食",
+  "粮油调味": "粮油调味"
+};
 const STAPLE_OPTIONS = {
   none: { label: "不另加" },
   rice: { label: "配米饭", name: "大米", amountPerPerson: 100, unit: "克" },
@@ -49,17 +67,129 @@ const LEGACY_DISHES = [
     ["饺子皮", 300, "克", "米面杂粮"], ["猪肉馅", 250, "克", "肉蛋"], ["大白菜", 300, "克", "蔬菜"], ["小葱", 2, "根", "蔬菜"], ["生姜", 8, "克", "蔬菜"], ["生抽", 15, "毫升"], ["香油", 10, "毫升"], ["食用油", 15, "毫升"], ["盐", null, "适量"], ["白胡椒粉", null, "适量"]
   ]) }
 ];
-const CURRENT_DISHES = (Array.isArray(window.HOME_RECIPES) ? window.HOME_RECIPES : []).map((recipe) => ({
-  ...recipe,
-  ingredients: recipe.ingredients.map((ingredient) => ({
+function normaliseIngredient(ingredient) {
+  const rawAmount = ingredient?.amount ?? ingredient?.baseAmount;
+  const amount = typeof rawAmount === "number" && Number.isFinite(rawAmount) ? rawAmount : null;
+  const group = Object.hasOwn(INGREDIENT_GROUPS, ingredient?.group) ? ingredient.group : "pantry";
+  const legacyCategory = LEGACY_INGREDIENT_CATEGORIES[ingredient?.category];
+  const category = SHOPPING_CATEGORIES.includes(ingredient?.category) ? ingredient.category : legacyCategory || INGREDIENT_GROUPS[group];
+  return {
     ...ingredient,
-    baseAmount: ingredient.amount,
-    category: INGREDIENT_GROUPS[ingredient.group] || INGREDIENT_GROUPS.pantry
-  }))
-}));
-const DISHES = CURRENT_DISHES.length >= 14 ? CURRENT_DISHES : LEGACY_DISHES.filter((dish) => dish.category !== "暖汤粥");
+    name: String(ingredient?.name || "未名食材"),
+    amount,
+    baseAmount: amount,
+    unit: String(ingredient?.unit || (amount === null ? "适量" : "份")),
+    group,
+    category
+  };
+}
+
+function normaliseRecipe(recipe) {
+  if (!recipe || typeof recipe.id !== "string" || !recipe.id || typeof recipe.name !== "string" || !recipe.name) return null;
+  const aliases = [recipe.aliases, recipe.alias, recipe.alternateNames, recipe.searchTerms].flatMap((value) => Array.isArray(value) ? value : value ? [value] : []).map(String);
+  return {
+    ...recipe,
+    id: recipe.id,
+    name: recipe.name,
+    kind: recipe.kind === "hotpot" ? "hotpot" : "dish",
+    category: String(recipe.category || "家常菜"),
+    categoryName: String(recipe.categoryName || recipe.category || "家常菜"),
+    minutes: Number.isFinite(Number(recipe.minutes)) ? Number(recipe.minutes) : 0,
+    description: String(recipe.description || "今晚想吃点家常味道。"),
+    image: typeof recipe.image === "string" ? recipe.image : "",
+    aliases,
+    tags: Array.isArray(recipe.tags) ? recipe.tags.map(String) : [],
+    ingredients: Array.isArray(recipe.ingredients) ? recipe.ingredients.map(normaliseIngredient) : []
+  };
+}
+
+function sharedRecipeRows() {
+  if (Array.isArray(window.HOME_RECIPES) && window.HOME_RECIPES.length) return window.HOME_RECIPES;
+  const sections = [window.HOME_DISHES, window.HOME_HOTPOTS].filter(Array.isArray).flat();
+  if (sections.length) return sections;
+  return window.HOME_RECIPE_BY_ID instanceof Map ? [...window.HOME_RECIPE_BY_ID.values()] : [];
+}
+
+const seenRecipeIds = new Set();
+const CURRENT_DISHES = sharedRecipeRows().map(normaliseRecipe).filter((recipe) => {
+  if (!recipe || seenRecipeIds.has(recipe.id)) return false;
+  seenRecipeIds.add(recipe.id);
+  return true;
+});
+const NORMALISED_LEGACY_DISHES = LEGACY_DISHES.map(normaliseRecipe).filter(Boolean);
+const DISHES = CURRENT_DISHES.length ? CURRENT_DISHES : NORMALISED_LEGACY_DISHES.filter((dish) => dish.category !== "暖汤粥");
 const CURRENT_BY_ID = new Map(DISHES.map((dish) => [dish.id, dish]));
-const LEGACY_BY_ID = new Map(LEGACY_DISHES.map((dish) => [dish.id, dish]));
+const LEGACY_BY_ID = new Map(NORMALISED_LEGACY_DISHES.map((dish) => [dish.id, dish]));
+const normalizeSearchText = (value) => String(value ?? "").normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/\s+/g, "");
+const isSoupDish = (dish) => dish.kind === "dish" && (/(汤|粥)/.test(`${dish.name}${dish.category}${dish.categoryName}`) || dish.tags.some((tag) => ["soup", "汤", "汤菜", "暖汤粥"].includes(tag)));
+
+function normaliseFilter(raw, index) {
+  const source = typeof raw === "string" ? { id: raw, label: raw } : raw && typeof raw === "object" ? raw : {};
+  const criteria = {
+    ...source,
+    ...(source.criteria && typeof source.criteria === "object" ? source.criteria : {}),
+    ...(source.match && typeof source.match === "object" ? source.match : {})
+  };
+  const candidate = String(criteria.id ?? criteria.key ?? criteria.value ?? `filter-${index}`);
+  const label = String(source.label ?? source.name ?? source.title ?? FILTER_PRESETS[candidate]?.label ?? candidate);
+  const isAll = ["all", "全部", "全部菜谱", "*"].includes(candidate) || ["全部", "全部菜谱"].includes(label);
+  const id = isAll ? "all" : candidate;
+  const asStrings = (value) => (Array.isArray(value) ? value : value !== undefined && value !== null ? [value] : []).filter((item) => typeof item === "string" || typeof item === "number").map(String);
+  const tags = asStrings(criteria.tags ?? criteria.tag);
+  const categories = asStrings(criteria.categories ?? criteria.category ?? criteria.categoryName);
+  let kind = ["dish", "hotpot"].includes(criteria.kind) ? criteria.kind : null;
+  if (["hotpot", "hotpots", "火锅"].includes(id)) kind = "hotpot";
+  if (["dish", "dishes", "non-soup", "小菜", "非汤小菜"].includes(id)) kind = "dish";
+  if (criteria.type === "kind" && ["dish", "hotpot"].includes(criteria.value)) kind = criteria.value;
+  if (criteria.type === "tag") tags.push(...asStrings(criteria.value));
+  if (criteria.type === "category") categories.push(...asStrings(criteria.value));
+  if (typeof source.match === "string") {
+    const [prefix, ...rest] = source.match.split(":");
+    if (prefix === "kind" && ["dish", "hotpot"].includes(rest.join(":"))) kind = rest.join(":");
+    else if (prefix === "tag" && rest.length) tags.push(rest.join(":"));
+    else if (prefix === "category" && rest.length) categories.push(rest.join(":"));
+    else tags.push(source.match);
+  }
+  if (!tags.length && !categories.length && FILTER_PRESETS[id]) tags.push(FILTER_PRESETS[id].tag);
+  return {
+    id,
+    label: isAll ? "全部菜谱" : label,
+    kind,
+    tags: [...new Set(tags)],
+    categories: [...new Set(categories)],
+    nonSoup: Boolean(criteria.nonSoup) || ["dish", "dishes", "non-soup", "小菜", "非汤小菜"].includes(id)
+  };
+}
+
+function buildMenuFilters() {
+  const sharedFilters = Array.isArray(window.HOME_FILTERS) ? window.HOME_FILTERS : [];
+  if (sharedFilters.length) {
+    const filters = sharedFilters.map(normaliseFilter).filter((filter) => filter.id);
+    const unique = [...new Map(filters.map((filter) => [filter.id, filter])).values()];
+    if (!unique.some((filter) => filter.id === "all")) unique.unshift(normaliseFilter("all", 0));
+    return unique;
+  }
+  const filters = [normaliseFilter("all", 0), normaliseFilter({ id: "dish", label: "非汤小菜" }, 1), normaliseFilter({ id: "hotpot", label: "火锅" }, 2)];
+  const availableTags = new Set(DISHES.flatMap((dish) => dish.tags));
+  Object.entries(FILTER_PRESETS).forEach(([id, preset]) => {
+    if (availableTags.has(preset.tag)) filters.push(normaliseFilter({ id, label: preset.label, tag: preset.tag }, filters.length));
+  });
+  if (!availableTags.size) {
+    const categories = [...new Set(DISHES.filter((dish) => dish.kind === "dish").map((dish) => dish.categoryName || dish.category).filter(Boolean))];
+    categories.forEach((category) => filters.push(normaliseFilter({ id: `category:${category}`, label: category, category }, filters.length)));
+  }
+  return filters;
+}
+
+const MENU_FILTERS = buildMenuFilters();
+const MENU_SEARCH_INDEX = new Map(DISHES.map((dish) => {
+  const tagLabels = dish.tags.flatMap((tag) => {
+    const filter = MENU_FILTERS.find((item) => item.tags.includes(tag));
+    return [tag, filter?.id || "", filter?.label || FILTER_PRESETS[tag]?.label || ""];
+  });
+  const searchable = [dish.name, ...dish.aliases, dish.category, dish.categoryName, dish.description, ...dish.tags, ...tagLabels, ...dish.ingredients.map((ingredient) => ingredient.name)];
+  return [dish.id, normalizeSearchText(searchable.join(" "))];
+}));
 const FORTUNES = [
   "两盘小菜一锅热气，慢慢讲今天的事。",
   "锅不必很大，一起吃得香就好。",
@@ -89,12 +219,15 @@ const timeText = (iso) => dateFromISO(iso).toLocaleTimeString("zh-CN", { hour: "
 const dishById = (id) => CURRENT_BY_ID.get(id) || LEGACY_BY_ID.get(id);
 const kindLabel = (dish) => dish.kind === "hotpot" ? "火锅" : "小菜";
 const summarizeItems = (ids) => {
-  const dishes = ids.filter((id) => CURRENT_BY_ID.get(id)?.kind === "dish").length;
-  const hotpots = ids.filter((id) => CURRENT_BY_ID.get(id)?.kind === "hotpot").length;
+  const dishes = ids.filter((id) => dishById(id)?.kind === "dish").length;
+  const hotpots = ids.filter((id) => dishById(id)?.kind === "hotpot").length;
   return `${dishes} 小菜 + ${hotpots} 火锅`;
 };
 
-let activeCategory = "全部";
+let activeCategory = "all";
+let searchQuery = "";
+let menuPage = 1;
+let menuPageSize = 18;
 let luckyIds = [];
 let luckyCategory = "全部";
 let luckyRevealed = [];
@@ -116,7 +249,7 @@ function loadState() {
     const current = localStorage.getItem(STORAGE_KEY);
     const stored = JSON.parse(current === null ? localStorage.getItem(LEGACY_STORAGE_KEY) || "null" : current);
     if (!stored || typeof stored !== "object" || Array.isArray(stored)) return fallback;
-    const draft = Array.isArray(stored.draft) ? [...new Set(stored.draft.filter((id) => CURRENT_BY_ID.has(id)))] : [];
+    const draft = Array.isArray(stored.draft) ? [...new Set(stored.draft.filter((id) => dishById(id)))] : [];
     const people = Number.isFinite(Number(stored.people)) ? clamp(Math.round(Number(stored.people)), 1, 8) : 2;
     const orders = Array.isArray(stored.orders) ? stored.orders.filter((order) => order && typeof order.id === "string" && Array.isArray(order.dishes) && ["pending", "accepted"].includes(order.status)).map((order) => ({
       ...order,
@@ -158,7 +291,7 @@ function ingredientSourceKey(dishId, ingredient) {
 
 function shoppingSources() {
   const sources = state.draft.flatMap((dishId) => {
-    const dish = CURRENT_BY_ID.get(dishId);
+    const dish = dishById(dishId);
     return dish ? dish.ingredients.map((ingredient) => ({
       ...ingredient,
       key: ingredientSourceKey(dishId, ingredient),
@@ -247,7 +380,7 @@ function shoppingText() {
   const groups = shoppingGroups();
   const lines = [
     `小八的纸胶带采购单（${state.people} 人份）`,
-    `今晚：${state.draft.map((id) => CURRENT_BY_ID.get(id)?.name).filter(Boolean).join("、")}`,
+    `今晚：${state.draft.map((id) => dishById(id)?.name).filter(Boolean).join("、")}`, 
     `小菜和火锅食材按 2 人基准 × ${formatAmount(state.people / 2)}；额外主食：${STAPLE_OPTIONS[state.staple].label}。`,
     "同名、同类、同单位已合并，适量食材不硬凑克数。", ""
   ];
@@ -365,11 +498,11 @@ const DISH_PHOTOS = {
 
 function dishArt(dish, small = false) {
   if (dish.image) {
-    const alt = dish.image.endsWith("hotpot-ingredients.webp") ? `火锅食材与涮锅场景参考图，用于${dish.name}` : `${dish.name}实拍`;
-    return `<img class="${small ? "lucky-art" : "dish-art"} dish-photo" src="${escapeHTML(dish.image)}" width="1200" height="800" loading="lazy" alt="${escapeHTML(alt)}">`;
+    const alt = dish.imageAlt || (dish.image.endsWith("hotpot-ingredients.webp") ? `火锅食材与涮锅场景参考图，用于${dish.name}` : `${dish.name}菜品参考图`);
+    return `<img class="${small ? "lucky-art" : "dish-art"} dish-photo" src="${escapeHTML(dish.image)}" width="1200" height="900" loading="lazy" decoding="async" alt="${escapeHTML(alt)}">`;
   }
   const photo = DISH_PHOTOS[dish.id];
-  if (photo) return `<img class="${small ? "lucky-art" : "dish-art"} dish-photo" src="assets/dishes/${photo[0]}" width="960" height="720" loading="lazy" alt="${photo[1]}：${escapeHTML(dish.name)}">`;
+  if (photo) return `<img class="${small ? "lucky-art" : "dish-art"} dish-photo" src="assets/dishes/${photo[0]}" width="960" height="720" loading="lazy" decoding="async" alt="${photo[1]}：${escapeHTML(dish.name)}">`;
   const title = `${dish.name}的手绘菜品图`;
   const food = {
     "tomato-egg": `<path d="m42 46 13-14 14 9-4 17-16 4Z" fill="#db6f51"/><path d="m84 34 15-6 12 13-6 15-18-3Z" fill="#e47d52"/><path d="m41 62 12-5 12 10-4 13-17-3Z" fill="#cb5b49"/><path d="m56 37 12-11 12 7-4 11-16 2Zm17 24 10-12 15 9-7 17-15-4Z" fill="#f2ce72"/><path d="m48 53 11-5 8 9-12 9-10-5Zm44 4 8-4 9 9-7 7-10-4Z" fill="#ffe0a0"/><path d="m78 28 3-8 7-1-1 8" fill="#72936b"/>`,
@@ -385,6 +518,7 @@ function dishArt(dish, small = false) {
     "scallion-noodles": `<path d="M31 43q12-17 39-17t40 19q-5 30-40 31T31 43Z" fill="#d6ad66"/><g fill="none" stroke="#f2d393" stroke-width="3"><path d="M35 40q18-13 31 3t28-3M32 48q14-11 25 2t29 0 19 1M39 58q12-13 26 1t28-1M45 66q15-9 29 1t22-1"/></g><path d="m40 32 9 5m24-8-5 9m29 1-10 4M58 57l8 5m23-3 6 4" stroke="#688455" stroke-width="4"/><path d="m60 35 11 9m-26 7 10 4m19 18 11-6" stroke="#8b5837" stroke-width="4"/>`,
     "pork-dumplings": `<path d="M27 67q-2-29 24-35 26 11 28 33-23 17-52 2Z" fill="#f1dab1"/><path d="M28 68q22 14 50-2" fill="#c89759"/><path d="M37 45l4 6m5-11 4 7m7-5 3 8m6-5 3 8" stroke="#c5aa7a" fill="none"/><path d="M62 59q-2-30 24-35 26 11 28 33-23 17-52 2Z" fill="#f5e2bd"/><path d="M63 60q22 14 50-2" fill="#d0a365"/><path d="M71 37l4 6m6-13 4 7m7-5 3 8m7-3 2 7" stroke="#c5aa7a" fill="none"/>`
   }[dish.id] || "";
+  if (!food) return `<div class="${small ? "lucky-art" : "dish-art"} dish-art-fallback" role="img" aria-label="${escapeHTML(dish.name)}，暂无成品照片"><span>${escapeHTML(dish.name)}</span><small>暂无成品照</small></div>`;
   return `<svg class="${small ? "lucky-art" : "dish-art"}" viewBox="0 0 140 112" role="img" aria-label="${escapeHTML(title)}"><ellipse cx="70" cy="99" rx="42" ry="5" fill="#8e79501c"/><path d="M17 46h106q-3 45-47 51h-12Q20 92 17 46Z" fill="#f8f6e9" stroke="#8f8068" stroke-width="1.7"/><path d="M21 58q13 24 41 31" fill="none" stroke="#d3e0dc" stroke-width="4" stroke-linecap="round"/><ellipse cx="70" cy="45" rx="53" ry="24" fill="#fffaf0" stroke="#8f8068" stroke-width="1.7"/><g stroke="#8c705133" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">${food}</g><path d="M105 79q15-2 12-13-1-7-8-7" fill="none" stroke="#8f8068" stroke-width="2"/></svg>`;
 }
 
@@ -399,37 +533,94 @@ function dishStats(id) {
   return { count, latest };
 }
 
+function filterMatches(dish, filter) {
+  if (!filter || filter.id === "all") return true;
+  if (filter.nonSoup && isSoupDish(dish)) return false;
+  if (filter.kind && dish.kind !== filter.kind) return false;
+  const tags = new Set(dish.tags.map(normalizeSearchText));
+  Object.entries(FILTER_PRESETS).forEach(([id, preset]) => {
+    if (dish.tags.includes(id) || dish.tags.includes(preset.label)) {
+      tags.add(normalizeSearchText(id));
+      tags.add(normalizeSearchText(preset.tag));
+    }
+  });
+  const categories = [dish.category, dish.categoryName].map(normalizeSearchText).filter(Boolean);
+  const categoryMatches = (needle) => {
+    const query = normalizeSearchText(needle);
+    return categories.some((category) => category === query || (query.length > 1 && category.includes(query)));
+  };
+  if (!filter.kind && !filter.tags.length && !filter.categories.length) {
+    return [filter.id, filter.label].some((needle) => tags.has(normalizeSearchText(needle)) || categoryMatches(needle));
+  }
+  if (filter.tags.length && !filter.tags.some((tag) => tags.has(normalizeSearchText(tag)))) return false;
+  if (filter.categories.length && !filter.categories.some(categoryMatches)) return false;
+  return true;
+}
+
+function matchesMenuSearch(dish, query = searchQuery) {
+  const terms = String(query).trim().split(/\s+/).map(normalizeSearchText).filter(Boolean);
+  const index = MENU_SEARCH_INDEX.get(dish.id) || "";
+  return terms.every((term) => index.includes(term));
+}
+
+function filteredMenuDishes(filterId = activeCategory, query = searchQuery) {
+  const filter = MENU_FILTERS.find((item) => item.id === filterId) || MENU_FILTERS[0];
+  return DISHES.filter((dish) => filterMatches(dish, filter) && matchesMenuSearch(dish, query));
+}
+
 function renderFilterButtons() {
-  $("categoryFilters").innerHTML = CATEGORIES.map((category) => {
-    const kind = category === "非汤小菜" ? "dish" : category === "六类火锅" ? "hotpot" : null;
-    const count = kind ? DISHES.filter((dish) => dish.kind === kind).length : DISHES.length;
-    return `<button class="filter-button" type="button" data-category="${category}" aria-pressed="${category === activeCategory}">${category}<span>${count}</span></button>`;
-  }).join("");
+  $("categoryFilters").innerHTML = MENU_FILTERS.map((filter) => `<button class="filter-button" type="button" data-category="${escapeHTML(filter.id)}" aria-pressed="${filter.id === activeCategory}">${escapeHTML(filter.label)}<span data-filter-count>${filteredMenuDishes(filter.id).length}</span></button>`).join("");
 }
 
 function renderMenu() {
+  if (!MENU_FILTERS.some((filter) => filter.id === activeCategory)) activeCategory = "all";
   $("categoryFilters").querySelectorAll("[data-category]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory));
+    const count = button.querySelector("[data-filter-count]");
+    if (count) count.textContent = String(filteredMenuDishes(button.dataset.category).length);
   });
-  const kind = activeCategory === "非汤小菜" ? "dish" : activeCategory === "六类火锅" ? "hotpot" : null;
-  const visible = kind ? DISHES.filter((dish) => dish.kind === kind) : DISHES;
-  $("menuResultCount").textContent = activeCategory === "全部" ? `${DISHES.filter((dish) => dish.kind === "dish").length} 道非汤小菜 + ${DISHES.filter((dish) => dish.kind === "hotpot").length} 种火锅` : `这一页有 ${visible.length} ${kind === "hotpot" ? "种火锅，全部包含完整涮菜食材" : "道非汤小菜"}`;
+  const matching = filteredMenuDishes();
+  const total = matching.length;
+  const totalPages = menuPageSize === "all" ? 1 : Math.max(1, Math.ceil(total / menuPageSize));
+  menuPage = clamp(menuPage, 1, totalPages);
+  const start = menuPageSize === "all" ? 0 : (menuPage - 1) * menuPageSize;
+  const visible = menuPageSize === "all" ? matching : matching.slice(start, start + menuPageSize);
+  const dishTotal = matching.filter((dish) => dish.kind === "dish").length;
+  const hotpotTotal = matching.filter((dish) => dish.kind === "hotpot").length;
+  const range = total ? ` · 第 ${start + 1}–${start + visible.length} 道` : "";
+  $("menuResultCount").textContent = `${searchQuery.trim() ? "找到" : "共"} ${total} 道（${dishTotal} 小菜 / ${hotpotTotal} 火锅）${range}`;
+  $("clearMenuSearch").hidden = !searchQuery;
+  $("menuEmpty").hidden = total > 0;
+  $("menuEmptyTitle").textContent = searchQuery.trim() ? `没有找到“${searchQuery.trim()}”` : "这一分类暂时没有菜谱";
+  $("menuEmptyText").textContent = searchQuery.trim() ? "换个食材或分类试试，也可以清除搜索接着挑。" : "看看全部菜谱，换一道今晚想吃的。";
+  $("emptyClearSearch").textContent = searchQuery.trim() ? "清除搜索" : "查看全部菜谱";
   $("dishGrid").innerHTML = visible.map((dish) => {
     const added = state.draft.includes(dish.id);
     const stats = dishStats(dish.id);
-    return `<article class="dish-card ${dish.kind === "hotpot" ? "is-hotpot" : ""}">
+    return `<article class="dish-card ${dish.kind === "hotpot" ? "is-hotpot" : ""}" data-dish="${escapeHTML(dish.id)}">
       ${dishArt(dish)}
       <div class="dish-info">
-        <div class="dish-heading"><h3>${dish.name}</h3><span class="dish-category">${kindLabel(dish)}</span></div>
-        <p class="dish-description">${dish.description}</p>
-        <div class="dish-meta">${icon(dish.kind === "hotpot" ? "pot" : "clock")}<span>约 ${dish.minutes} 分钟</span></div>
+        <div class="dish-heading"><h3>${escapeHTML(dish.name)}</h3><span class="dish-category">${escapeHTML(dish.categoryName || dish.category || kindLabel(dish))}</span></div>
+        <p class="dish-description">${escapeHTML(dish.description)}</p>
+        <div class="dish-meta">${icon(dish.kind === "hotpot" ? "pot" : "clock")}<span>约 ${dish.minutes || "—"} 分钟</span></div>
       </div>
       <div class="dish-footer">
         <span class="dish-history">${stats.count ? `已做过 ${stats.count} 次<br>上次 ${shortDate(stats.latest)} ${timeText(stats.latest)}` : "还没做过 · 等你开第一笔"}</span>
-        <button class="add-dish ${added ? "is-added" : ""}" type="button" data-add="${dish.id}" aria-pressed="${added}" aria-label="${added ? "从今晚菜单移除" : "加入今晚菜单"}：${dish.name}">${icon(added ? "check" : "plus")}<span>${added ? "已加入" : "想吃"}</span></button>
+        <button class="add-dish ${added ? "is-added" : ""}" type="button" data-add="${escapeHTML(dish.id)}" aria-pressed="${added}" aria-label="${added ? "从今晚菜单移除" : "加入今晚菜单"}：${escapeHTML(dish.name)}">${icon(added ? "check" : "plus")}<span>${added ? "已加入" : "想吃"}</span></button>
       </div>
     </article>`;
   }).join("");
+  $("menuPagination").hidden = totalPages <= 1;
+  $("menuPagination").innerHTML = totalPages <= 1 ? "" : `<button type="button" data-menu-page="${menuPage - 1}" ${menuPage === 1 ? "disabled" : ""} aria-label="上一页菜谱">${icon("arrow-left")}上一页</button><div>${Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => `<button type="button" data-menu-page="${page}" ${page === menuPage ? "aria-current=\"page\"" : ""} aria-label="第 ${page} 页">${page}</button>`).join("")}</div><button type="button" data-menu-page="${menuPage + 1}" ${menuPage === totalPages ? "disabled" : ""} aria-label="下一页菜谱">下一页${icon("arrow-right")}</button>`;
+}
+
+function clearMenuSearch(resetCategory = false) {
+  searchQuery = "";
+  if (resetCategory) activeCategory = "all";
+  menuPage = 1;
+  $("menuSearch").value = "";
+  renderMenu();
+  $("menuSearch").focus({ preventScroll: true });
 }
 
 function renderDraft() {
@@ -506,7 +697,7 @@ function shuffled(items) {
 function chooseLuckyDishes() {
   luckyDrawToken += 1;
   const token = luckyDrawToken;
-  const dishes = shuffled(DISHES.filter((dish) => dish.kind === "dish"));
+  const dishes = shuffled(DISHES.filter((dish) => dish.kind === "dish" && !isSoupDish(dish)));
   const hotpots = shuffled(DISHES.filter((dish) => dish.kind === "hotpot"));
   if (dishes.length < 2 || !hotpots.length) {
     $("luckyGuidance").hidden = false;
@@ -540,7 +731,7 @@ function revealLucky(index) {
 function replaceLuckyDish(index) {
   const current = CURRENT_BY_ID.get(luckyIds[index]);
   if (!current || !luckyRevealed[index]) return;
-  const pool = DISHES.filter((dish) => dish.kind === current.kind && !luckyIds.includes(dish.id));
+  const pool = DISHES.filter((dish) => dish.kind === current.kind && (current.kind !== "dish" || !isSoupDish(dish)) && !luckyIds.includes(dish.id));
   if (!pool.length) {
     showToast(`没有更多${kindLabel(current)}可换了。`);
     return;
@@ -674,7 +865,7 @@ function renderAll() {
 }
 
 function addOrRemoveDish(id) {
-  if (!CURRENT_BY_ID.has(id)) return;
+  if (!dishById(id)) return;
   if (state.draft.includes(id)) {
     state.draft = state.draft.filter((dishId) => dishId !== id);
     lastAddedIds = [];
@@ -853,12 +1044,42 @@ function bindEvents() {
     const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
     switchTab(tabs[nextIndex].dataset.tab, true);
   });
+  $("menuSearchForm").addEventListener("submit", (event) => event.preventDefault());
+  $("menuSearch").addEventListener("input", (event) => {
+    searchQuery = event.target.value.slice(0, 60);
+    menuPage = 1;
+    renderMenu();
+  });
+  $("menuSearch").addEventListener("search", (event) => {
+    searchQuery = event.target.value;
+    menuPage = 1;
+    renderMenu();
+  });
+  $("clearMenuSearch").addEventListener("click", () => clearMenuSearch());
+  $("emptyClearSearch").addEventListener("click", () => clearMenuSearch(!searchQuery.trim()));
   $("categoryFilters").addEventListener("click", (event) => {
     const button = event.target.closest("[data-category]");
     if (!button) return;
     activeCategory = button.dataset.category;
+    menuPage = 1;
     renderMenu();
-    document.querySelector(`[data-category="${activeCategory}"]`)?.focus({ preventScroll: true });
+    document.querySelector(`[data-category="${CSS.escape(activeCategory)}"]`)?.focus({ preventScroll: true });
+  });
+  $("menuPageSize").addEventListener("change", (event) => {
+    const value = event.target.value === "all" ? "all" : Number(event.target.value);
+    if (![12, 18, "all"].includes(value)) return;
+    menuPageSize = value;
+    menuPage = 1;
+    renderMenu();
+    $("menuPageSize").focus({ preventScroll: true });
+  });
+  $("menuPagination").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-menu-page]");
+    if (!button || button.disabled) return;
+    menuPage = Number(button.dataset.menuPage);
+    renderMenu();
+    document.querySelector(`[data-menu-page="${menuPage}"]`)?.focus({ preventScroll: true });
+    $("menuResultCount").scrollIntoView({ block: "nearest" });
   });
   $("dishGrid").addEventListener("click", (event) => {
     const button = event.target.closest("[data-add]");
@@ -900,7 +1121,7 @@ function bindEvents() {
   [$("randomButton"), $("rerollButton")].forEach((button) => button.addEventListener("click", chooseLuckyDishes));
   $("luckyGuidance").addEventListener("click", (event) => {
     if (!event.target.closest("[data-lucky-all]")) return;
-    activeCategory = "全部";
+    activeCategory = "all";
     renderMenu();
     chooseLuckyDishes();
   });

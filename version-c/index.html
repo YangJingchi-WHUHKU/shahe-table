@@ -12,6 +12,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <a href="../version-a/" style="position:fixed;right:14px;bottom:14px;z-index:1000;padding:6px 10px;border:1px solid #9b927f;border-radius:4px;color:#473f37;background:#fffaf0eb;font:12px/1.4 sans-serif;text-decoration:none;opacity:.78;">看看另一个方案</a>
   <a class="skip-link" href="#mainContent">跳到主要内容</a>
 
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -106,7 +107,14 @@
             </div>
             <span class="pencil-note">想吃就夹进便签 →</span>
           </div>
-          <div class="category-filters" id="categoryFilters" role="group" aria-label="筛选小菜或火锅"></div>
+          <form class="menu-search" id="menuSearchForm" role="search">
+            <label for="menuSearch">搜菜名、食材或分类</label>
+            <div class="menu-search-field">
+              <input id="menuSearch" type="search" inputmode="search" autocomplete="off" placeholder="比如：番茄 / 鸡蛋 / 虾" aria-controls="dishGrid">
+              <button id="clearMenuSearch" type="button" hidden>清除搜索</button>
+            </div>
+          </form>
+          <div class="category-filters" id="categoryFilters" role="group" aria-label="按分类筛选菜谱"></div>
           <div class="lucky-area">
             <button class="random-button" id="randomButton" type="button">
               <svg class="icon"><use href="#i-sparkles"/></svg>没主意？抽一组 2菜1锅
@@ -125,8 +133,23 @@
             <p class="lucky-honesty">本机随机配对，不是 AI 推荐；签语只是助兴。两道小菜不重复，火锅独立另抽。</p>
             <button class="blue-button add-lucky-button" id="addLuckyButton" type="button"><svg class="icon"><use href="#i-plus"/></svg>2菜1锅整组加入今晚</button>
           </section>
-          <div class="menu-result-row"><span id="menuResultCount"></span><span>全部现点 · 无虚构食记</span></div>
+          <div class="menu-result-row">
+            <span id="menuResultCount" aria-live="polite"></span>
+            <label class="page-size-label" for="menuPageSize">每页
+              <select id="menuPageSize" aria-label="每页显示菜谱数量">
+                <option value="12">12 道</option>
+                <option value="18" selected>18 道</option>
+                <option value="all">全部</option>
+              </select>
+            </label>
+          </div>
+          <div class="menu-empty" id="menuEmpty" hidden>
+            <strong id="menuEmptyTitle">没有找到合适的菜</strong>
+            <p id="menuEmptyText">换个食材或分类试试。</p>
+            <button class="outline-button" id="emptyClearSearch" type="button">清除搜索</button>
+          </div>
           <div class="dish-grid" id="dishGrid"></div>
+          <nav class="menu-pagination" id="menuPagination" aria-label="菜谱分页"></nav>
           <p class="menu-footnote">* 耗时是做饭时的小参考；做过几次、上次何时吃，会在真正完成后记上。</p>
         </section>
 

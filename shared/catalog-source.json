@@ -1,0 +1,2050 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "baseServings": 2,
+  "expectedCounts": {
+    "dish": 100,
+    "hotpot": 12,
+    "total": 112
+  },
+  "imageSummary": {
+    "matchingCatalogPhotos": 59,
+    "ingredientReferencePhotos": 3,
+    "missingPhotos": 50,
+    "recipesWithRealPhoto": 62,
+    "uniqueCatalogPhotoFiles": 60
+  },
+  "howToCook": {
+    "repository": "https://github.com/Anduin2017/HowToCook",
+    "defaultBranch": "master",
+    "license": "Unlicense",
+    "treeApi": "https://api.github.com/repos/Anduin2017/HowToCook/git/trees/master?recursive=1",
+    "retrieval": "gh contents API; downloaded bytes resized to max dimension 900 and encoded as WebP"
+  },
+  "imageReview": {
+    "contactSheets": [
+      "shared/catalog/review/contact-sheet-1.webp",
+      "shared/catalog/review/contact-sheet-2.webp",
+      "shared/catalog/review/contact-sheet-3.webp",
+      "shared/catalog/review/contact-sheet-4.webp"
+    ],
+    "replacementCandidates": "shared/catalog/review/replacement-candidates.webp",
+    "targetedSamplesRead": [
+      "braised-pork",
+      "hand-torn-cabbage",
+      "lettuce-pancake",
+      "braised-winter-melon",
+      "sweet-sour-ribs",
+      "wood-ear-salad",
+      "twice-cooked-pork",
+      "hotpot-ingredients"
+    ],
+    "note": "Seven initial step/ingredient images were rejected and replaced after visual review; hand-torn cabbage was retagged as a meat dish to match its photographed recipe."
+  },
+  "records": [
+    {
+      "id": "kung-pao-chicken",
+      "file": "shared/catalog/kung-pao-chicken.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/宫保鸡丁/宫保鸡丁.jpg",
+      "sha": "8d57e6bb1ef4787db6ec601b4d42a9a67cb889f8",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1280,
+        1280
+      ],
+      "outputSize": [
+        900,
+        900
+      ],
+      "outputSha256": "879fa3e3fdfd4d4b32b1e73f9ad85e20f8b3cd36f366376d74e16b2b663765e3",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "twice-cooked-pork",
+      "file": "shared/catalog/twice-cooked-pork.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/回锅肉/2.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E5%9B%9E%E9%94%85%E8%82%89",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/回锅肉/2.jpeg",
+      "sha": "b8f8355a328a2e58a6e1f647102ca1c95518b2df",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1706,
+        1279
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "d9ab366cf7ad15b75f5636c466e0f97e05deb5a5c67400c4719d92609b18d083",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "braised-pork",
+      "file": "shared/catalog/braised-pork.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.jpeg",
+      "sha": "182a7ac32f2f7d89676d8b6c8d9f33e683312a9d",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1008,
+        756
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "163ba8cace514e88302b0ee4f11f087bece08e959153c8911efd32baeb9ca8a0",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "sweet-sour-ribs",
+      "file": "shared/catalog/sweet-sour-ribs.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/糖醋排骨/2.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E7%B3%96%E9%86%8B%E6%8E%92%E9%AA%A8",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/糖醋排骨/2.jpeg",
+      "sha": "bc90ec4c18244f30644c1f57486f16390b446c11",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1706,
+        1279
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "1a67cda465a6cca61244400f1b21eb497131bad87708f5768ac012adb072034b",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "mushroom-chicken",
+      "file": "shared/catalog/mushroom-chicken.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/香菇滑鸡/香菇滑鸡.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E9%A6%99%E8%8F%87%E6%BB%91%E9%B8%A1",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/香菇滑鸡/香菇滑鸡.jpg",
+      "sha": "91ecfc11bfb5a52c0f8e0579ae9405dda75690d4",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1827,
+        2345
+      ],
+      "outputSize": [
+        701,
+        900
+      ],
+      "outputSha256": "4dc7018e081633f5e76b409f549cbc0e83dd537c9f083be9ce4b8ad897d4e484",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "air-fryer-wings",
+      "file": "shared/catalog/air-fryer-wings.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/semi-finished/空气炸锅鸡翅中/鸡翅中_0.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/semi-finished/%E7%A9%BA%E6%B0%94%E7%82%B8%E9%94%85%E9%B8%A1%E7%BF%85%E4%B8%AD",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/semi-finished/空气炸锅鸡翅中/鸡翅中_0.jpg",
+      "sha": "22e2ba8423d03cfc7e85d8716e76a8a83261fd53",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1008,
+        756
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "21e1030eca416997ef0bbdf7821407f2a13d686001dbb8b6f61477d70eb96e9a",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "big-plate-chicken",
+      "file": "shared/catalog/big-plate-chicken.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/新疆大盘鸡/大盘鸡.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E6%96%B0%E7%96%86%E5%A4%A7%E7%9B%98%E9%B8%A1",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/新疆大盘鸡/大盘鸡.jpeg",
+      "sha": "f6096e82c94079d5b3f244fb2ba86ea8a40eeddd",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        925,
+        695
+      ],
+      "outputSize": [
+        900,
+        676
+      ],
+      "outputSha256": "3643a6b2e8380d702afdd28708a1f3ad72fcec238d92f0d265d4056f8617a8be",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "black-pepper-beef",
+      "file": "shared/catalog/black-pepper-beef.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/黑椒牛柳/黑椒牛柳.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E9%BB%91%E6%A4%92%E7%89%9B%E6%9F%B3",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/黑椒牛柳/黑椒牛柳.jpg",
+      "sha": "a7a0cad72e9cb744d179872839ea485c0e89dd1f",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        960,
+        720
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "dcae490dfee7f56303bf8660ff212a32b09709a92c57ffda69d9b9f1bb8886dc",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "tomato-potato-beef",
+      "file": "shared/catalog/tomato-potato-beef.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/西红柿土豆炖牛肉/abaaba_1.png",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E5%9C%9F%E8%B1%86%E7%82%96%E7%89%9B%E8%82%89",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/西红柿土豆炖牛肉/abaaba_1.png",
+      "sha": "e4630fdf5cac1b8fd7e55f3a25a4a99a7be7cb1d",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "PNG",
+      "originalSize": [
+        720,
+        960
+      ],
+      "outputSize": [
+        675,
+        900
+      ],
+      "outputSha256": "a8c19ecf1ce14bec78389b437c2506ce66fa3cd669d88db11ccdf6799b569224",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "boiled-beef",
+      "file": "shared/catalog/boiled-beef.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/水煮牛肉/sznr1.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E6%B0%B4%E7%85%AE%E7%89%9B%E8%82%89",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/水煮牛肉/sznr1.jpg",
+      "sha": "601d32e0820ee5f99bd037e498b433ec59ebfd0a",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        750,
+        500
+      ],
+      "outputSize": [
+        750,
+        500
+      ],
+      "outputSha256": "17a963e6578c61a955e0d467b3bda6ac5b2a36beff49f0e3ef468ba135021e99",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "guizhou-chicken",
+      "file": "shared/catalog/guizhou-chicken.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/贵州辣子鸡/贵州辣子鸡.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E8%B4%B5%E5%B7%9E%E8%BE%A3%E5%AD%90%E9%B8%A1",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/贵州辣子鸡/贵州辣子鸡.jpg",
+      "sha": "c70ebc08e7f2d919425bea08aa87d48be399352b",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1279,
+        1283
+      ],
+      "outputSize": [
+        897,
+        900
+      ],
+      "outputSha256": "b85cdf92d0304bb31472bdc42b4beb89f45e65eb9cba4a220d955950b6a6aa02",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "dry-fried-chicken",
+      "file": "shared/catalog/dry-fried-chicken.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/干煸仔鸡/干煸仔鸡成品.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E5%B9%B2%E7%85%B8%E4%BB%94%E9%B8%A1",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/干煸仔鸡/干煸仔鸡成品.jpg",
+      "sha": "ab4b0865559de4de141860ac123957ebee293095",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1440,
+        1080
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "6c808d5723013803cfa105db7128b720e4d5dd7557f654db98860ec8178be0ae",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "celery-pork",
+      "file": "shared/catalog/celery-pork.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E9%A6%99%E5%B9%B2%E8%8A%B9%E8%8F%9C%E7%82%92%E8%82%89",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.jpg",
+      "sha": "fdaa1bf5fb2e749c351a3199c8f2d7d93ddc4b7a",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1170,
+        1494
+      ],
+      "outputSize": [
+        705,
+        900
+      ],
+      "outputSha256": "91d69cc61d3cd144ecd22437f70afe5c5328fc9238d94f7f223fe9db5bb654c0",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "dace-lettuce",
+      "file": "shared/catalog/dace-lettuce.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/豆豉鲮鱼油麦菜/豆豉鲮鱼油麦菜成品.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E8%B1%86%E8%B1%89%E9%B2%AE%E9%B1%BC%E6%B2%B9%E9%BA%A6%E8%8F%9C",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/豆豉鲮鱼油麦菜/豆豉鲮鱼油麦菜成品.jpg",
+      "sha": "ca9f99d6f7f90808b3c227aa22e3c04e109b6a31",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1008,
+        756
+      ],
+      "outputSize": [
+        675,
+        900
+      ],
+      "outputSha256": "5b53daad284771a1386b0b2e7448d18185a654b13580019030bf35d643a3b8d2",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "beer-duck",
+      "file": "shared/catalog/beer-duck.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/啤酒鸭/啤酒鸭.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E5%95%A4%E9%85%92%E9%B8%AD",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/啤酒鸭/啤酒鸭.jpg",
+      "sha": "b96ecaf653629e46116b26c288137cd7722f9b6a",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "PNG",
+      "originalSize": [
+        494,
+        550
+      ],
+      "outputSize": [
+        494,
+        550
+      ],
+      "outputSha256": "7f4ec7133204763bddac25c932c07a4bbc2f7464f7ebe2897598f337945010f3",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "curry-beef",
+      "file": "shared/catalog/curry-beef.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/咖喱肥牛/咖喱肥牛.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E5%92%96%E5%96%B1%E8%82%A5%E7%89%9B",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/咖喱肥牛/咖喱肥牛.jpg",
+      "sha": "4598a629984fe7747cbe1cfdf6f05ab4977beb91",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1440,
+        1080
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "87c152ccf36c82eb112b68fc9d1f9f464c3f87bb515d0b7622bc4aea1e38f830",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "winter-melon-pork",
+      "file": "shared/catalog/winter-melon-pork.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/meat_dish/冬瓜酿肉/冬瓜酿肉成品.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/冬瓜酿肉/冬瓜酿肉成品.jpg",
+      "sha": "8cf5023b3f94ff39e037d639f8fd04f99c42dc53",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        960,
+        1280
+      ],
+      "outputSize": [
+        675,
+        900
+      ],
+      "outputSha256": "95655fe4ce5946d0527f830a9f1e26e7bee2593f26091991fe73792f0524d193",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "boiled-shrimp",
+      "file": "shared/catalog/boiled-shrimp.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/aquatic/白灼虾/白灼虾.webp",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/aquatic/%E7%99%BD%E7%81%BC%E8%99%BE",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/白灼虾/白灼虾.webp",
+      "sha": "d8f06cf6117c0c8cba19b85786a37d7362594a84",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "WEBP",
+      "originalSize": [
+        1907,
+        1287
+      ],
+      "outputSize": [
+        900,
+        607
+      ],
+      "outputSha256": "dbd4a126db07b13d0535f9aa829e433934ca6ca5a00b339d317ed8dc4ab240e1",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "braised-prawns",
+      "file": "shared/catalog/braised-prawns.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/aquatic/油焖大虾/油焖大虾.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/aquatic/%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/油焖大虾/油焖大虾.jpg",
+      "sha": "646db43204263e81d70c018bfc81fc75353df388",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1705,
+        1279
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "2f1c5ad612faf31c31efc52646de6c33f739cd00298ea1645fef691d7e4ff0db",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "steamed-seabass",
+      "file": "shared/catalog/steamed-seabass.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/aquatic/%E6%B8%85%E8%92%B8%E9%B2%88%E9%B1%BC",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.jpg",
+      "sha": "fca4aa841113924eeba47334179054f7378abce2",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1276,
+        1702
+      ],
+      "outputSize": [
+        675,
+        900
+      ],
+      "outputSha256": "79e245d6cfeeedaf0d93aa56e4f62899a53cd541fe78246e1582c5218fe4cca2",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "scallion-mandarin-fish",
+      "file": "shared/catalog/scallion-mandarin-fish.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/aquatic/葱油桂鱼/葱油桂鱼.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/aquatic/%E8%91%B1%E6%B2%B9%E6%A1%82%E9%B1%BC",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/葱油桂鱼/葱油桂鱼.jpg",
+      "sha": "d148319055f9852e5561eaac538bd2151f07b9b4",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1706,
+        1279
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "52e2055913d7f4dd7dbba780e251df5bffe765f46aada1f009b0acc64c3c47d8",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "di-san-xian",
+      "file": "shared/catalog/di-san-xian.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/地三鲜/地三鲜.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E5%9C%B0%E4%B8%89%E9%B2%9C",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/地三鲜/地三鲜.jpg",
+      "sha": "7713439e4af67f77a1919f6ae2fe7f7c5208466e",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        668,
+        597
+      ],
+      "outputSize": [
+        668,
+        597
+      ],
+      "outputSha256": "ba3e3d1f78ec004b0b26a237624e3724afd8ec17d4c62f1f9a1e26e9d647d54b",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "dry-pot-cauliflower",
+      "file": "shared/catalog/dry-pot-cauliflower.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/干锅花菜/干锅花菜.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E5%B9%B2%E9%94%85%E8%8A%B1%E8%8F%9C",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/干锅花菜/干锅花菜.jpg",
+      "sha": "449bf88cc0137980d33ba0e6c0e372fab18d5cd8",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "WEBP",
+      "originalSize": [
+        3696,
+        2448
+      ],
+      "outputSize": [
+        900,
+        596
+      ],
+      "outputSha256": "999bfd450796915ff2dd7473eee888e1783ed20d11dc77c460d3ca9cded1df98",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "hand-torn-cabbage",
+      "file": "shared/catalog/hand-torn-cabbage.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/手撕包菜/4.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E6%89%8B%E6%92%95%E5%8C%85%E8%8F%9C",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/手撕包菜/4.jpeg",
+      "sha": "f248f78557c4a9b54c5a26648f324ce06ca94396",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1706,
+        1280
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "cf2b8a4569baffe9ad7ee7c5266bd05d9e5878592792dae921994f8126f57d85",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "salt-pepper-corn",
+      "file": "shared/catalog/salt-pepper-corn.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/椒盐玉米/椒盐玉米.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E6%A4%92%E7%9B%90%E7%8E%89%E7%B1%B3",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/椒盐玉米/椒盐玉米.jpeg",
+      "sha": "4fa44e17e729a002e5f905fe4782c9b2d5165983",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1920,
+        1280
+      ],
+      "outputSize": [
+        900,
+        600
+      ],
+      "outputSha256": "f1ef1d09a95fa34ff96a572723be18b3e82b5e1219fccc63ee25af9959b8b8b2",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "lotus-root-cubes",
+      "file": "shared/catalog/lotus-root-cubes.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/小炒藕丁/小炒藕丁.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E5%B0%8F%E7%82%92%E8%97%95%E4%B8%81",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/小炒藕丁/小炒藕丁.jpg",
+      "sha": "90c551c2aca63735d30c782072ffab5e98973c58",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1440,
+        1080
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "907d2dd903c1f9fbe913611aca9d6f7eea501be1816c3336c79e5da560ac1f98",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "braised-winter-melon",
+      "file": "shared/catalog/braised-winter-melon.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/红烧冬瓜/2.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/红烧冬瓜/2.jpeg",
+      "sha": "ac444465735293c6356119a99333effb53309622",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1706,
+        1279
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "d39df582fd31aa901a15ab9d5b8425d29d91a236dc6c6e6d7d24bed4a8762ecd",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "wood-ear-salad",
+      "file": "shared/catalog/wood-ear-salad.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/凉拌木耳/10.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E6%9C%A8%E8%80%B3",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/凉拌木耳/10.jpg",
+      "sha": "6fa8198e46dc697f006fb30eff707c3be688d788",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1276,
+        1702
+      ],
+      "outputSize": [
+        675,
+        900
+      ],
+      "outputSha256": "0dcd111cf0ee398d2e00a41163e25e07af7637b955436ab1400479febc7a474c",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "qianlong-cabbage",
+      "file": "shared/catalog/qianlong-cabbage.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/乾隆白菜/乾隆白菜.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E4%B9%BE%E9%9A%86%E7%99%BD%E8%8F%9C",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/乾隆白菜/乾隆白菜.jpg",
+      "sha": "e995f0a62e262e1b4b82e3fb29ef9a1bbfa92b8b",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        5000,
+        2806
+      ],
+      "outputSize": [
+        900,
+        505
+      ],
+      "outputSha256": "a35878207af0348573f21f1bdd64f93424303afc35c0c79de3c008ed1e891fbb",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "tiger-peppers",
+      "file": "shared/catalog/tiger-peppers.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/虎皮青椒/虎皮青椒.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/虎皮青椒/虎皮青椒.jpg",
+      "sha": "eb54257ef8308490eaf7a7fb8f73043759dc05fc",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1999,
+        1413
+      ],
+      "outputSize": [
+        900,
+        636
+      ],
+      "outputSha256": "9ef9d445cf6264434a8a377492b4cc565bca6d605498291960baa07ff5499668",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "garlic-water-spinach",
+      "file": "shared/catalog/garlic-water-spinach.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/蒜蓉空心菜/1.JPG",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E7%A9%BA%E5%BF%83%E8%8F%9C",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/蒜蓉空心菜/1.JPG",
+      "sha": "2eaf5aba100b3e21f9733d917136a8c23b532c37",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1536,
+        2048
+      ],
+      "outputSize": [
+        675,
+        900
+      ],
+      "outputSha256": "a2446c98e8953fd0ccb33d7a28d5a830cff9c5afef44aebe3b197d0d3b651e76",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "onion-egg",
+      "file": "shared/catalog/onion-egg.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/洋葱炒鸡蛋/1.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E6%B4%8B%E8%91%B1%E7%82%92%E9%B8%A1%E8%9B%8B",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/洋葱炒鸡蛋/1.jpeg",
+      "sha": "3a6815d5233f0829a1d6113e4f2b7bf249eb2d7b",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1706,
+        1279
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "5af143a4392ddd269058c60009675a0416a904c7acbd6b385ae2de3cdc4a47da",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "spinach-egg",
+      "file": "shared/catalog/spinach-egg.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E8%8F%A0%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋.jpg",
+      "sha": "033910656743a7ea51aef5bfea5cbb25a687388e",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1220,
+        987
+      ],
+      "outputSize": [
+        900,
+        728
+      ],
+      "outputSha256": "b8acee261b86ad8fc3616154c67a3e4f3ea344e0b03548f921701c63ab8f6847",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "zucchini-egg",
+      "file": "shared/catalog/zucchini-egg.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.jpeg",
+      "sha": "8db1ce50aadfcfe51d360d148b51531d611db822",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        400,
+        400
+      ],
+      "outputSize": [
+        400,
+        400
+      ],
+      "outputSha256": "e093a993cebfca70bba99e114a72badf249165ee1c7a58d6e9723e00d3604d44",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "silky-egg",
+      "file": "shared/catalog/silky-egg.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/炒滑蛋/炒滑蛋.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E7%82%92%E6%BB%91%E8%9B%8B",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/炒滑蛋/炒滑蛋.jpg",
+      "sha": "41b3caba1202387665ef897eaf6a89bb520b5740",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1239,
+        929
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "442b7d4184e6b92b41bb9783c3f493b81c08a293e401fd9819201df1f0fceeed",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "steamed-egg-custard",
+      "file": "shared/catalog/steamed-egg-custard.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E9%B8%A1%E8%9B%8B%E7%BE%B9",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.jpg",
+      "sha": "ec09d0a442a273aff69d9f5e2a867a422b40680b",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1080,
+        1081
+      ],
+      "outputSize": [
+        899,
+        900
+      ],
+      "outputSha256": "9c20e2b02fc85133caa990d46ea6948629d80d4aa83f055f47c1090c9b03ffdf",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "cabbage-egg-noodles",
+      "file": "shared/catalog/cabbage-egg-noodles.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/包菜炒鸡蛋粉丝/1.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E5%8C%85%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B%E7%B2%89%E4%B8%9D",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/包菜炒鸡蛋粉丝/1.jpg",
+      "sha": "faa7aa43929b5e483fb9e758eff428d8e99f3e45",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1008,
+        756
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "743635679bfec959fac1b4f7e0abd96335738f7d5084b2c553a5212198c25741",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "bibimbap",
+      "file": "shared/catalog/bibimbap.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/staple/韩式拌饭/韩式拌饭.png",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/staple/%E9%9F%A9%E5%BC%8F%E6%8B%8C%E9%A5%AD",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/韩式拌饭/韩式拌饭.png",
+      "sha": "462b6379650c45752d56282b68610d31c9ea7400",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "PNG",
+      "originalSize": [
+        414,
+        308
+      ],
+      "outputSize": [
+        414,
+        308
+      ],
+      "outputSha256": "e8a362de12f7b460e8607ce51805dac062fc693ae906e190659e1f2f1eb14b3d",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "shaanxi-noodles",
+      "file": "shared/catalog/shaanxi-noodles.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/staple/陕西油泼面/成品.png",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/staple/%E9%99%95%E8%A5%BF%E6%B2%B9%E6%B3%BC%E9%9D%A2",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/陕西油泼面/成品.png",
+      "sha": "90891275f7b1b0189529a804612d6624668df822",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        400,
+        480
+      ],
+      "outputSize": [
+        400,
+        480
+      ],
+      "outputSha256": "c3a7a4051027422e067b83e6a0c52b2d65a93225370d1eeaa1b88bcc9008a3f4",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "henan-steamed-noodles",
+      "file": "shared/catalog/henan-steamed-noodles.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/staple/河南蒸面条/河南蒸面条.png",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/staple/%E6%B2%B3%E5%8D%97%E8%92%B8%E9%9D%A2%E6%9D%A1",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/河南蒸面条/河南蒸面条.png",
+      "sha": "abae59d84b3a7c33f24253c5bd3c4763c2c4e861",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "PNG",
+      "originalSize": [
+        640,
+        853
+      ],
+      "outputSize": [
+        640,
+        853
+      ],
+      "outputSha256": "893b2a4b85b40be7e3bd1278941fc35b2920b29bcf08621d274168462b5baf3d",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "gyudon",
+      "file": "shared/catalog/gyudon.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/staple/日式肥牛丼饭/成品.png",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/staple/%E6%97%A5%E5%BC%8F%E8%82%A5%E7%89%9B%E4%B8%BC%E9%A5%AD",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/日式肥牛丼饭/成品.png",
+      "sha": "94790180f41dd519f2c8a06d097006feb9fee4fe",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "PNG",
+      "originalSize": [
+        877,
+        534
+      ],
+      "outputSize": [
+        877,
+        534
+      ],
+      "outputSha256": "d0e20840e655451d4cc9f83d9bea4cbf9eeed6343014413df598b3157df6bed3",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "ham-rice-ball",
+      "file": "shared/catalog/ham-rice-ball.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/staple/火腿饭团/饭团.png",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/staple/%E7%81%AB%E8%85%BF%E9%A5%AD%E5%9B%A2",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/火腿饭团/饭团.png",
+      "sha": "fe42c9eb688209580530dae3c4e02eefe3cdc223",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "PNG",
+      "originalSize": [
+        602,
+        564
+      ],
+      "outputSize": [
+        602,
+        564
+      ],
+      "outputSha256": "e4325399ad1eb78667dda8cd8e915c15ecc1b60f0e0c410f2e00913ae8ae3b16",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "fried-liangfen",
+      "file": "shared/catalog/fried-liangfen.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/staple/炒凉粉/炒凉粉成品.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/staple/%E7%82%92%E5%87%89%E7%B2%89",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/炒凉粉/炒凉粉成品.jpg",
+      "sha": "238bd605cca7708d274d1002934549d5f3c8b72c",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        2172,
+        2341
+      ],
+      "outputSize": [
+        835,
+        900
+      ],
+      "outputSha256": "7cb60b71f0debc60ace74927b7087957fbfb0f7ff3d20ac272e7141b7feaf3ff",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "sausage-claypot-rice",
+      "file": "shared/catalog/sausage-claypot-rice.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.png",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/staple/%E5%BE%AE%E6%B3%A2%E7%82%89%E8%85%8A%E8%82%A0%E7%85%B2%E4%BB%94%E9%A5%AD",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.png",
+      "sha": "b53f92535bb6775c11b65b72d491e7e93fd3951a",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "PNG",
+      "originalSize": [
+        630,
+        469
+      ],
+      "outputSize": [
+        630,
+        469
+      ],
+      "outputSha256": "8839dda5a488d09973e886f1f3bb4aefc7594ed3b98a42e3b721e2886c155506",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "taro-candy",
+      "file": "shared/catalog/taro-candy.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/dessert/反沙芋头/反沙芋头成品.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/dessert/%E5%8F%8D%E6%B2%99%E8%8A%8B%E5%A4%B4",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/反沙芋头/反沙芋头成品.jpg",
+      "sha": "a267a6d994a0c21abae7d8fff19dbf25e47ad0e0",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1276,
+        1702
+      ],
+      "outputSize": [
+        675,
+        900
+      ],
+      "outputSha256": "c6f3a576ac96e3717638d833ec7c2003ce37ae975d75d7f16f9262b99bccf2d9",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "snow-crisp",
+      "file": "shared/catalog/snow-crisp.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/dessert/雪花酥/雪花酥成品.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/dessert/%E9%9B%AA%E8%8A%B1%E9%85%A5",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/雪花酥/雪花酥成品.jpg",
+      "sha": "d2367a6d447c4834e207bfbb69f1b4275c0e5170",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1512,
+        1512
+      ],
+      "outputSize": [
+        900,
+        900
+      ],
+      "outputSha256": "b0170d5e0d0ac314964c8102b46cb3f96cced6fa46b9954039b9013eb32b4249",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "herbal-jelly",
+      "file": "shared/catalog/herbal-jelly.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/dessert/龟苓膏/龟苓膏成品.jpg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/dessert/%E9%BE%9F%E8%8B%93%E8%86%8F",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/龟苓膏/龟苓膏成品.jpg",
+      "sha": "3b3406cb11fd77bea6cda25d8c130ebcf245b08f",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        296,
+        197
+      ],
+      "outputSize": [
+        296,
+        197
+      ],
+      "outputSha256": "9ee0a7a9212e58b24f3d93cad3053da815d39134a7102c1c43cbe8cc7e2913ba",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "lettuce-pancake",
+      "file": "shared/catalog/lettuce-pancake.webp",
+      "status": "ready",
+      "matchType": "exact-recipe-folder",
+      "provider": "Anduin2017/HowToCook",
+      "sourcePath": "dishes/vegetable_dish/莴笋叶煎饼/3.jpeg",
+      "sourcePage": "https://github.com/Anduin2017/HowToCook/tree/master/dishes/vegetable_dish/%E8%8E%B4%E7%AC%8B%E5%8F%B6%E7%85%8E%E9%A5%BC",
+      "downloadUrl": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/莴笋叶煎饼/3.jpeg",
+      "sha": "9c5cdc0c6a4cc2597f13ef4ffe674a1c78cdf8b0",
+      "license": "Unlicense",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/master/LICENSE",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1706,
+        1280
+      ],
+      "outputSize": [
+        900,
+        675
+      ],
+      "outputSha256": "038e8801b730a8d489be2de1c4e22b0a1e59348c5eadf9445a925400f0de0173",
+      "imageValid": true,
+      "visualReview": "passed-contact-sheet-and-targeted-samples"
+    },
+    {
+      "id": "tomato-egg",
+      "file": "shared/catalog/tomato-egg.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/dishes/tomato-egg.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photo by Helen Van on Unsplash | https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-6QE9lltiDvc | https://images.unsplash.com/photo-1629180052394-bedb0e4445fd",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        596,
+        900
+      ],
+      "imageValid": true,
+      "outputSha256": "ce699977fedf5be6cc643b00e0b18257bc851434e168aa3fac756dc651b70bb5"
+    },
+    {
+      "id": "garlic-shrimp",
+      "file": "shared/catalog/garlic-shrimp.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/dishes/garlic-shrimp.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photo by Mika Baumeister on Unsplash | https://unsplash.com/photos/a-frying-pan-filled-with-cooked-shrimp-MfGOZ4EhSsM | https://images.unsplash.com/photo-1633504581786-316c8002b1b9",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        900,
+        600
+      ],
+      "imageValid": true,
+      "outputSha256": "af05bdc9a2276f6968f70d8360c65be3197c157a85088dbe90d1e1f94541f7c5"
+    },
+    {
+      "id": "teriyaki-chicken",
+      "file": "shared/catalog/teriyaki-chicken.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/dishes/teriyaki-chicken-rice.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photo by Travis Palma on Unsplash | https://unsplash.com/photos/glazed-chicken-rice-bowl-with-sesame-R_KF4TPN8jk | https://images.unsplash.com/photo-1791386797753-52e421960216",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        900,
+        599
+      ],
+      "imageValid": true,
+      "outputSha256": "e836df02fffebe5a4f420bac933e6eb91a8081565ad9a76e7b125c2da83a8069"
+    },
+    {
+      "id": "pepper-pork",
+      "file": "shared/catalog/pepper-pork.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/dishes/pepper-pork.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photo by tommao wang on Unsplash | https://unsplash.com/photos/stir-fried-green-peppers-and-meat-on-a-plate-2BisSMbmSaM | https://images.unsplash.com/photo-1758762582827-e26f67c5eb6e",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        600,
+        900
+      ],
+      "imageValid": true,
+      "outputSha256": "bce2ce5b48c5eec3bfad10b80cba06f6f45fa872bd7c5bcaae97669cd7247973"
+    },
+    {
+      "id": "mushroom-greens",
+      "file": "shared/catalog/mushroom-greens.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/dishes/mushroom-greens.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photo by Harrison Chang on Unsplash | https://unsplash.com/photos/two-plates-of-food-on-a-wooden-table-VLO2S36I7Gc | https://images.unsplash.com/photo-1740797936284-fc9637e0f28b",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        600,
+        900
+      ],
+      "imageValid": true,
+      "outputSha256": "66663e718d21a0678858c07706f26a9d178a680c479ec57bc9b56e3230d16a87"
+    },
+    {
+      "id": "mapo-tofu",
+      "file": "shared/catalog/mapo-tofu.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/dishes/mapo-tofu.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/mapo-tofu-with-green-onions-zEY4cH_QADs | https://images.unsplash.com/photo-1788603930622-636954e00065",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        675,
+        900
+      ],
+      "imageValid": true,
+      "outputSha256": "d06201d5f0be612fce3dc587dc7e74a4f8967689a08baea4d7e2d1e385c14267"
+    },
+    {
+      "id": "teriyaki-salmon",
+      "file": "shared/catalog/teriyaki-salmon.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/dishes/teriyaki-salmon.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photo by Michael Kahn on Unsplash | https://unsplash.com/photos/a-black-bowl-filled-with-meat-and-broccoli-uLQEP0a5DOg | https://images.unsplash.com/photo-1684815595429-cf46bff6294f",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        675,
+        900
+      ],
+      "imageValid": true,
+      "outputSha256": "3259c77f46837854ea0aa22e356e14b5e7584fb68f9c370c222f4165f3e34cf5"
+    },
+    {
+      "id": "potato-shreds",
+      "file": "shared/catalog/potato-shreds.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/dishes/potato-shreds.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/potato-stir-fry-and-cucumber-salad-aAnJsjLdXuM | https://images.unsplash.com/photo-1789999376136-f55049c3a26d",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        652,
+        900
+      ],
+      "imageValid": true,
+      "outputSha256": "0c8660424f6605aeab7936a719141f3764240db9d42d55357e1446d4a760e141"
+    },
+    {
+      "id": "tomato-beef-pot",
+      "file": "shared/catalog/tomato-beef-pot.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/dishes/tomato-beef.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photo by Nathan Dumlao on Unsplash | https://unsplash.com/photos/cooked-food-in-white-ceramic-bowl-1lAIRAsv3C4 | https://images.unsplash.com/photo-1608500218861-01091cdc501e",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        600,
+        900
+      ],
+      "imageValid": true,
+      "outputSha256": "502cb8b7c9c7372ca9cd7d9ed387260dafae5cb49473442ab34447a3643126cd"
+    },
+    {
+      "id": "army-stew",
+      "file": "shared/catalog/army-stew.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/budae-jjigae.webp",
+      "license": "Pixabay Content License",
+      "sourcePage": "https://pixabay.com/photos/korean-food-food-ramen-dish-meal-6211497/",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        900,
+        600
+      ],
+      "imageValid": true,
+      "outputSha256": "5abbdbcfadc72bbdc467fe057f44b26746e8fbb8119168415fbee836c83f7810"
+    },
+    {
+      "id": "tom-yum-pot",
+      "file": "shared/catalog/tom-yum-pot.webp",
+      "status": "ready",
+      "matchType": "legacy-local-matching-photo",
+      "provider": "pre-existing shared asset",
+      "sourceOriginal": "shared/assets/tom-yum.webp",
+      "license": "Pixabay Content License",
+      "sourcePage": "https://pixabay.com/photos/spicy-prawn-soup-hot-and-sour-soup-2251015/",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        900,
+        675
+      ],
+      "imageValid": true,
+      "outputSha256": "219bb7ac6a3bb8e062da0c770948618e0192d1c675bcaf0a01725de18e73e7b0"
+    },
+    {
+      "id": "sukiyaki",
+      "file": "shared/catalog/hotpot-ingredients.webp",
+      "status": "ready",
+      "matchType": "ingredient-reference-only",
+      "provider": "pre-existing shared asset",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "sourcePage": "https://unsplash.com/photos/a-table-laden-with-ingredients-for-a-hot-pot-meal-5DKV_xsuw9o",
+      "altMeaning": "火锅食材与涮锅场景参考，不作为该具体成品的实拍",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        900,
+        600
+      ],
+      "imageValid": true,
+      "outputSha256": "80edb4a85ed6f85b26d97c07a733eee83d07fd6dc459dee16a869385e35802fd"
+    },
+    {
+      "id": "coconut-chicken",
+      "file": "shared/catalog/hotpot-ingredients.webp",
+      "status": "ready",
+      "matchType": "ingredient-reference-only",
+      "provider": "pre-existing shared asset",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "sourcePage": "https://unsplash.com/photos/a-table-laden-with-ingredients-for-a-hot-pot-meal-5DKV_xsuw9o",
+      "altMeaning": "火锅食材与涮锅场景参考，不作为该具体成品的实拍",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        900,
+        600
+      ],
+      "imageValid": true,
+      "outputSha256": "80edb4a85ed6f85b26d97c07a733eee83d07fd6dc459dee16a869385e35802fd"
+    },
+    {
+      "id": "spicy-hotpot",
+      "file": "shared/catalog/hotpot-ingredients.webp",
+      "status": "ready",
+      "matchType": "ingredient-reference-only",
+      "provider": "pre-existing shared asset",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "sourcePage": "https://unsplash.com/photos/a-table-laden-with-ingredients-for-a-hot-pot-meal-5DKV_xsuw9o",
+      "altMeaning": "火锅食材与涮锅场景参考，不作为该具体成品的实拍",
+      "visualReview": "passed-contact-sheet",
+      "outputSize": [
+        900,
+        600
+      ],
+      "imageValid": true,
+      "outputSha256": "80edb4a85ed6f85b26d97c07a733eee83d07fd6dc459dee16a869385e35802fd"
+    }
+  ],
+  "missingImages": [
+    {
+      "id": "chaoshan-beef-pot",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "soup",
+        "a": "version-a/assets/dishes/soup.svg",
+        "c": "built-in generic SVG bowl"
+      }
+    },
+    {
+      "id": "mushroom-vegetable-pot",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "soup",
+        "a": "version-a/assets/dishes/soup.svg",
+        "c": "built-in generic SVG bowl"
+      }
+    },
+    {
+      "id": "sour-cabbage-pork-pot",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "soup",
+        "a": "version-a/assets/dishes/soup.svg",
+        "c": "built-in generic SVG bowl"
+      }
+    },
+    {
+      "id": "kimchi-tofu-pot",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "soup",
+        "a": "version-a/assets/dishes/soup.svg",
+        "c": "built-in generic SVG bowl"
+      }
+    },
+    {
+      "id": "cola-wings",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "yellow-braised-chicken",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "white-cut-chicken",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "mouthwatering-chicken",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "salt-baked-chicken",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "garlic-ribs",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "steamed-ribs-black-bean",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "braised-pork-trotter",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "beijing-pork",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "yuxiang-pork",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "cumin-beef",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "scallion-beef",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "curry-chicken",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "braised-fish",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "sweet-sour-fish",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "pan-fried-hairtail",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "garlic-vermicelli-shrimp",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "spicy-shrimp",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "celery-squid",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "black-bean-clams",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "shrimp-egg",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "braised-tofu",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "home-style-tofu",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "tomato-tofu",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "preserved-egg-tofu",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "yuxiang-eggplant",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "garlic-eggplant",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "vinegar-cabbage",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "garlic-broccoli",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "dry-fried-green-beans",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "oyster-lettuce",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "garlic-spinach",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "smashed-cucumber",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "spinach-glass-noodle-salad",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "vinegar-bean-sprouts",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "king-oyster-mushroom-stirfry",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "steamed-pumpkin",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "chive-egg",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "fried-rice-egg",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "scallion-noodles",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "tomato-egg-noodles",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "fried-dumplings",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "beef-chow-fun",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "scallion-egg-pancake",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "plate",
+        "a": "built-in generic SVG plate",
+        "c": "built-in generic SVG plate"
+      }
+    },
+    {
+      "id": "guizhou-sour-fish-pot",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "soup",
+        "a": "version-a/assets/dishes/soup.svg",
+        "c": "built-in generic SVG bowl"
+      }
+    },
+    {
+      "id": "cantonese-congee-pot",
+      "image": null,
+      "status": "missing",
+      "matchType": "no-reliable-matching-photo",
+      "fallback": {
+        "art": "soup",
+        "a": "version-a/assets/dishes/soup.svg",
+        "c": "built-in generic SVG bowl"
+      }
+    }
+  ],
+  "legacyLicenseNotice": "Shared food photographs are stored locally; no runtime hotlinks.\n\nhotpot-ingredients.webp: Photo by Seungmin Yoon on Unsplash, https://unsplash.com/photos/a-table-laden-with-ingredients-for-a-hot-pot-meal-5DKV_xsuw9o, Unsplash License.\nbudae-jjigae.webp: Photo by kps7942 on Pixabay, https://pixabay.com/photos/korean-food-food-ramen-dish-meal-6211497/, Pixabay Content License.\ntom-yum.webp: Photo by Waratharn on Pixabay, https://pixabay.com/photos/spicy-prawn-soup-hot-and-sour-soup-2251015/, Pixabay Content License.\ndishes/*: authors and source pages listed in dishes/credits.txt. Raw hotpot ingredient photographs are not represented as a specific finished dish.\n\nThe original Chiikawa character reference was supplied privately by the user; pixel/cinema/garden/convenience/pop-up pages do not need to display that character.\n",
+  "legacyDishLicenseNotice": "Local dish/ingredient photographs\nSource: Unsplash; license: https://unsplash.com/license\nFiles were resized and converted to WebP; no runtime hotlinking is required.\n\ntomato-beef.webp | Photo by Nathan Dumlao on Unsplash | https://unsplash.com/photos/cooked-food-in-white-ceramic-bowl-1lAIRAsv3C4 | https://images.unsplash.com/photo-1608500218861-01091cdc501e\ncream-chicken.webp | Photo by Zayed Ahmed Zadu on Unsplash | https://unsplash.com/photos/a-plate-with-rice-mixed-vegetables-and-creamy-chicken-ITh60nlLTFk | https://images.unsplash.com/photo-1784902540709-082442918309\nbroccoli.webp | Photo by Louis Hansel on Unsplash | https://unsplash.com/photos/green-broccoli-on-brown-wooden-chopping-board-h39GHaRssNo | https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c\npeach-yogurt.webp | Photo by Sara Iovino on Unsplash | https://unsplash.com/photos/sliced-fruit-in-white-ceramic-bowl-wF9-2UljgVE | https://images.unsplash.com/photo-1600707482842-ea7ec73daa90\nsweet-dumpling.webp | Photo by zheng juan on Unsplash | https://unsplash.com/photos/bowl-with-food-MeOcZyu5BM0 | https://images.unsplash.com/photo-1545217431-172646ec8de6\ngarlic-shrimp.webp | Photo by Mika Baumeister on Unsplash | https://unsplash.com/photos/a-frying-pan-filled-with-cooked-shrimp-MfGOZ4EhSsM | https://images.unsplash.com/photo-1633504581786-316c8002b1b9\nmushroom-greens.webp | Photo by Harrison Chang on Unsplash | https://unsplash.com/photos/two-plates-of-food-on-a-wooden-table-VLO2S36I7Gc | https://images.unsplash.com/photo-1740797936284-fc9637e0f28b\nmapo-tofu.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/mapo-tofu-with-green-onions-zEY4cH_QADs | https://images.unsplash.com/photo-1788603930622-636954e00065\nmelon-meatball-soup.webp | Photo by Hanxiao Xu on Unsplash | https://unsplash.com/photos/green-vegetable-on-white-ceramic-bowl-PtrSnLg8hzc | https://images.unsplash.com/photo-1603087132487-c420466d5856\npepper-pork.webp | Photo by tommao wang on Unsplash | https://unsplash.com/photos/stir-fried-green-peppers-and-meat-on-a-plate-2BisSMbmSaM | https://images.unsplash.com/photo-1758762582827-e26f67c5eb6e\nteriyaki-salmon.webp | Photo by Michael Kahn on Unsplash | https://unsplash.com/photos/a-black-bowl-filled-with-meat-and-broccoli-uLQEP0a5DOg | https://images.unsplash.com/photo-1684815595429-cf46bff6294f\ndumplings.webp | Photo by charlesdeluvio on Unsplash | https://unsplash.com/photos/three-white-dimsum-on-brown-bowl-D-vDQMTfAAU | https://images.unsplash.com/photo-1496116218417-1a781b1c416c\npotato-shreds.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/potato-stir-fry-and-cucumber-salad-aAnJsjLdXuM | https://images.unsplash.com/photo-1789999376136-f55049c3a26d\nchicken-soba.webp | Photo by Donghun Shin on Unsplash | https://unsplash.com/photos/a-close-up-of-a-plate-of-food-on-a-table-HMs8QhgJUTM | https://images.unsplash.com/photo-1692934938643-326c3970825f\nscallion-noodles.webp | Photo by Zoshua Colah on Unsplash | https://unsplash.com/photos/scallion-oil-noodles-with-chili-sauce-x7obWmL_fZg | https://images.unsplash.com/photo-1791409484396-38d424cd1c70\npumpkin-porridge.webp | Photo by Theo Lonic on Unsplash | https://unsplash.com/photos/a-bowl-of-yellow-food-with-chopped-nuts-yK4K9DKU40I | https://images.unsplash.com/photo-1783153978844-3d4dbbc06f94\ntomato-egg.webp | Photo by Helen Van on Unsplash | https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-6QE9lltiDvc | https://images.unsplash.com/photo-1629180052394-bedb0e4445fd\ncorn-rib-soup.webp | Photo by Estúdio Bloom on Unsplash | https://unsplash.com/photos/yellow-corn-on-white-ceramic-plate-Sk8eWqGLG18 | https://images.unsplash.com/photo-1590005176489-db2e714711fc\ncucumber-shrimp.webp | Photo by Hong Nguyen on Unsplash | https://unsplash.com/photos/a-plate-of-salad-with-shrimp-looks-appetizing-s1FitAZpDi8 | https://images.unsplash.com/photo-1749146878349-b6dc0f931d5d\ntofu-tomato-soup.webp | Photo by Fernando Lavin on Unsplash | https://unsplash.com/photos/a-white-bowl-filled-with-soup-on-top-of-a-tiled-floor-nowTu3Mo5ls | https://images.unsplash.com/photo-1684866907269-2248f7334a09\nteriyaki-chicken-rice.webp | Photo by Travis Palma on Unsplash | https://unsplash.com/photos/glazed-chicken-rice-bowl-with-sesame-R_KF4TPN8jk | https://images.unsplash.com/photo-1791386797753-52e421960216\nfried-dumplings.webp | Photo by Boggy B on Unsplash | https://unsplash.com/photos/fried-dumplings-arranged-on-a-rectangular-plate-z4DHopJ4bFI | https://images.unsplash.com/photo-1783636859089-089e7c5a8423\n"
+}
