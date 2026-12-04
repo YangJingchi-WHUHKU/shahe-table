@@ -6,6 +6,8 @@
   const OUTBOX_STORAGE_KEY = 'shahe-order-sync:outbox:v1';
   const DEFAULT_WORKER_URL = 'https://057fe4cc268a02.app.lhr.life';
   const PLACEHOLDER_URL = '__ORDERS_WORKER_URL__';
+  const SYNC_ENDPOINT_PATH = '../shared/sync-endpoint.json';
+  const SYNC_ENDPOINT_INTERVAL = 30000;
   const POLL_INTERVAL = 25000;
   const MAX_POLL_ERRORS = 3;
   const GROUP_LABELS = {
@@ -538,7 +540,11 @@
   function connect(options = {}) {
     capturePairHash();
     const pair = readPair();
-    const workerUrl = configuredWorkerUrl(options.workerUrl || options.url);
+    const explicitWorkerUrl = options.workerUrl || options.url;
+    const hasExplicitWorkerUrl = typeof explicitWorkerUrl === 'string' && Boolean(explicitWorkerUrl.trim());
+    let workerUrl = configuredWorkerUrl(explicitWorkerUrl);
+    let endpointConfigPromise = null;
+    let endpointConfigCheckedAt = -Infinity;
     const resolveRecipe = typeof options.resolveRecipe === 'function' ? options.resolveRecipe : () => null;
     const subscribers = new Set();
     const submitInFlight = new Map();
@@ -553,6 +559,41 @@
     let destroyed = false;
 
     const canRequest = () => Boolean(pair && pair.key && workerUrl);
+
+    async function discoverWorkerUrl(fetchImpl) {
+      if (hasExplicitWorkerUrl) return workerUrl;
+      if (endpointConfigPromise) return endpointConfigPromise;
+      if (Date.now() - endpointConfigCheckedAt < SYNC_ENDPOINT_INTERVAL) return workerUrl;
+      endpointConfigPromise = (async () => {
+        try {
+          const base = root.location && root.location.href ? root.location.href : 'http://localhost/';
+          const configUrl = new URL(SYNC_ENDPOINT_PATH, base).href;
+          const response = await fetchImpl(configUrl, {
+            method: 'GET',
+            credentials: 'omit',
+            cache: 'no-store',
+            referrerPolicy: 'no-referrer'
+          });
+          if (!response || response.ok === false) return workerUrl;
+          const config = await response.json();
+          if (!config || typeof config !== 'object' || Array.isArray(config)) return workerUrl;
+          for (const candidate of [config.workerUrl, config.url]) {
+            if (typeof candidate !== 'string') continue;
+            const validUrl = configuredWorkerUrl(candidate);
+            if (!validUrl) continue;
+            workerUrl = validUrl;
+            break;
+          }
+        } catch (error) {
+          // Configuration discovery never replaces a usable fallback or reports order success.
+        }
+        return workerUrl;
+      })().finally(() => {
+        endpointConfigCheckedAt = Date.now();
+        endpointConfigPromise = null;
+      });
+      return endpointConfigPromise;
+    }
 
     function publicStatus() {
       return {
@@ -606,9 +647,10 @@
       if (root.navigator && root.navigator.onLine === false) throw new CloudError('当前设备离线，云订单尚未发送。', 'OFFLINE');
       const fetchImpl = options.fetch || root.fetch;
       if (typeof fetchImpl !== 'function') throw new CloudError('当前浏览器没有可用的网络请求能力。', 'FETCH_UNAVAILABLE');
+      const activeWorkerUrl = await discoverWorkerUrl(fetchImpl);
       const method = init.method || 'GET';
       const separator = path.includes('?') ? '&' : '?';
-      const url = `${workerUrl}${path}${path === '/api/state' ? `${separator}familyId=${encodeURIComponent(pair.familyId)}` : ''}`;
+      const url = `${activeWorkerUrl}${path}${path === '/api/state' ? `${separator}familyId=${encodeURIComponent(pair.familyId)}` : ''}`;
       const controller = typeof AbortController === 'function' ? new AbortController() : null;
       const timeout = root.setTimeout(() => controller?.abort(), options.timeout || 12000);
       try {
