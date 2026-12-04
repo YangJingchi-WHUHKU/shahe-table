@@ -4,11 +4,11 @@
   const rooms = [
     {
       id: 'a', name: '奶油绘本', english: 'CREAM STORYBOOK', href: './version-a/',
-      copy: '奶油色、圆滚滚的窗框，和小八一起把晚饭翻成温柔的一页。'
+      copy: '奶油色、圆角窗框，以及小八主题装饰。'
     },
     {
       id: 'c', name: '生活手帐', english: 'EVERYDAY JOURNAL', href: './version-c/',
-      copy: '把菜单、照片和粗茶淡饭的小事贴进纸页，认真收藏普通的一天。'
+      copy: '手帐式布局，集中查看菜单、食材和餐食记录。'
     }
   ];
 

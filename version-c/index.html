@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8fb8c9">
-  <meta name="description" content="沙河小窝的家庭点菜手帐。选菜、写厨房便签，再把每一顿饭贴进月历。">
-  <title>沙河小窝・吃饭手帐</title>
+  <meta name="description" content="点菜、写厨房便签、生成采购清单，并记录每顿饭。">
+  <title>点菜手帐 · 食材与采购清单</title>
   <link rel="icon" href="assets/hachi-official.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="../shared/order-sync.css">
@@ -45,20 +45,20 @@
 
   <header class="site-header">
     <div class="header-meta">
-      <a class="tiny-brand" href="index.html" aria-label="沙河小窝吃饭手帐首页">
+      <a class="tiny-brand" href="index.html" aria-label="点菜手帐首页">
         <img class="brand-hachi" src="assets/hachi-official.png" alt="小八" width="34" height="44">
-        <span>THE SHAHE COOKBOOK</span>
+        <span>THE DAILY MENU</span>
       </a>
-      <span class="edition">VOL. 01 · 租房也有好好吃饭</span>
+      <span class="edition">VOL. 01 · 每日菜单</span>
     </div>
     <div class="title-row">
       <div class="main-title-group">
-        <p class="eyebrow">北京 · 沙河 / 我们的日常食帖</p>
-        <h1>沙河小窝<span>・吃饭手帐</span></h1>
-        <p class="hand-note">房子是租来的，日子是我们的。</p>
+        <p class="eyebrow">点菜 · 食材 · 采购清单</p>
+        <h1>点菜手帐</h1>
+        <p class="hand-note">选菜，提交菜单，查看要买的食材。</p>
       </div>
       <div class="date-stamp" aria-label="今天的日期">
-        <span>SHAHE POST</span>
+        <span>MENU OF THE DAY</span>
         <strong id="todayStamp"></strong>
         <small>家常味道 · 当日盖戳</small>
       </div>
@@ -80,12 +80,12 @@
     <section class="tab-panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu">
       <div class="opening-grid">
         <div class="opening-copy">
-          <p class="blue-pencil">DAILY SPECIAL · 平凡的一餐</p>
-          <h2>今天也把日子，<br>煮得热一点。</h2>
-          <p>下班以后，不想去很远的地方。<br>就在小窝里，挑几道合心意的家常菜。</p>
-          <div class="handwritten-line"><span>先点菜，再好好吃饭</span><svg viewBox="0 0 160 22" aria-hidden="true"><path d="M3 13Q45 2 78 13T157 10M136 2l21 8-16 10"/></svg></div>
+          <p class="blue-pencil">DAILY MENU</p>
+          <h2>今天想吃什么？</h2>
+          <p>搜索并选择菜品，确认后生成食材清单。</p>
+          <div class="handwritten-line"><span>开始点菜</span><svg viewBox="0 0 160 22" aria-hidden="true"><path d="M3 13Q45 2 78 13T157 10M136 2l21 8-16 10"/></svg></div>
         </div>
-        <div class="scrapbook-scene" aria-label="小窝生活照片角">
+        <div class="scrapbook-scene" aria-label="小八照片角">
           <figure class="polaroid polaroid-hachi">
             <span class="washi-tape tape-blue" aria-hidden="true"></span>
             <img src="assets/hachi-official.png" alt="穿蓝裙子、抱着星星蝴蝶结的小八" width="730" height="939">
@@ -94,9 +94,9 @@
           <figure class="polaroid polaroid-home polaroid-trio">
             <span class="washi-tape tape-pink" aria-hidden="true"></span>
             <img src="assets/chiikawa-trio.png" alt="小八、吉伊和乌萨奇一起抱着星星蝴蝶结" width="2276" height="984">
-            <figcaption>小窝开饭啦啦队</figcaption>
+            <figcaption>小八与朋友们</figcaption>
           </figure>
-          <div class="mini-sticker">好好<br>吃饭<span>STAMP</span></div>
+          <div class="mini-sticker">今晚<br>点菜<span>STAMP</span></div>
         </div>
       </div>
 
@@ -198,7 +198,7 @@
             </button>
           </form>
           <p class="local-note" id="orderLocalNote">未连接时只保存在此浏览器中。餐后评分和照片始终只留本机，不上传。</p>
-          <div class="slip-signoff">慢慢吃，好好生活。<span>小八</span></div>
+          <div class="slip-signoff">菜单小助手<span>小八</span></div>
         </aside>
       </div>
     </section>
@@ -206,7 +206,7 @@
     <section class="tab-panel" id="panel-kitchen" role="tabpanel" aria-labelledby="tab-kitchen" hidden>
       <div class="section-heading kitchen-heading">
         <div><p class="blue-pencil">KITCHEN DESK · 今晚开火</p><h2>贴在冰箱上的厨房便签</h2></div>
-        <p>这里和点菜页共用一个浏览器。<br>接一单，做一餐，再把真实回忆收进手帐。</p>
+        <p>查看本机和云端菜单，进行接单、完成和评分。</p>
       </div>
       <div class="kitchen-sync-tabs" role="tablist" aria-label="厨房订单来源">
         <button class="is-active" id="kitchenLocalTab" type="button" role="tab" aria-selected="true" aria-controls="kitchenLocalPanel" data-kitchen-tab="local">本机便签</button>
@@ -236,7 +236,7 @@
 
     <section class="tab-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
       <div class="section-heading history-heading">
-        <div><p class="blue-pencil">OUR FOOD ALBUM · 认真吃过</p><h2>有饭吃的日子，贴个小标记</h2></div>
+        <div><p class="blue-pencil">MEAL HISTORY</p><h2>吃饭记录</h2></div>
         <button class="outline-button" id="goOrderFromHistory" type="button">去写今晚菜单<svg class="icon"><use href="#i-arrow-right"/></svg></button>
       </div>
       <div class="history-layout">
@@ -249,7 +249,7 @@
           <button class="today-button" id="currentMonth" type="button">回到本月</button>
           <div class="weekday-row" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
           <div class="calendar-grid" id="calendarGrid" role="group" aria-label="按日期查看吃饭记录"></div>
-          <p class="calendar-tip"><span class="tiny-dot"></span>蓝色小标记 = 那天有好好吃饭；点日期查看记录。</p>
+          <p class="calendar-tip"><span class="tiny-dot"></span>蓝色小标记 = 有吃饭记录；点日期查看。</p>
         </section>
         <aside class="month-summary" aria-labelledby="summaryTitle">
           <span class="washi-tape tape-pink" aria-hidden="true"></span>
@@ -258,28 +258,28 @@
           <p class="summary-month" id="summaryMonth"></p>
           <dl>
             <div><dt>在家开饭</dt><dd id="summaryMeals">0<small>餐</small></dd></div>
-            <div><dt>尝过小窝菜</dt><dd id="summaryDishes">0<small>项</small></dd></div>
+            <div><dt>完成菜品</dt><dd id="summaryDishes">0<small>项</small></dd></div>
             <div><dt>饭后评分</dt><dd id="summaryStars">—</dd></div>
           </dl>
-          <p class="summary-note" id="summaryNote">新的一页，等第一顿饭来落笔。</p>
+          <p class="summary-note" id="summaryNote">本月还没有完成的菜单。</p>
           <svg class="summary-doodle" viewBox="0 0 180 76" aria-hidden="true"><path d="M10 45q21-20 39 0t39 0 39 0 39 0M17 60q18-10 34 0t34 0 34 0 34 0" fill="none" stroke="#8fb8c9" stroke-width="3" stroke-linecap="round"/><path d="m92 8 4 10 11 1-8 7 2 11-9-6-10 6 3-11-8-7 11-1Z" fill="#e5c578" stroke="#806c52" stroke-width="2"/></svg>
         </aside>
       </div>
       <section class="photo-wall-section" aria-labelledby="photoWallTitle">
-        <div class="photo-wall-heading"><div><p class="small-kicker">POLAROIDS OF ORDINARY DAYS</p><h2 id="photoWallTitle">饭后拍立得</h2></div><p>相片只在本地压缩、保存<br>每一张，都是自己的日子。</p></div>
+        <div class="photo-wall-heading"><div><p class="small-kicker">MEAL PHOTOS</p><h2 id="photoWallTitle">餐后照片</h2></div><p>相片只保存在当前浏览器。<br>不会上传到云端。</p></div>
         <div class="meal-gallery" id="mealGallery"></div>
       </section>
     </section>
   </main>
 
-  <footer class="site-footer"><svg class="icon"><use href="#i-home"/></svg><span>沙河小窝开饭中 · 此手帐只记录真实完成的餐食</span><span>MADE FOR OUR LITTLE HOME</span></footer>
+  <footer class="site-footer"><svg class="icon"><use href="#i-home"/></svg><span>只记录已完成的菜单</span><span>评分和照片仅保存在当前浏览器</span></footer>
 
   <dialog class="journal-dialog shopping-dialog" id="shoppingDialog" aria-labelledby="shoppingDialogTitle">
     <div class="dialog-inner">
       <button class="dialog-close icon-button" type="button" data-close="shoppingDialog" aria-label="关闭采购清单"><svg class="icon"><use href="#i-close"/></svg></button>
       <span class="washi-tape tape-blue shopping-tape" aria-hidden="true"></span>
       <p class="blue-pencil">MARKET NOTE · 小八的采买小路</p>
-      <h2 id="shoppingDialogTitle">把想吃的，装进菜篮子</h2>
+      <h2 id="shoppingDialogTitle">采购清单</h2>
       <p class="shopping-intro" id="shoppingIntro"></p>
       <section class="shopping-staples" id="shoppingStaples" aria-labelledby="stapleTitle">
         <h3 id="stapleTitle">这一餐还配主食吗？</h3>
@@ -293,7 +293,7 @@
       </section>
       <div class="shopping-progress" id="shoppingProgress" aria-live="polite"></div>
       <div class="shopping-list" id="shoppingList"></div>
-      <p class="shopping-empty" id="shoppingEmpty" hidden>菜篮子还在等今晚的第一道菜。先关上这张纸，挑几道想吃的吧。</p>
+      <p class="shopping-empty" id="shoppingEmpty" hidden>还没有选择菜品。请先选择想吃的菜。</p>
       <div class="shopping-copy-row">
         <button class="blue-button" id="copyShopping" type="button"><svg class="icon"><use href="#i-copy"/></svg>复制采购清单</button>
         <p id="shoppingCopyStatus" role="status" aria-live="polite"></p>
@@ -324,7 +324,7 @@
 
   <div class="order-performance" id="orderPerformance" aria-hidden="true" hidden>
     <img src="assets/hachi-official.png" alt="" width="104" height="80">
-    <p><strong>小八接锅！</strong><span>今晚的便签，稳稳接住。</span></p>
+    <p><strong>菜单已接收</strong><span>可以继续接单和采购。</span></p>
     <svg class="icon"><use href="#i-pot"/></svg>
   </div>
   <div class="meal-celebration" id="mealCelebration" aria-hidden="true" hidden>

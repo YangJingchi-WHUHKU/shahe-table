@@ -57,7 +57,7 @@ const LEGACY_DISHES = [
   { id: "corn-ribs-soup", name: "玉米胡萝卜排骨汤", category: "暖汤粥", minutes: 60, description: "玉米和胡萝卜的自然清甜，溜进热乎乎的汤里。", ingredients: foods([
     ["排骨", 400, "克", "肉蛋"], ["玉米", 1, "根", "蔬菜"], ["胡萝卜", 1, "根", "蔬菜"], ["生姜", 10, "克", "蔬菜"], ["小葱", 1, "根", "蔬菜"], ["料酒", 10, "毫升"], ["盐", null, "适量"], ["白胡椒粉", null, "适量"]
   ]) },
-  { id: "pumpkin-porridge", name: "南瓜小米粥", category: "暖汤粥", minutes: 35, description: "南瓜煮到绵软，和小米一起熬成温柔的金黄色。", ingredients: foods([
+  { id: "pumpkin-porridge", name: "南瓜小米粥", category: "暖汤粥", minutes: 35, description: "把南瓜和小米煮至绵软。", ingredients: foods([
     ["南瓜", 250, "克", "蔬菜"], ["小米", 80, "克", "米面杂粮"], ["清水", 1200, "毫升", "粮油调味"], ["冰糖", null, "适量"]
   ]) },
   { id: "scallion-noodles", name: "葱油拌面", category: "面食", minutes: 20, description: "葱油慢慢熬香，趁热拌开每一根面条，简单而满足。", ingredients: foods([
@@ -190,14 +190,7 @@ const MENU_SEARCH_INDEX = new Map(DISHES.map((dish) => {
   const searchable = [dish.name, ...dish.aliases, dish.category, dish.categoryName, dish.description, ...dish.tags, ...tagLabels, ...dish.ingredients.map((ingredient) => ingredient.name)];
   return [dish.id, normalizeSearchText(searchable.join(" "))];
 }));
-const FORTUNES = [
-  "两盘小菜一锅热气，慢慢讲今天的事。",
-  "锅不必很大，一起吃得香就好。",
-  "今天的辛苦，值得多添一勺喜欢的菜。",
-  "想吃米饭还是鲜面，采购单里可以按人加一份。",
-  "买菜不必赶，回家吃饭的灯一直亮着。",
-  "平凡的一餐，也值得认真贴进手帐。"
-];
+const FORTUNES = ["随机选择已生成，可换一批或加入菜单。"];
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const $ = (id) => document.getElementById(id);
@@ -649,7 +642,7 @@ function renderKitchen() {
   } else {
     $("kitchenOrders").innerHTML = activeOrders.map((order) => {
       const accepted = order.status === "accepted";
-      const reference = order.reference || `小窝第 ${order.id.slice(0, 4).toUpperCase()} 单`;
+      const reference = order.reference || `菜单第 ${order.id.slice(0, 4).toUpperCase()} 单`;
       return `<article class="order-ticket">
         <span class="washi-tape ${accepted ? "tape-blue" : "tape-pink"}" aria-hidden="true"></span>
         <div class="order-top"><h3>${escapeHTML(reference)}</h3><span class="order-status ${accepted ? "accepted" : ""}">${accepted ? "正在做" : "待接单"}</span></div>
@@ -786,7 +779,7 @@ function renderCalendar() {
   $("summaryMeals").innerHTML = `${monthlyMeals.length}<small>餐</small>`;
   $("summaryDishes").innerHTML = `${dishTotal}<small>道</small>`;
   $("summaryStars").innerHTML = average ? `${average}<small>/ 5</small>` : "—";
-  $("summaryNote").textContent = monthlyMeals.length ? `${monthlyMeals.length} 次开饭，${dishTotal} 项小窝菜。平平淡淡的日子，也有认真收藏。` : "新的一页，等第一顿饭来落笔。";
+  $("summaryNote").textContent = monthlyMeals.length ? `本月已记录 ${monthlyMeals.length} 餐、${dishTotal} 项菜品。` : "本月还没有完成的菜单。";
 }
 
 function mealTitle(meal) {
@@ -796,13 +789,13 @@ function mealTitle(meal) {
 function renderGallery() {
   const meals = [...state.meals].sort((a, b) => dateFromISO(b.completedAt) - dateFromISO(a.completedAt));
   if (!meals.length) {
-    $("mealGallery").innerHTML = `<div class="empty-gallery"><svg viewBox="0 0 100 86" aria-hidden="true"><rect x="10" y="16" width="80" height="62" fill="#fffaf0" stroke="#998366"/><rect x="19" y="25" width="62" height="39" fill="#edf0df"/><circle cx="42" cy="40" r="8"/><path d="m20 62 22-15 15 11 13-9 10 13M43 5l6 12h13M15 7l7 10"/><path d="M48 72h11"/></svg><strong>第一张拍立得，还等在饭后</strong><p>厨房完成一单后，就能在这里评分、贴上这餐的照片。<br>不拿别人的饭，冒充我们的日常。</p><button class="text-button" type="button" data-switch-menu>去点今晚的第一餐 ${icon("arrow-right")}</button></div>`;
+    $("mealGallery").innerHTML = `<div class="empty-gallery"><svg viewBox="0 0 100 86" aria-hidden="true"><rect x="10" y="16" width="80" height="62" fill="#fffaf0" stroke="#998366"/><rect x="19" y="25" width="62" height="39" fill="#edf0df"/><circle cx="42" cy="40" r="8"/><path d="m20 62 22-15 15 11 13-9 10 13M43 5l6 12h13M15 7l7 10"/><path d="M48 72h11"/></svg><strong>还没有餐食照片</strong><p>完成菜单后，可以在这里评分并添加这餐的照片。</p><button class="text-button" type="button" data-switch-menu>去点菜 ${icon("arrow-right")}</button></div>`;
     return;
   }
   $("mealGallery").innerHTML = meals.map((meal, index) => {
     const tilt = ["-2.1deg", "1.7deg", "-1deg", "2.2deg"][index % 4];
     const tape = ["tape-blue", "tape-pink", "tape-yellow"][index % 3];
-    return `<article class="gallery-item" style="--tilt:${tilt}"><button class="meal-polaroid" type="button" data-open-meal="${meal.id}" aria-label="查看${shortDate(meal.completedAt)}的餐食记录：${escapeHTML(mealTitle(meal))}"><span class="washi-tape ${tape}" aria-hidden="true"></span><div class="meal-photo-frame">${meal.photo ? `<img src="${escapeHTML(meal.photo.src)}" alt="${escapeHTML(mealTitle(meal))}的餐后照片" loading="lazy">` : `<div class="photo-placeholder">${icon("camera")}<span>还没贴照片<br>点开补一张</span></div>`}</div><div class="meal-polaroid-caption"><h3>${escapeHTML(mealTitle(meal))}</h3><p class="polaroid-meta"><span>${shortDate(meal.completedAt)} · 小窝开饭</span><span class="rating-text">${meal.rating ? `${meal.rating} / 5 星` : "还没评分"}</span></p></div></button></article>`;
+    return `<article class="gallery-item" style="--tilt:${tilt}"><button class="meal-polaroid" type="button" data-open-meal="${meal.id}" aria-label="查看${shortDate(meal.completedAt)}的餐食记录：${escapeHTML(mealTitle(meal))}"><span class="washi-tape ${tape}" aria-hidden="true"></span><div class="meal-photo-frame">${meal.photo ? `<img src="${escapeHTML(meal.photo.src)}" alt="${escapeHTML(mealTitle(meal))}的餐后照片" loading="lazy">` : `<div class="photo-placeholder">${icon("camera")}<span>还没贴照片<br>点开补一张</span></div>`}</div><div class="meal-polaroid-caption"><h3>${escapeHTML(mealTitle(meal))}</h3><p class="polaroid-meta"><span>${shortDate(meal.completedAt)} · 本地记录</span><span class="rating-text">${meal.rating ? `${meal.rating} / 5 星` : "还没评分"}</span></p></div></button></article>`;
   }).join("");
 }
 
@@ -812,11 +805,11 @@ function renderMealDialog(mealId) {
   currentMealId = mealId;
   const completed = dateFromISO(meal.completedAt);
   $("mealDialogContent").innerHTML = `<article class="meal-detail">
-    <p class="blue-pencil">A MEAL TO REMEMBER · 餐后收藏</p>
+    <p class="blue-pencil">餐食记录</p>
     <h2 id="mealDialogTitle">${completed.getMonth() + 1} 月 ${completed.getDate()} 日，开饭啦</h2>
     <p class="dialog-date">写下单子 ${shortDate(meal.createdAt)} · 吃完 ${timeText(meal.completedAt)}</p>
     <div class="dialog-dishes">${meal.dishes.map((id) => `<span>${dishById(id).name}</span>`).join("")}</div>
-    <div class="dialog-facts">${icon("people")}<span>${meal.people || 2} 人吃饭</span><span>${meal.dishes.length} 项小窝菜</span></div>
+    <div class="dialog-facts">${icon("people")}<span>${meal.people || 2} 人吃饭</span><span>${meal.dishes.length} 项菜品</span></div>
     <p class="dialog-note"><strong>口味小字：</strong>${escapeHTML(meal.note || "这餐没有特别备注")}</p>
     <section class="rating-section" aria-labelledby="ratingTitle"><h3 id="ratingTitle">这顿打几颗星？</h3><p>不求专业点评，只记下自己吃饭的心情。</p><div class="rating-buttons" role="group" aria-label="餐后评分，一到五星">${[1, 2, 3, 4, 5].map((rating) => `<button class="rating-button ${rating <= meal.rating ? "is-selected" : ""}" type="button" data-rating="${rating}" aria-label="给这餐 ${rating} 颗星" aria-pressed="${rating === meal.rating}">${icon("star")}</button>`).join("")}</div><output class="rating-hint" aria-live="polite">${meal.rating ? `${meal.rating} / 5 · 已经记在这页手帐里` : "点一下星星，就能把评分留在这一天。"}</output></section>
     <section class="photo-upload-section" aria-labelledby="photoUploadTitle"><h3 id="photoUploadTitle">给这餐贴一张拍立得</h3><p>只在你的浏览器里处理与保存，不会上传到外部图床。</p>
@@ -1294,7 +1287,7 @@ function handleOrderAction(id, action) {
     renderKitchen();
     playOrderPerformance();
     document.querySelector(`[data-order-action="complete"][data-id="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
-    showToast("小八接锅了。厨房慢慢来，饭菜香喷喷。 ");
+    showToast("已接单；可以开始准备菜单。");
     return;
   }
   if (action === "complete" && order.status === "accepted") {
@@ -1406,7 +1399,7 @@ function submitLocalOrder() {
   const now = new Date();
   const order = {
     id: uid(),
-    reference: `沙字 ${dateKey(now).replaceAll("-", "")} · ${String(state.orders.length + state.meals.length + 1).padStart(3, "0")}`,
+    reference: `菜单 ${dateKey(now).replaceAll("-", "")} · ${String(state.orders.length + state.meals.length + 1).padStart(3, "0")}`,
     dishes: [...state.draft],
     people: state.people,
     note: state.note.trim(),
@@ -1424,7 +1417,7 @@ function submitLocalOrder() {
   switchTab("kitchen", true);
   switchKitchenTab("local", false);
   playOrderPerformance();
-  showToast("小八接锅！菜单贴到本机厨房便签上了，去接单开火吧。 ");
+  showToast("菜单已提交到本机厨房。");
 }
 
 async function submitOrder(event) {

@@ -53,16 +53,7 @@
   };
   const CATALOG_FILTERS = buildCatalogFilters();
 
-  const FORTUNES = [
-    '锅里咕嘟咕嘟，今天的不开心先放一放。',
-    '这是一张“慢慢吃”签：热饭上桌时，别急着看手机。',
-    '小八说，最后一勺好吃的，要留给和你一起吃饭的人。',
-    '今天宜认真吃饭，宜围炉聊天，宜早点回家。',
-    '好运气正沿着饭香飘过来，记得把窗户留一条缝。',
-    '有人一起等我开饭，就是今天的小吉。',
-    '平凡的一餐也会发光，因为对面坐着你。',
-    '先夹一筷子，再决定今天要不要烦恼。'
-  ];
+  const FORTUNES = ['随机选择已生成，可换一批或加入菜单。'];
   const DEFAULT_STATE = { draft: [], people: 2, note: '', orders: [], meals: [], shopping: { signature: '', checked: [] } };
   const VALID_RECIPE_IDS = new Set(RECIPES.map(recipe => recipe.id));
   const RATING_TEXT = ['点一颗小星星，留下今天的心情', '这一餐有点遗憾', '普普通通的一餐', '吃得挺开心', '很喜欢这一餐', '下次还想再吃'];
@@ -319,7 +310,7 @@
         const dishStats = stats.get(dish.id) || { count: 0, last: null };
         const history = dishStats.count
           ? `已经一起吃过 ${dishStats.count} 次 · 上次 ${formatShortDate(dishStats.last)}`
-          : '还没有做过 · 第一次也值得记下';
+          : '还没有做过';
         return `<article class="dish-card ${added ? 'is-selected' : ''}" data-dish-card="${escapeHTML(dish.id)}">
           <div class="dish-art"><span class="dish-number">NO.${String(SHARED_RECIPES.indexOf(dish) + 1).padStart(2, '0')}</span>${dishImage(dish)}<span class="dish-category">${escapeHTML(dish.categoryName)}</span></div>
           <div class="dish-info">
@@ -615,7 +606,7 @@
     const rated = monthMeals.filter(meal => Number(meal.rating) > 0);
     const average = rated.length ? (rated.reduce((sum, meal) => sum + Number(meal.rating), 0) / rated.length).toFixed(1) : null;
     const dayCount = new Set(monthMeals.map(meal => dateKey(meal.completedAt))).size;
-    return `<dl class="summary-list"><div class="summary-row"><dt>一起吃了</dt><dd>${monthMeals.length} <small>顿饭</small></dd></div><div class="summary-row"><dt>有饭吃的日子</dt><dd>${dayCount} <small>天</small></dd></div><div class="summary-row"><dt>出场最多</dt><dd>${favourite}${highestCount ? ` <small>${highestCount} 次</small>` : ''}</dd></div><div class="summary-row"><dt>平均小星星</dt><dd>${average ? `${average} <small>/ 5</small>` : '还没有评分'}</dd></div></dl>`;
+    return `<dl class="summary-list"><div class="summary-row"><dt>完成餐数</dt><dd>${monthMeals.length} <small>顿饭</small></dd></div><div class="summary-row"><dt>有记录的天数</dt><dd>${dayCount} <small>天</small></dd></div><div class="summary-row"><dt>出场最多</dt><dd>${favourite}${highestCount ? ` <small>${highestCount} 次</small>` : ''}</dd></div><div class="summary-row"><dt>平均小星星</dt><dd>${average ? `${average} <small>/ 5</small>` : '还没有评分'}</dd></div></dl>`;
   }
 
   function mealCard(meal) {
@@ -632,7 +623,7 @@
     $('#history-title').textContent = selectedDate ? `${Number(selectedDate.split('-')[1])} 月 ${Number(selectedDate.split('-')[2])} 日吃过的饭` : '这个月吃过的饭';
     $('#clear-date-filter').hidden = !selectedDate;
     if (!shownMeals.length) {
-      $('#history-list').innerHTML = `<div class="empty-history"><img src="assets/dishes/rice.svg" width="160" height="120" alt="一碗等待被填满的手绘米饭"><h3>${selectedDate ? '这一天还没有开饭记录' : '饭桌还空着，等第一顿饭'}</h3><p>${selectedDate ? '换一天看看，或者去计划一顿新饭。' : '从一张小票开始，把第一顿好好收进来。'}</p><button class="button button-primary view-link" type="button" data-view-target="menu">去挑今晚的菜${icon('arrow')}</button></div>`;
+      $('#history-list').innerHTML = `<div class="empty-history"><img src="assets/dishes/rice.svg" width="160" height="120" alt="一碗等待被填满的手绘米饭"><h3>${selectedDate ? '这一天没有菜单记录' : '还没有菜单记录'}</h3><p>${selectedDate ? '换一天查看，或返回点菜。' : '完成的菜单会显示在这里。'}</p><button class="button button-primary view-link" type="button" data-view-target="menu">去挑今晚的菜${icon('arrow')}</button></div>`;
     } else {
       $('#history-list').innerHTML = `<div class="history-grid">${shownMeals.map(mealCard).join('')}</div>`;
     }
@@ -839,7 +830,7 @@
       if (active) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
-    document.title = isMenu ? '小八，开饭啦！｜小八的奶油小窝' : '我们的饭桌日历｜小八的奶油小窝';
+    document.title = isMenu ? '小八，开饭啦！' : '吃饭记录｜小八的家庭食堂';
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   }
 
@@ -1011,7 +1002,7 @@
     const button = $('#submit-order');
     button.disabled = dishCount === 0 || cloudBusy;
     button.setAttribute('aria-busy', String(cloudBusy));
-    button.innerHTML = `${cloudBusy ? '正在等待云端确认…' : linked ? '发送云订单给对方' : '把今晚交给小八'}${icon('arrow')}`;
+    button.innerHTML = `${cloudBusy ? '正在等待云端确认…' : linked ? '发送云订单给对方' : '提交菜单'}${icon('arrow')}`;
     $('#receipt-cloud-note').innerHTML = linked
       ? '已配对：提交只走云订单，收到服务器确认才算发送成功<br>评分和照片始终只留本机，不上传'
       : '未连接时只送到本机的厨房接单台<br>餐后评分和照片始终只留本机，不上传';
@@ -1290,7 +1281,7 @@
   function finishSubmissionAnimation(token) {
     if (token !== successTimer) return;
     $('#submission-scene').classList.remove('is-receiving');
-    $('#success-title').textContent = '小票已经贴到厨房啦';
+    $('#success-title').textContent = '菜单已提交';
     $('#success-actions').hidden = false;
   }
 
@@ -1315,8 +1306,8 @@
     clearTimeout(successTimer);
     successTimer = null;
     renderAll();
-    $('#success-copy').textContent = `${dishes.length} 道菜、${order.people} 位吃饭。小八正在把小票贴上冰箱，好了就能去厨房接单。`;
-    $('#success-title').textContent = '小八踮起脚，接住小票';
+    $('#success-copy').textContent = `${dishes.length} 道菜、${order.people} 位吃饭。菜单已提交到本机厨房。`;
+    $('#success-title').textContent = '菜单已提交';
     $('#submission-scene').classList.add('is-receiving');
     $('#success-actions').hidden = true;
     openDialog('success-dialog', $('#submit-order'));
@@ -1417,7 +1408,7 @@
       saveState();
       renderAll();
       openFeast(meal.id, trigger);
-      showToast('这一餐已经收进饭桌日历，没有预置虚构回忆');
+      showToast('菜单已保存。');
     }
   }
 
@@ -1621,7 +1612,7 @@
       renderAll();
       $('#rating-dialog').close();
       switchView('calendar');
-      showToast(saved ? '评分和小回忆已经好好收起来了' : '评分已更新，但浏览器没有可靠保存');
+      showToast(saved ? '评分已保存。' : '评分已更新，但浏览器没有可靠保存');
     });
 
     $$('dialog').forEach(dialog => {
