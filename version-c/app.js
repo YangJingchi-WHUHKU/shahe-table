@@ -229,7 +229,7 @@ let searchQuery = "";
 let menuPage = 1;
 let menuPageSize = 18;
 let luckyIds = [];
-let luckyCategory = "全部";
+let luckyMode = "dishes";
 let luckyRevealed = [];
 let luckyDrawToken = 0;
 let luckyFortune = "";
@@ -668,21 +668,31 @@ function renderKitchen() {
 }
 
 function renderLucky() {
-  const isComplete = luckyIds.length === 3 && luckyIds.filter((id) => CURRENT_BY_ID.get(id)?.kind === "dish").length === 2 && luckyIds.filter((id) => CURRENT_BY_ID.get(id)?.kind === "hotpot").length === 1 && new Set(luckyIds).size === 3;
-  $("randomResults").hidden = luckyIds.length === 0;
-  $("luckyScope").textContent = `${luckyRevealed.filter(Boolean).length} / 3 项已揭晓 · 2 道非汤小菜 + 1 种火锅`;
+  const hotpotMode = luckyMode === "hotpot";
+  const expectedCount = hotpotMode ? 1 : 2;
+  const picks = luckyIds.map((id) => CURRENT_BY_ID.get(id)).filter(Boolean);
+  const isComplete = luckyIds.length === expectedCount && picks.length === expectedCount && new Set(luckyIds).size === expectedCount && picks.every((dish) => hotpotMode ? dish.kind === "hotpot" : dish.kind === "dish" && !isSoupDish(dish));
   const revealedCount = luckyRevealed.filter(Boolean).length;
+  $("randomResults").hidden = luckyIds.length === 0;
+  $("luckyTitle").textContent = hotpotMode ? "小八的火锅签" : "小八的两道小菜签";
+  $("rerollButton").textContent = hotpotMode ? "再抽一种火锅" : "再抽两道小菜";
+  $("luckyScope").textContent = `${revealedCount} / ${expectedCount} 项已揭晓 · ${hotpotMode ? "只抽 1 种火锅" : "2 道不同的非汤小菜"} · 全菜单，不受分类筛选限制`;
+  $("luckyDishes").classList.toggle("is-single", hotpotMode);
   $("luckyDishes").innerHTML = luckyIds.map((id, index) => {
     const dish = CURRENT_BY_ID.get(id);
-    const slotLabel = index === 2 ? "独立火锅" : `非汤小菜 ${index + 1}`;
-    if (!luckyRevealed[index]) return `<button class="lucky-dish is-covered ${index === 2 ? "is-hotpot" : ""}" type="button" data-lucky-reveal="${index}" aria-label="揭开${slotLabel}签" style="--draw-order:${index}"><span class="sticker-back">${icon(index === 2 ? "pot" : "receipt")}<strong>${slotLabel}</strong><span>点一点，提前揭</span></span></button>`;
-    return `<article class="lucky-dish is-revealed ${dish.kind === "hotpot" ? "is-hotpot" : ""}" data-lucky-kind="${dish.kind}" style="--draw-order:${index}"><span class="sticker-pin" aria-hidden="true"></span><span class="lucky-slot-label">${slotLabel}</span>${dishArt(dish, true)}<strong>${dish.name}</strong><span class="lucky-time">约 ${dish.minutes} 分钟${state.draft.includes(id) ? " · 已加入" : ""}</span><button class="swap-lucky" type="button" data-lucky-replace="${index}" aria-label="只换${slotLabel}：${dish.name}，其余两项不变">${icon("swap")}只换这${index === 2 ? "锅" : "道"}</button></article>`;
+    const slotLabel = hotpotMode ? "今日火锅" : `非汤小菜 ${index + 1}`;
+    const ariaReplacement = hotpotMode ? `只换${slotLabel}：${dish.name}` : `只换${slotLabel}：${dish.name}，另一道不变`;
+    if (!luckyRevealed[index]) return `<button class="lucky-dish is-covered ${hotpotMode ? "is-hotpot" : ""}" type="button" data-lucky-reveal="${index}" aria-label="揭开${slotLabel}签" style="--draw-order:${index}"><span class="sticker-back">${icon(hotpotMode ? "pot" : "receipt")}<strong>${slotLabel}</strong><span>点一点，提前揭</span></span></button>`;
+    return `<article class="lucky-dish is-revealed ${hotpotMode ? "is-hotpot" : ""}" data-lucky-kind="${dish.kind}" style="--draw-order:${index}"><span class="sticker-pin" aria-hidden="true"></span><span class="lucky-slot-label">${slotLabel}</span>${dishArt(dish, true)}<strong>${dish.name}</strong><span class="lucky-time">约 ${dish.minutes} 分钟${state.draft.includes(id) ? " · 已加入" : ""}</span><button class="swap-lucky" type="button" data-lucky-replace="${index}" aria-label="${ariaReplacement}">${icon("swap")}${hotpotMode ? "换种火锅" : "换道小菜"}</button></article>`;
   }).join("");
-  $("luckyFortune").textContent = `${revealedCount === 3 ? "小八签语" : "小八正在理签"} · ${luckyFortune || "两菜一锅，马上排好……"}`;
-  const allRevealed = isComplete && revealedCount === 3;
+  $("luckyFortune").textContent = `${revealedCount === expectedCount ? "小八签语" : "小八正在理签"} · ${luckyFortune || (hotpotMode ? "一种火锅，马上揭晓……" : "两道小菜，马上排好……")}`;
+  const allRevealed = isComplete && revealedCount === expectedCount;
   const allIncluded = allRevealed && luckyIds.every((id) => state.draft.includes(id));
+  const addLabel = allIncluded
+    ? hotpotMode ? "这种火锅已在今晚" : "两道小菜已在今晚"
+    : allRevealed ? hotpotMode ? "把这种火锅加入今晚" : "把两道小菜加入今晚" : "揭晓后即可加入";
   $("addLuckyButton").disabled = !allRevealed || allIncluded;
-  $("addLuckyButton").innerHTML = `${icon(allIncluded ? "check" : "plus")}${allIncluded ? "这 2菜1锅 已在今晚" : allRevealed ? "2菜1锅整组加入今晚" : "三项揭晓后即可整组加入"}`;
+  $("addLuckyButton").innerHTML = `${icon(allIncluded ? "check" : "plus")}${addLabel}`;
 }
 
 function shuffled(items) {
@@ -694,20 +704,24 @@ function shuffled(items) {
   return pool;
 }
 
-function chooseLuckyDishes() {
+function chooseLuckyDishes(mode = luckyMode) {
+  luckyMode = mode === "hotpot" ? "hotpot" : "dishes";
   luckyDrawToken += 1;
   const token = luckyDrawToken;
-  const dishes = shuffled(DISHES.filter((dish) => dish.kind === "dish" && !isSoupDish(dish)));
-  const hotpots = shuffled(DISHES.filter((dish) => dish.kind === "hotpot"));
-  if (dishes.length < 2 || !hotpots.length) {
+  const hotpotMode = luckyMode === "hotpot";
+  const expectedCount = hotpotMode ? 1 : 2;
+  const pool = shuffled(DISHES.filter((dish) => hotpotMode ? dish.kind === "hotpot" : dish.kind === "dish" && !isSoupDish(dish)));
+  if (pool.length < expectedCount) {
+    luckyIds = [];
+    luckyRevealed = [];
     $("luckyGuidance").hidden = false;
-    $("luckyGuidance").textContent = "菜单需要至少两道小菜和一种火锅才能抽签。";
+    $("luckyGuidance").textContent = hotpotMode ? "菜单需要至少一种火锅才能抽签。" : "菜单需要至少两道不同的非汤小菜才能抽签。";
+    renderLucky();
     return;
   }
   $("luckyGuidance").hidden = true;
-  luckyCategory = "全部菜单（不受分类筛选限制）";
-  luckyIds = [dishes[0].id, dishes[1].id, hotpots[0].id];
-  luckyRevealed = motionPreference.matches ? [true, true, true] : [];
+  luckyIds = pool.slice(0, expectedCount).map((dish) => dish.id);
+  luckyRevealed = Array(expectedCount).fill(motionPreference.matches);
   luckyFortune = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
   renderLucky();
   if (motionPreference.matches) return;
@@ -731,7 +745,8 @@ function revealLucky(index) {
 function replaceLuckyDish(index) {
   const current = CURRENT_BY_ID.get(luckyIds[index]);
   if (!current || !luckyRevealed[index]) return;
-  const pool = DISHES.filter((dish) => dish.kind === current.kind && (current.kind !== "dish" || !isSoupDish(dish)) && !luckyIds.includes(dish.id));
+  const hotpotMode = luckyMode === "hotpot";
+  const pool = DISHES.filter((dish) => (hotpotMode ? dish.kind === "hotpot" : dish.kind === "dish" && !isSoupDish(dish)) && !luckyIds.includes(dish.id));
   if (!pool.length) {
     showToast(`没有更多${kindLabel(current)}可换了。`);
     return;
@@ -740,7 +755,7 @@ function replaceLuckyDish(index) {
   luckyIds[index] = replacement.id;
   renderLucky();
   document.querySelector(`[data-lucky-replace="${index}"]`)?.focus({ preventScroll: true });
-  showToast(`只把${current.name}换成${replacement.name}，其余两项不变，也没有重复。`);
+  showToast(hotpotMode ? `只把${current.name}换成${replacement.name}，没有附带其他餐品。` : `只把${current.name}换成${replacement.name}，另一道小菜不变，也没有重复。`);
 }
 
 function renderCalendar() {
@@ -1384,7 +1399,7 @@ async function uploadMealPhoto(input) {
 
 function submitLocalOrder() {
   if (!state.draft.length) {
-    $("orderError").textContent = "先选小菜或火锅，也可以直接加入一组 2菜1锅。";
+    $("orderError").textContent = "先选小菜或火锅，也可以用上方的抽签选项加入。";
     $("orderError").hidden = false;
     return;
   }
@@ -1415,7 +1430,7 @@ function submitLocalOrder() {
 async function submitOrder(event) {
   event.preventDefault();
   if (!state.draft.length) {
-    $("orderError").textContent = "先选小菜或火锅，也可以直接加入一组 2菜1锅。";
+    $("orderError").textContent = "先选小菜或火锅，也可以用上方的抽签选项加入。";
     $("orderError").hidden = false;
     return;
   }
@@ -1558,7 +1573,9 @@ function bindEvents() {
     const nextRemove = $("draftList").children[Math.max(0, Math.min(index, state.draft.length - 1))]?.querySelector("button");
     (nextRemove || $("randomButton")).focus({ preventScroll: true });
   });
-  [$("randomButton"), $("rerollButton")].forEach((button) => button.addEventListener("click", chooseLuckyDishes));
+  $("randomButton").addEventListener("click", () => chooseLuckyDishes("dishes"));
+  $("randomHotpotButton").addEventListener("click", () => chooseLuckyDishes("hotpot"));
+  $("rerollButton").addEventListener("click", () => chooseLuckyDishes());
   $("luckyGuidance").addEventListener("click", (event) => {
     if (!event.target.closest("[data-lucky-all]")) return;
     activeCategory = "all";
@@ -1572,7 +1589,9 @@ function bindEvents() {
     if (replaceButton) replaceLuckyDish(Number(replaceButton.dataset.luckyReplace));
   });
   $("addLuckyButton").addEventListener("click", () => {
-    if (luckyRevealed.filter(Boolean).length !== 3) return;
+    const hotpotMode = luckyMode === "hotpot";
+    const expectedCount = hotpotMode ? 1 : 2;
+    if (luckyIds.length !== expectedCount || luckyRevealed.filter(Boolean).length !== expectedCount) return;
     const newDishes = luckyIds.filter((id) => !state.draft.includes(id));
     if (!newDishes.length) return;
     state.draft.push(...newDishes);
@@ -1582,7 +1601,7 @@ function bindEvents() {
     renderAll();
     if (window.innerWidth <= 900) $("draftTitle").focus();
     else $("addLuckyButton").focus({ preventScroll: true });
-    showToast(newDishes.length === 3 ? "2菜1锅都夹进今晚菜单了，火锅食材也已汇入采购单。" : `${newDishes.length} 项新菜已加入，已有的没有重复添加。`);
+    showToast(hotpotMode ? "火锅已夹进今晚菜单，食材也已汇入采购单。" : `${newDishes.length} 道新小菜已加入，已有的没有重复添加。`);
   });
   $("peopleMinus").addEventListener("click", () => changePeople(-1));
   $("peoplePlus").addEventListener("click", () => changePeople(1));

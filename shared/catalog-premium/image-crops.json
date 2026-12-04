@@ -1,0 +1,79 @@
+[
+  {
+    "id": "teriyaki-salmon",
+    "source": "shared/catalog/teriyaki-salmon.webp",
+    "crop": [
+      0,
+      335,
+      675,
+      900
+    ],
+    "input": [
+      675,
+      900
+    ],
+    "output": [
+      675,
+      565
+    ]
+  },
+  {
+    "id": "potato-shreds",
+    "source": "shared/catalog/potato-shreds.webp",
+    "crop": [
+      16,
+      110,
+      594,
+      515
+    ],
+    "input": [
+      652,
+      900
+    ],
+    "output": [
+      578,
+      405
+    ]
+  },
+  {
+    "id": "potato-shreds",
+    "source": "shared/catalog/potato-shreds.webp",
+    "crop": [
+      16,
+      110,
+      594,
+      466
+    ],
+    "input": [
+      652,
+      900
+    ],
+    "output": [
+      578,
+      356
+    ],
+    "intent": "Only the complete upper potato-shreds plate. Excludes the separate green-herb salad plate that begins below it."
+  },
+  {
+    "id": "teriyaki-salmon",
+    "source": "shared/catalog/teriyaki-salmon.webp",
+    "crop": [
+      0,
+      335,
+      675,
+      900
+    ],
+    "input": [
+      675,
+      900
+    ],
+    "output": [
+      675,
+      565
+    ],
+    "intent": "Focus on the salmon bowl, without the large bright background. No generated replacement or fabricated subjects."
+  },
+  {
+    "updatedAt": "2026-12-04T04:07:22.610638+00:00"
+  }
+]

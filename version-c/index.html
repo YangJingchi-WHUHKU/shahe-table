@@ -118,22 +118,27 @@
           </form>
           <div class="category-filters" id="categoryFilters" role="group" aria-label="按分类筛选菜谱"></div>
           <div class="lucky-area">
-            <button class="random-button" id="randomButton" type="button">
-              <svg class="icon"><use href="#i-sparkles"/></svg>没主意？抽一组 2菜1锅
-            </button>
-            <p>两道非汤小菜，加一种火锅；每一项都能单独换。</p>
+            <div class="random-options" role="group" aria-label="选择随机抽取类型">
+              <button class="random-button" id="randomButton" type="button">
+                <svg class="icon"><use href="#i-sparkles"/></svg>抽两道小菜
+              </button>
+              <button class="random-button" id="randomHotpotButton" type="button">
+                <svg class="icon"><use href="#i-pot"/></svg>抽一种火锅
+              </button>
+            </div>
+            <p>小菜每次两道不重复，火锅每次一种；按需选择，不自动混抽。</p>
           </div>
           <div class="lucky-guidance" id="luckyGuidance" role="status" hidden></div>
           <section class="random-results" id="randomResults" aria-labelledby="luckyTitle" hidden>
             <div class="random-heading">
-              <img class="lucky-hachi" src="assets/hachi-official.png" alt="小八送来两菜一锅签" width="730" height="939">
-              <div><h3 id="luckyTitle">小八的两菜一锅签</h3><p class="lucky-scope" id="luckyScope"></p></div>
-              <button class="text-button" id="rerollButton" type="button">整组重新抽</button>
+              <img class="lucky-hachi" src="assets/hachi-official.png" alt="小八送来今日抽签" width="730" height="939">
+              <div><h3 id="luckyTitle">今日抽签</h3><p class="lucky-scope" id="luckyScope"></p></div>
+              <button class="text-button" id="rerollButton" type="button">重新抽取</button>
             </div>
             <div class="lucky-dishes" id="luckyDishes"></div>
             <p class="fortune-slip" id="luckyFortune"></p>
-            <p class="lucky-honesty">本机随机配对，不是 AI 推荐；签语只是助兴。两道小菜不重复，火锅独立另抽。</p>
-            <button class="blue-button add-lucky-button" id="addLuckyButton" type="button"><svg class="icon"><use href="#i-plus"/></svg>2菜1锅整组加入今晚</button>
+            <p class="lucky-honesty">本机随机抽取，不是 AI 推荐；签语只是助兴。只抽当前选择的小菜或火锅，不附带另一类型。</p>
+            <button class="blue-button add-lucky-button" id="addLuckyButton" type="button"><svg class="icon"><use href="#i-plus"/></svg>加入今晚菜单</button>
           </section>
           <div class="menu-result-row">
             <span id="menuResultCount" aria-live="polite"></span>

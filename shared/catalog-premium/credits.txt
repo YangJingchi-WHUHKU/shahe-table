@@ -1,0 +1,75 @@
+Premium food photography — curated for the menu
+Date: 2026-12-04
+Scope: eight independently sourced or crop-normalized photographs. Selected files map to exact recipe ids using photo(), with source/license/crop provenance retained. Raw source images and real menu ids remain unchanged.
+Processing: crop/resize only where noted, sRGB WebP, highest tested quality that kept each file below 300 KiB (307200 bytes). contactsheet.jpg uses the same six final WebPs without altering their crops.
+License note: retain the applicable attribution and license notices if these candidates are later published or incorporated. CC BY entries below also carry a modification note.
+
+01-tomato-egg.webp
+  Candidate label: 番茄炒蛋 (direct visual dish match)
+  Author: Helen Van
+  Platform: Unsplash
+  Source page: https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-6QE9lltiDvc
+  Original image URL: https://images.unsplash.com/photo-1629180052394-bedb0e4445fd
+  Download used: https://images.unsplash.com/photo-1629180052394-bedb0e4445fd?fm=jpg&fit=max&w=2400&q=90
+  License: Unsplash License — https://unsplash.com/license
+  Provenance cross-check: author/source/license also appear in the project's existing shared/catalog-credits.txt. This is a fresh high-resolution crop, not a replacement of the old image.
+  Change note: source 2400x3624; cropped to the tomato-egg plate, excluding the oatmeal and cherry-tomato bowls; resized to 1280x960; WebP Q94; 295954 bytes.
+
+02-mushroom-bok-choy.webp
+  Candidate label: 香菇炒上海青 (explicit source-title match)
+  Author: Singzy
+  Platform: Wikimedia Commons; original Flickr credit https://www.flickr.com/photos/8662972@N04/5842230557/
+  Work: 6月10日 香菇炒上海青、白飯魚香菇腳蒸蛋、八寶番薯粥
+  Source description: Stir Fried Green Vegetable with Shiitake (Mushroom), Steamed Eggs with Anchovies (Dried Fish) and Shiitake, Porridge
+  Source page: https://commons.wikimedia.org/wiki/File:6%E6%9C%8810%E6%97%A5_%E9%A6%99%E8%8F%87%E7%82%92%E4%B8%8A%E6%B5%B7%E9%9D%92%E3%80%81%E7%99%BD%E9%A3%AF%E9%AD%9A%E9%A6%99%E8%8F%87%E8%85%B3%E8%92%B8%E8%9B%8B%E3%80%81%E5%85%AB%E5%AF%B6%E7%95%AA%E8%96%AF%E7%B2%A5.jpg
+  Original image URL: https://upload.wikimedia.org/wikipedia/commons/0/02/6%E6%9C%8810%E6%97%A5_%E9%A6%99%E8%8F%87%E7%82%92%E4%B8%8A%E6%B5%B7%E9%9D%92%E3%80%81%E7%99%BD%E9%A3%AF%E9%AD%9A%E9%A6%99%E8%8F%87%E8%85%B3%E8%92%B8%E8%9B%8B%E3%80%81%E5%85%AB%E5%AF%B6%E7%95%AA%E8%96%AF%E7%B2%A5.jpg
+  License: Creative Commons Attribution 2.0 (CC BY 2.0) — https://creativecommons.org/licenses/by/2.0/
+  Change note: source 1600x1200; cropped ONLY to the left-hand shiitake/greens plate, excluding the other two dishes; resized to 1200x900; WebP Q96; 278822 bytes.
+
+03-teriyaki-chicken.webp
+  Candidate label: 照烧鸡 / Chicken teriyaki (direct title match; Japanese dish, not represented as Chinese cuisine)
+  Author: Flickr.com user "Blue Lotus" — https://www.flickr.com/people/bluelotus/
+  Platform: Wikimedia Commons; original Flickr credit https://www.flickr.com/photos/bluelotus/242216760
+  Work: Chicken teriyaki
+  Source page: https://commons.wikimedia.org/wiki/File:Chicken_teriyaki.jpg
+  Original image URL: https://upload.wikimedia.org/wikipedia/commons/c/c3/Chicken_teriyaki.jpg
+  License: Creative Commons Attribution 2.0 (CC BY 2.0) — https://creativecommons.org/licenses/by/2.0/
+  Change note: source 1976x1481; resized to 1440x1080, no intentional subject crop; WebP Q90; 299218 bytes.
+
+04-shrimp-tofu.webp
+  Candidate label: 虾仁蒸豆腐 (explicit source-keyword match: shrimp / steamed / dou fu; not labeled 白灼虾 or 油焖大虾)
+  Author: zhangtingzhi
+  Platform: Pixabay
+  Source page: https://pixabay.com/photos/shrimp-steamed-dou-fu-6902940/
+  Image URL used: https://cdn.pixabay.com/photo/2021/12/29/23/09/shrimp-6902940_1280.jpg
+  License: Pixabay Content License — https://pixabay.com/service/license-summary/
+  Change note: source download 1280x1259; central 4:3 crop retaining the shrimp-tofu plate; resized to 1280x960; WebP Q96; 288690 bytes.
+
+05-beef-hotpot.webp
+  Candidate label: 肥牛火锅 (source keywords explicitly include hot pot and beef; no mapping to a particular recipe is implied)
+  Author: joker177
+  Platform: Pixabay
+  Source page: https://pixabay.com/photos/hot-pot-content-beef-2426887/
+  Image URL used: https://cdn.pixabay.com/photo/2017/06/21/10/59/chafing-dish-2426887_1280.jpg
+  License: Pixabay Content License — https://pixabay.com/service/license-summary/
+  Change note: source download 1280x853; central 4:3 crop retaining the hot pot and sliced-beef plate; resized to 1280x960; WebP Q92; 281980 bytes.
+
+06-steamed-dumplings.webp
+  Candidate label: 蒸饺 (direct source-keyword match: dimsum / dumpling / steamed / Cantonese / basket; not labeled 水饺 or 煎饺)
+  Author: jonathanvalencia5
+  Platform: Pixabay
+  Source page: https://pixabay.com/photos/dimsum-chinese-cuisine-chinese-food-2097947/
+  Image URL used: https://cdn.pixabay.com/photo/2017/02/25/15/08/dimsum-2097947_1280.jpg
+  License: Pixabay Content License — https://pixabay.com/service/license-summary/
+  Change note: source download 1280x853; central 4:3 crop retaining the bamboo steamer and lid; resized to 1280x960; WebP Q96; 209712 bytes.
+
+Visual review
+  All six final WebPs and contactsheet.jpg were opened and inspected after conversion. The set contains no pizza, salad substitute, paid/generated imagery, or human-centric scene.
+  Strongest texture candidates: 01-tomato-egg.webp, 03-teriyaki-chicken.webp, 05-beef-hotpot.webp.
+  02 is an exact dish-title crop from a multi-dish original; its coexistence with other dishes in the source is disclosed above and those dishes are absent from the final crop.
+  04 has shallow source depth of field. 06 has a bright window-lit background, while dumpling skin and pleats remain visible; neither was exposed or recolored during processing.
+
+Additional exact-subject cropping
+- teriyaki-salmon.webp: Exact subject crop from shared/catalog/teriyaki-salmon.webp; original provenance remains in shared/catalog-source.json.
+- potato-shreds.webp: Exact crop from shared/catalog/potato-shreds.webp; original provenance and Unsplash credits remain in shared/catalog-credits.txt. No content generated or substituted.
+- Only minor cropping is performed to preserve the intended dish and keep the plate prominent; raw source photographs remain unchanged.

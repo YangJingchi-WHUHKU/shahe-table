@@ -125,9 +125,14 @@
             <h2 id="menu-title">今晚，想吃点什么？</h2>
             <p>看中就放进小票。没有固定口味，只有今天想吃的心。</p>
           </div>
-          <button class="button button-random" type="button" id="random-pick">
-            <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>抽 2 菜 1 锅
-          </button>
+          <div class="random-pick-options" role="group" aria-label="选择随机抽取类型">
+            <button class="button button-random" type="button" id="random-pick-dishes">
+              <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>抽两道小菜
+            </button>
+            <button class="button button-random" type="button" id="random-pick-hotpot">
+              <svg class="icon" aria-hidden="true"><use href="#i-pot"/></svg>抽一种火锅
+            </button>
+          </div>
         </div>
 
         <div class="catalog-tools">

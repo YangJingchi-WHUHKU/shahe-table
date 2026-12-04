@@ -76,6 +76,7 @@
   let currentMenuPage = 1;
   let showAllRecipes = false;
   let randomPicks = [];
+  let randomMode = 'dishes';
   let randomMessage = '';
   let randomFortune = '';
   let randomToken = 0;
@@ -413,7 +414,7 @@
   function randomDishCard(dish, index) {
     const added = state.draft.includes(dish.id);
     const isHotpot = dish.kind === 'hotpot';
-    const cardNumber = ['壹', '贰', '锅'][index];
+    const cardNumber = isHotpot ? '锅' : ['壹', '贰'][index];
     const positionLabel = isHotpot ? '今日一锅' : `小菜 ${cardNumber}`;
     return `<article class="random-dish ${isHotpot ? 'is-hotpot' : ''} ${isDrawing ? 'is-dealing' : ''}" data-random-index="${index}" data-random-id="${dish.id}" style="--deal-delay:${index * 210}ms">
       <div class="card-back" aria-hidden="true"><span>${cardNumber}</span>${icon(isHotpot ? 'pot' : 'bowl')}<small>HACHI’S PICK</small></div>
@@ -425,9 +426,10 @@
 
   function renderRandom() {
     const container = $('#random-results');
+    const hotpotMode = randomMode === 'hotpot';
     if (randomMessage) {
       container.hidden = false;
-      container.innerHTML = `<div class="random-guidance">${icon('note')}<div><strong>${escapeHTML(randomMessage)}</strong><p>每次需要两道互不重复的小菜和一种独立火锅，不会用汤品凑数。</p></div><button class="button button-small button-quiet" type="button" id="random-show-all">查看全部餐品 ${icon('arrow')}</button></div>`;
+      container.innerHTML = `<div class="random-guidance">${icon('note')}<div><strong>${escapeHTML(randomMessage)}</strong><p>小菜每次只抽两道互不重复的非汤小菜；火锅每次只抽一种，不自动混抽。</p></div><button class="button button-small button-quiet" type="button" id="random-show-all">查看全部餐品 ${icon('arrow')}</button></div>`;
       return;
     }
     if (!randomPicks.length) {
@@ -437,12 +439,21 @@
     }
     const picks = randomPicks.map(getDish).filter(Boolean);
     const allAdded = picks.every(dish => state.draft.includes(dish.id));
+    const title = isDrawing
+      ? hotpotMode ? '小八正在洗火锅签' : '小八正在洗两道小菜签'
+      : hotpotMode ? '一种火锅，今晚开锅' : '两道小菜，各有风味';
+    const scope = hotpotMode
+      ? `${HOTPOTS.length} 种火锅中只抽 1 种 · 可以单换，不附带小菜`
+      : `${DISHES.length} 道非汤小菜中抽 2 道 · 两道不同，均可单换，不附带火锅`;
+    const addLabel = allAdded
+      ? hotpotMode ? '这种火锅已在小票' : '两道小菜已在小票'
+      : hotpotMode ? '把这种火锅加入小票' : '把两道小菜加入小票';
     container.hidden = false;
     container.innerHTML = `<div class="fortune-stage ${isDrawing ? 'is-drawing' : ''}">
-      <div class="fortune-hachi"><span class="fortune-bubble" aria-hidden="true"></span><img src="assets/hachi-official.png" width="140" height="140" alt="真实小八开心地举起双手，陪你揭晓两道小菜和一种火锅"><span class="fortune-local">本地随机 · 小八签语</span></div>
-      <div class="fortune-copy"><p class="eyebrow">TWO DISHES, ONE HOTPOT</p><h3>${isDrawing ? '小八把小菜和火锅分好，正在洗签' : '两道小菜，一口热锅'}</h3><p class="fortune-words">${escapeHTML(randomFortune)}</p><p class="random-scope">${DISHES.length} 道小菜中抽 2 道，另从 ${HOTPOTS.length} 种火锅中抽 1 种 · 三项都能单换</p>
-      <div class="random-actions"><button class="button button-small button-quiet" type="button" id="random-again" ${isDrawing ? 'disabled' : ''}>${icon('shuffle')}重新洗签</button><button class="button button-small button-peach" type="button" id="add-random-all" ${allAdded || isDrawing ? 'disabled' : ''}>${icon(allAdded ? 'check' : 'plus')}${allAdded ? '2 菜 1 锅已在小票' : '确认组合 · 加入小票'}</button></div></div></div>
-      <div class="random-grid" aria-busy="${isDrawing}">${picks.map(randomDishCard).join('')}</div>`;
+      <div class="fortune-hachi"><span class="fortune-bubble" aria-hidden="true"></span><img src="assets/hachi-official.png" width="140" height="140" alt="真实小八开心地举起双手，陪你揭晓${hotpotMode ? '一种火锅' : '两道小菜'}"><span class="fortune-local">本地随机 · 小八签语</span></div>
+      <div class="fortune-copy"><p class="eyebrow">${hotpotMode ? 'ONE HOTPOT' : 'TWO DISHES'}</p><h3>${title}</h3><p class="fortune-words">${escapeHTML(randomFortune)}</p><p class="random-scope">${scope}</p>
+      <div class="random-actions"><button class="button button-small button-quiet" type="button" id="random-again" ${isDrawing ? 'disabled' : ''}>${icon('shuffle')}${hotpotMode ? '再抽一种火锅' : '再抽两道小菜'}</button><button class="button button-small button-peach" type="button" id="add-random-all" ${allAdded || isDrawing ? 'disabled' : ''}>${icon(allAdded ? 'check' : 'plus')}${addLabel}</button></div></div></div>
+      <div class="random-grid ${hotpotMode ? 'is-single' : ''}" aria-busy="${isDrawing}">${picks.map(randomDishCard).join('')}</div>`;
   }
 
   function shoppingItemMarkup(item) {
@@ -705,13 +716,14 @@
   }
 
   function addRandomDishes(trigger) {
-    if (randomPicks.length !== 3) return;
+    const hotpotMode = randomMode === 'hotpot';
+    if (randomPicks.length !== (hotpotMode ? 1 : 2)) return;
     const previous = new Set(state.draft);
     const accepted = randomPicks.filter(id => VALID_RECIPE_IDS.has(id));
     state.draft = [...new Set([...state.draft, ...accepted])];
     const newNames = accepted.filter(id => !previous.has(id)).map(id => getDish(id).name);
     if (!newNames.length) {
-      showToast('这组 2 菜 1 锅已经在小票里啦，不会重复添加');
+      showToast(hotpotMode ? '这种火锅已经在小票里啦，不会重复添加' : '这两道小菜已经在小票里啦，不会重复添加');
       return;
     }
     lastAddedDishId = randomPicks[randomPicks.length - 1];
@@ -721,7 +733,7 @@
     renderReceipt();
     renderRandom();
     animateDishToReceipt(trigger, randomPicks[0]);
-    showToast(`2 菜 1 锅已确认，新增：${newNames.join('、')}；已有项目没有重复计入`);
+    showToast(`${hotpotMode ? '一种火锅' : '两道小菜'}已确认，新增：${newNames.join('、')}；已有项目没有重复计入`);
   }
 
   function shuffledDishes(pool) {
@@ -733,18 +745,21 @@
     return shuffled;
   }
 
-  function pickRandomDishes() {
+  function pickRandomDishes(mode = randomMode) {
+    randomMode = mode === 'hotpot' ? 'hotpot' : 'dishes';
     clearRandom();
-    if (DISHES.length < 2 || HOTPOTS.length < 1) {
-      randomMessage = '小菜或火锅数据暂时不完整，无法组成 2 菜 1 锅。';
+    const hotpotMode = randomMode === 'hotpot';
+    const pool = hotpotMode ? HOTPOTS : DISHES;
+    const count = hotpotMode ? 1 : 2;
+    if (pool.length < count) {
+      randomPicks = [];
+      randomMessage = hotpotMode ? '火锅数据暂时不完整，无法抽取一种火锅。' : '非汤小菜不足两道，无法抽出两道不同小菜。';
       renderRandom();
       return;
     }
     isDrawing = true;
     const token = ++randomToken;
-    const dishes = shuffledDishes(DISHES).slice(0, 2).map(dish => dish.id);
-    const hotpot = HOTPOTS[Math.floor(Math.random() * HOTPOTS.length)].id;
-    randomPicks = [...dishes, hotpot];
+    randomPicks = shuffledDishes(pool).slice(0, count).map(dish => dish.id);
     randomFortune = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
     renderRandom();
     $('#random-results').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
@@ -758,19 +773,22 @@
   }
 
   function swapRandomDish(index) {
-    if (isDrawing || !Number.isInteger(index) || index < 0 || index > 2) return;
-    const pool = index === 2 ? HOTPOTS : DISHES;
+    if (isDrawing || !Number.isInteger(index) || index < 0 || index >= randomPicks.length) return;
+    const hotpotMode = randomMode === 'hotpot';
+    const pool = hotpotMode ? HOTPOTS : DISHES;
     const otherIds = randomPicks.filter((id, position) => position !== index);
     const candidates = pool.filter(dish => !otherIds.includes(dish.id) && dish.id !== randomPicks[index]);
     if (!candidates.length) {
-      showToast(index === 2 ? '没有其他火锅能换了' : '没有其他小菜能换了');
+      showToast(hotpotMode ? '没有其他火锅能换了' : '没有其他小菜能换了');
       return;
     }
     randomPicks[index] = candidates[Math.floor(Math.random() * candidates.length)].id;
     renderRandom();
     const card = $(`[data-random-index="${index}"]`);
     if (card && !reducedMotion.matches) card.classList.add('is-swapped');
-    showToast(`${index === 2 ? '火锅' : '小菜'}单独换成「${getDish(randomPicks[index]).name}」，另外两项不变`);
+    showToast(hotpotMode
+      ? `火锅单独换成「${getDish(randomPicks[index]).name}」，没有附带其他餐品`
+      : `小菜单独换成「${getDish(randomPicks[index]).name}」，另一道小菜不变`);
   }
 
   function clearRandom() {
@@ -1514,7 +1532,8 @@
       if (!showAllRecipes) $('#menu-grid').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
     });
 
-    $('#random-pick').addEventListener('click', pickRandomDishes);
+    $('#random-pick-dishes').addEventListener('click', () => pickRandomDishes('dishes'));
+    $('#random-pick-hotpot').addEventListener('click', () => pickRandomDishes('hotpot'));
     $('#random-results').addEventListener('click', event => {
       if (event.target.closest('#random-again')) pickRandomDishes();
       if (event.target.closest('#add-random-all')) addRandomDishes(event.target.closest('#add-random-all'));

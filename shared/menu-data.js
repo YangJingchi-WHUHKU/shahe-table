@@ -3,7 +3,15 @@
   const many = items => items.map(item => Array.isArray(item)
     ? ingredient(...item)
     : ingredient(item, null, '适量', 'pantry'));
-  const photo = id => `../shared/catalog/${id}.webp`;
+  const curatedPhotos = {
+    'tomato-egg': '01-tomato-egg.webp',
+    'mushroom-greens': '02-mushroom-bok-choy.webp',
+    'teriyaki-chicken': '03-teriyaki-chicken.webp',
+    'spicy-hotpot': '05-beef-hotpot.webp',
+    'teriyaki-salmon': 'teriyaki-salmon.webp',
+    'potato-shreds': 'potato-shreds.webp'
+  };
+  const photo = id => `../shared/catalog-premium/${curatedPhotos[id] || `../catalog/${id}.webp`}`;
   const makeRecipe = (id, name, kind, category, minutes, description, aliases, tags, ingredients, extra = {}) => {
     const normalizedAliases = [...new Set(aliases.filter(alias => alias && alias !== name))];
     const normalizedTags = [...new Set([...tags, ...(minutes <= 25 ? ['quick'] : []), ...(kind === 'hotpot' ? ['hotpot'] : [])])];
