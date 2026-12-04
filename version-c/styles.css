@@ -316,6 +316,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .empty-gallery .text-button { margin-top: 10px; }
 .site-footer { display: flex; align-items: center; gap: 11px; padding: 29px 4px 31px; color: #725d46; font-size: 11px; }
 .site-footer .icon { width: 18px; height: 18px; }
+.site-footer .photo-credits-link { margin-left: auto; color: #627b82; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .photo-credits-link + span { margin-left: 0; font-family: inherit; font-size: inherit; letter-spacing: normal; }
+@media (max-width: 720px) { .site-footer .photo-credits-link { margin-left: 0; display: inline-flex; align-items: center; min-height: 44px; } }
 .site-footer > span:last-child { margin-left: auto; font-family: Georgia, serif; font-size: 9px; letter-spacing: 1px; }
 
 /* Dialogs */
@@ -919,7 +922,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 .dish-card > img.dish-photo,
 .lucky-dish > img.dish-photo {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   background: #f8f3e9;
 }

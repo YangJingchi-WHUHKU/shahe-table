@@ -1,6 +1,6 @@
 Premium food photography — curated for the menu
 Date: 2026-12-04
-Scope: eight independently sourced or crop-normalized photographs. Selected files map to exact recipe ids using photo(), with source/license/crop provenance retained. Raw source images and real menu ids remain unchanged.
+Scope: the first eight independently sourced or crop-normalized photographs retain their records below. Additional menu-*.webp photographs are indexed with author, source page, license, exact crop and matte treatment in ../photo-credits.html. Raw source images and real menu ids remain unchanged.
 Processing: crop/resize only where noted, sRGB WebP, highest tested quality that kept each file below 300 KiB (307200 bytes). contactsheet.jpg uses the same six final WebPs without altering their crops.
 License note: retain the applicable attribution and license notices if these candidates are later published or incorporated. CC BY entries below also carry a modification note.
 

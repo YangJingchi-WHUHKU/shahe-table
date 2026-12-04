@@ -11,7 +11,9 @@
     'teriyaki-salmon': 'teriyaki-salmon.webp',
     'potato-shreds': 'potato-shreds.webp'
   };
-  const photo = id => `../shared/catalog-premium/${curatedPhotos[id] || `../catalog/${id}.webp`}`;
+  const photo = id => curatedPhotos[id]
+    ? `../shared/catalog-premium/${curatedPhotos[id]}`
+    : `../shared/catalog/${id}.webp`;
   const makeRecipe = (id, name, kind, category, minutes, description, aliases, tags, ingredients, extra = {}) => {
     const normalizedAliases = [...new Set(aliases.filter(alias => alias && alias !== name))];
     const normalizedTags = [...new Set([...tags, ...(minutes <= 25 ? ['quick'] : []), ...(kind === 'hotpot' ? ['hotpot'] : [])])];
@@ -396,6 +398,28 @@
     { id: 'regional', label: '地方风味', tag: 'regional' },
     { id: 'spicy', label: '香辣开胃', tag: 'spicy' }
   ];
+  for (const [id, file] of Object.entries({
+    'garlic-shrimp': 'menu-garlic-shrimp.webp',
+    'pepper-pork': 'menu-pepper-pork.webp',
+    'mapo-tofu': 'menu-mapo-tofu.webp',
+    'teriyaki-salmon': 'menu-teriyaki-salmon.webp',
+    'potato-shreds': 'menu-potato-shreds.webp',
+    'braised-pork': 'menu-braised-pork.webp',
+    'kung-pao-chicken': 'menu-kung-pao-chicken.webp',
+    'sweet-sour-ribs': 'menu-sweet-sour-ribs.webp',
+    'twice-cooked-pork': 'menu-twice-cooked-pork.webp',
+    'cola-wings': 'menu-cola-wings.webp',
+    'mouthwatering-chicken': 'menu-mouthwatering-chicken.webp',
+    'braised-pork-trotter': 'menu-braised-pork-trotter.webp',
+    'yuxiang-eggplant': 'menu-yuxiang-eggplant.webp',
+    'garlic-eggplant': 'menu-garlic-eggplant.webp',
+    'fried-dumplings': 'menu-fried-dumplings.webp',
+    'bibimbap': 'menu-bibimbap.webp'
+  })) curatedPhotos[id] = file;
+  window.HOME_RECIPES.forEach(recipe => {
+    if (curatedPhotos[recipe.id]) recipe.image = photo(recipe.id);
+  });
+
   window.HOME_DISHES = window.HOME_RECIPES.filter(recipe => recipe.kind === 'dish');
   window.HOME_HOTPOTS = window.HOME_RECIPES.filter(recipe => recipe.kind === 'hotpot');
   window.HOME_RECIPE_BY_ID = new Map(window.HOME_RECIPES.map(recipe => [recipe.id, recipe]));
