@@ -8,7 +8,9 @@
   <title>沙河小窝・吃饭手帐</title>
   <link rel="icon" href="assets/hachi-official.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../shared/order-sync.css">
   <script src="../shared/menu-data.js" defer></script>
+  <script src="../shared/order-client.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -169,6 +171,11 @@
             <span><strong>纸胶带采购单</strong><small id="shoppingSummary">选菜后，自动算好买菜分量</small></span>
             <svg class="icon arrow"><use href="#i-arrow-right"/></svg>
           </button>
+          <button class="cloud-sync-entry" id="openCloudOrders" type="button" aria-controls="panel-kitchen">
+            <span class="cloud-sync-icon" aria-hidden="true">↔</span>
+            <span><strong>菜单云同步 / 对方菜单</strong><small id="cloudEntryStatus">正在检查云同步…</small></span>
+            <span class="cloud-entry-count" id="cloudEntryCount" hidden>0</span>
+          </button>
           <form id="orderForm" novalidate>
             <div class="people-field">
               <span id="peopleLabel"><svg class="icon"><use href="#i-people"/></svg>几个人吃饭</span>
@@ -185,7 +192,7 @@
               <svg class="icon"><use href="#i-paperclip"/></svg>贴到厨房便签<svg class="icon arrow"><use href="#i-arrow-right"/></svg>
             </button>
           </form>
-          <p class="local-note">保存在此浏览器中。厨房接单台是同浏览器本地演示，不会跨设备推送。</p>
+          <p class="local-note" id="orderLocalNote">未连接时只保存在此浏览器中。餐后评分和照片始终只留本机，不上传。</p>
           <div class="slip-signoff">慢慢吃，好好生活。<span>小八</span></div>
         </aside>
       </div>
@@ -196,14 +203,30 @@
         <div><p class="blue-pencil">KITCHEN DESK · 今晚开火</p><h2>贴在冰箱上的厨房便签</h2></div>
         <p>这里和点菜页共用一个浏览器。<br>接一单，做一餐，再把真实回忆收进手帐。</p>
       </div>
-      <div class="fridge-board">
-        <div class="board-heading"><svg class="icon"><use href="#i-note"/></svg><h3>待做便签</h3><span id="kitchenOrderCount">0 张</span></div>
-        <div class="order-list" id="kitchenOrders"></div>
-        <div class="kitchen-done-section">
-          <div class="board-heading"><svg class="icon"><use href="#i-check"/></svg><h3>今天已开饭</h3></div>
-          <div class="completed-orders" id="completedOrders"></div>
-        </div>
+      <div class="kitchen-sync-tabs" role="tablist" aria-label="厨房订单来源">
+        <button class="is-active" id="kitchenLocalTab" type="button" role="tab" aria-selected="true" aria-controls="kitchenLocalPanel" data-kitchen-tab="local">本机便签</button>
+        <button id="kitchenCloudTab" type="button" role="tab" aria-selected="false" aria-controls="cloudOrdersPanel" data-kitchen-tab="cloud" tabindex="-1">云端订单 <span id="kitchenCloudCount">0</span></button>
       </div>
+      <section id="kitchenLocalPanel" role="tabpanel" aria-labelledby="kitchenLocalTab">
+        <div class="fridge-board">
+          <div class="board-heading"><svg class="icon"><use href="#i-note"/></svg><h3>待做便签</h3><span id="kitchenOrderCount">0 张</span></div>
+          <div class="order-list" id="kitchenOrders"></div>
+          <div class="kitchen-done-section">
+            <div class="board-heading"><svg class="icon"><use href="#i-check"/></svg><h3>今天已开饭</h3></div>
+            <div class="completed-orders" id="completedOrders"></div>
+          </div>
+        </div>
+      </section>
+      <section id="cloudOrdersPanel" role="tabpanel" aria-labelledby="kitchenCloudTab" hidden>
+        <div class="cloud-orders-toolbar">
+          <div><strong id="cloudConnectionTitle">菜单云同步</strong><p id="cloudRoleLabel">本机身份由邀请链接决定，不猜测是谁。</p></div>
+          <button class="outline-button" type="button" id="refreshCloudOrders">重新刷新</button>
+        </div>
+        <p class="cloud-connection-status" id="cloudConnectionStatus" role="status" aria-live="polite">未连接云订单；本机厨房仍可正常使用。</p>
+        <div class="cloud-order-list" id="cloudOrderList"></div>
+        <p class="cloud-manual-copy" id="cloudManualCopy" hidden></p>
+        <p class="cloud-privacy-note">云端只保存菜单、人数、备注和接单状态；本机历史、评分与照片不会上传。</p>
+      </section>
     </section>
 
     <section class="tab-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>

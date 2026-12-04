@@ -8,8 +8,10 @@
   <title>小八，开饭啦！｜小八的奶油小窝</title>
   <link rel="icon" href="assets/hachi-official.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../shared/order-sync.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="../shared/menu-data.js" defer></script>
+  <script src="../shared/order-client.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -172,6 +174,11 @@
                 <span><strong>照着小票去买菜</strong><small id="shopping-entry-hint">选好菜后，小八自动汇总食材</small></span>
                 <span class="shopping-entry-count" id="shopping-entry-count">0</span>
               </button>
+              <button class="cloud-sync-entry" type="button" id="open-cloud-orders" aria-haspopup="dialog" aria-controls="kitchen-dialog">
+                <span class="cloud-sync-icon" aria-hidden="true">↔</span>
+                <span><strong>菜单云同步 / 对方菜单</strong><small id="cloud-entry-status">正在检查云同步…</small></span>
+                <span class="cloud-entry-count" id="cloud-entry-count" hidden>0</span>
+              </button>
               <div class="people-setting">
                 <label><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>几位吃饭？</label>
                 <div class="stepper">
@@ -185,8 +192,9 @@
                 <textarea id="order-note" rows="3" maxlength="160" placeholder="比如：这道少辣一点，口味清淡些……"></textarea>
                 <small><span id="note-count">0</span>/160 · 不想写也可以</small>
               </div>
+              <p class="order-cloud-feedback" id="order-cloud-feedback" role="alert" hidden></p>
               <button class="button button-submit" type="submit" id="submit-order" disabled>把今晚交给小八<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <p class="receipt-footnote">写好会送到本机的厨房接单台<br>不用登录，也不会把照片或小票上传</p>
+              <p class="receipt-footnote" id="receipt-cloud-note">未连接时只送到本机的厨房接单台<br>餐后评分和照片始终只留本机，不上传</p>
             </form>
           </aside>
         </div>
@@ -243,8 +251,24 @@
         <div><p class="eyebrow">THE TINIEST KITCHEN DESK</p><h2 id="kitchen-title">小八的厨房接单台</h2></div>
         <button class="icon-button dialog-close" type="button" aria-label="关闭厨房接单台"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       </header>
-      <div class="local-demo-note"><svg class="icon" aria-hidden="true"><use href="#i-fridge"/></svg><p><strong>这是同一浏览器里的本地演示。</strong>订单只保存在这台设备的当前浏览器，不会跨设备推送，也没有真正的远程厨房。</p></div>
-      <div class="kitchen-columns" id="kitchen-orders"></div>
+      <div class="kitchen-sync-tabs" role="tablist" aria-label="厨房订单来源">
+        <button class="is-active" id="kitchen-local-tab" type="button" role="tab" aria-selected="true" aria-controls="kitchen-local-panel" data-kitchen-tab="local">本机厨房</button>
+        <button id="kitchen-cloud-tab" type="button" role="tab" aria-selected="false" aria-controls="cloud-orders-panel" data-kitchen-tab="cloud" tabindex="-1">云端订单 <span id="kitchen-cloud-count">0</span></button>
+      </div>
+      <section id="kitchen-local-panel" role="tabpanel" aria-labelledby="kitchen-local-tab">
+        <div class="local-demo-note"><svg class="icon" aria-hidden="true"><use href="#i-fridge"/></svg><p><strong>这是同一浏览器里的本地演示。</strong>订单只保存在这台设备的当前浏览器，不会跨设备推送，也没有真正的远程厨房。</p></div>
+        <div class="kitchen-columns" id="kitchen-orders"></div>
+      </section>
+      <section id="cloud-orders-panel" role="tabpanel" aria-labelledby="kitchen-cloud-tab" hidden>
+        <div class="cloud-orders-toolbar">
+          <div><strong id="cloud-connection-title">菜单云同步</strong><p id="cloud-role-label">本机身份由邀请链接决定，不猜测是谁。</p></div>
+          <button class="button button-small button-quiet" type="button" id="refresh-cloud-orders">重新刷新</button>
+        </div>
+        <p class="cloud-connection-status" id="cloud-connection-status" role="status" aria-live="polite">未连接云订单；本机厨房仍可正常使用。</p>
+        <div class="cloud-order-list" id="cloud-order-list"></div>
+        <p class="cloud-manual-copy" id="cloud-manual-copy" hidden></p>
+        <p class="cloud-privacy-note">云端只保存菜单、人数、备注和接单状态；本机历史、评分与照片不会上传。</p>
+      </section>
     </div>
   </dialog>
 

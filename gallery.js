@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   'use strict';
 
   const rooms = [
@@ -11,6 +11,14 @@
       copy: '把菜单、照片和粗茶淡饭的小事贴进纸页，认真收藏普通的一天。'
     }
   ];
+
+  if (window.ShaheOrderSync && typeof window.ShaheOrderSync.capturePairHash === 'function') {
+    try {
+      await window.ShaheOrderSync.capturePairHash();
+    } catch (error) {
+      // Pairing failures stay unconnected; room navigation and local demos still work.
+    }
+  }
 
   const requestedVersion = /^#version-(a|c)$/.exec(window.location.hash);
   const choose = new URLSearchParams(window.location.search).get('choose') === '1';

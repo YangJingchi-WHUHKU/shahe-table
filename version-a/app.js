@@ -400,7 +400,7 @@
     $('#people-plus').disabled = state.people >= 8;
     if ($('#order-note').value !== state.note) $('#order-note').value = state.note;
     $('#note-count').textContent = $('#order-note').value.length;
-    $('#submit-order').disabled = draftDishes.length === 0;
+    renderSubmitState(draftDishes.length);
     if (lastAddedDishId) {
       const addedId = lastAddedDishId;
       window.setTimeout(() => {
@@ -936,6 +936,339 @@
     return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   }
 
+  let cloudClient = null;
+  let cloudOrders = [];
+  let cloudPhase = 'unlinked';
+  let cloudErrorMessage = '';
+  let cloudBusy = false;
+  let cloudLastUpdated = null;
+  let lastSubmissionWasCloud = false;
+  const cloudGroupLabels = { vegetable: '蔬菜 · 水果 · 菌菇', protein: '肉禽 · 水产 · 蛋豆', staple: '米面 · 乳品', pantry: '粮油 · 调味' };
+
+  function resolveCloudRecipe(id) {
+    const recipe = getDish(id);
+    if (!recipe) return null;
+    return {
+      id: recipe.id,
+      name: recipe.name,
+      minutes: recipe.minutes,
+      description: recipe.description,
+      kind: recipe.kind === 'hotpot' ? 'hotpot' : 'dish',
+      ingredients: recipe.ingredients.map(ingredient => {
+        const amount = Number.isFinite(ingredient.baseQuantity) ? ingredient.baseQuantity : (Number.isFinite(ingredient.amount) ? ingredient.amount : null);
+        return {
+          name: String(ingredient.name),
+          amount,
+          baseAmount: amount,
+          unit: String(ingredient.unit || (amount === null ? '适量' : '份')),
+          group: String(ingredient.group || ingredient.category || 'pantry')
+        };
+      })
+    };
+  }
+
+  function cloudIsPaired() {
+    if (!cloudClient) return false;
+    const status = typeof cloudClient.getStatus === 'function' ? cloudClient.getStatus() : null;
+    if (status) return Boolean(status.configured || (status.paired && cloudClient.familyId));
+    return typeof cloudClient.isLinked === 'function' && cloudClient.isLinked();
+  }
+
+  function cloudOrderRows(value) {
+    if (Array.isArray(value)) return value;
+    return value && Array.isArray(value.orders) ? value.orders : null;
+  }
+
+  function cloudErrorText(error) {
+    const status = Number(error?.status || error?.statusCode);
+    if (status === 401 || status === 403) return '邀请密钥未通过验证，请使用最新邀请链接重新配对。';
+    if (status === 404) return '订单服务或这张订单不存在，请核对部署地址。';
+    const message = String(error?.message || error || '').trim();
+    if (!message || /failed to fetch|networkerror|load failed/i.test(message)) return '网络或订单服务暂时不可用。';
+    return message.slice(0, 120);
+  }
+
+  function renderSubmitState(dishCount = state.draft.length) {
+    const linked = cloudIsPaired();
+    const button = $('#submit-order');
+    button.disabled = dishCount === 0 || cloudBusy;
+    button.setAttribute('aria-busy', String(cloudBusy));
+    button.innerHTML = `${cloudBusy ? '正在等待云端确认…' : linked ? '发送云订单给对方' : '把今晚交给小八'}${icon('arrow')}`;
+    $('#receipt-cloud-note').innerHTML = linked
+      ? '已配对：提交只走云订单，收到服务器确认才算发送成功<br>评分和照片始终只留本机，不上传'
+      : '未连接时只送到本机的厨房接单台<br>餐后评分和照片始终只留本机，不上传';
+  }
+
+  function cloudAmountText(amount, unit) {
+    if (!Number.isFinite(amount)) return '适量';
+    const rounded = Math.round(amount * 100) / 100;
+    return `${new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).format(rounded)}${unit || ''}`;
+  }
+
+  function cloudRole(order) {
+    return order?.role === 'chef' || order?.sourceRole === 'chef' ? 'chef' : 'guest';
+  }
+
+  function cloudRoleName(role) {
+    return role === 'chef' ? '小八（做饭的人）' : '她（点菜的人）';
+  }
+
+  function cloudIngredients(recipe, people) {
+    return (Array.isArray(recipe?.ingredients) ? recipe.ingredients : []).map(ingredient => {
+      const base = Number.isFinite(ingredient?.baseAmount) ? ingredient.baseAmount : (Number.isFinite(ingredient?.amount) ? ingredient.amount : null);
+      return {
+        name: String(ingredient?.name || '未名食材'),
+        amount: base === null ? null : base * people / 2,
+        unit: String(ingredient?.unit || (base === null ? '适量' : '份')),
+        group: String(ingredient?.group || 'pantry')
+      };
+    });
+  }
+
+  function cloudShopping(order) {
+    const groups = new Map();
+    (Array.isArray(order?.items) ? order.items : []).forEach(recipe => {
+      cloudIngredients(recipe, clampPeople(order.people)).forEach(ingredient => {
+        const key = `${ingredient.name}\u0000${ingredient.unit}\u0000${ingredient.group}`;
+        if (!groups.has(key)) groups.set(key, { ...ingredient, amount: 0, flexible: false, sources: [] });
+        const group = groups.get(key);
+        if (ingredient.amount === null) group.flexible = true;
+        else group.amount += ingredient.amount;
+        if (!group.sources.includes(recipe.name)) group.sources.push(String(recipe.name || '未名菜谱'));
+      });
+    });
+    return [...groups.values()];
+  }
+
+  function renderCloudStatus() {
+    const linked = cloudIsPaired();
+    const role = cloudClient?.role === 'chef' ? 'chef' : 'guest';
+    const active = cloudOrders.filter(order => order && order.status !== 'done');
+    const incoming = active.filter(order => cloudRole(order) !== role);
+    $('#cloud-entry-count').hidden = incoming.length === 0 || cloudPhase !== 'online';
+    $('#cloud-entry-count').textContent = incoming.length;
+    $('#kitchen-cloud-count').textContent = active.length;
+    $('#cloud-role-label').textContent = `本机身份：${cloudRoleName(role)}（${role}）。发送者只按提交身份区分，不做机器识别。`;
+    const entryStatus = {
+      unlinked: '未连接 · 查看配对说明与本机演示',
+      loading: '正在连接并读取云订单…',
+      online: `已连接 · ${incoming.length} 张对方待处理菜单`,
+      error: '连接失败 · 菜单草稿仍保留，可重试'
+    };
+    $('#cloud-entry-status').textContent = entryStatus[cloudPhase] || entryStatus.unlinked;
+    const status = $('#cloud-connection-status');
+    status.dataset.state = cloudPhase;
+    if (!linked || cloudPhase === 'unlinked') {
+      status.textContent = '未连接：尚未配置订单服务，或尚未从家庭邀请链接配对。现在只能使用本机演示，不能确认对方是否有新菜单。';
+    } else if (cloudPhase === 'loading') {
+      status.textContent = '正在读取云订单；完成前不能确认对方是否有新菜单。';
+    } else if (cloudPhase === 'error') {
+      status.textContent = `云订单连接失败，不能确认对方是否有新单；菜单与备注仍保留。${cloudErrorMessage} 请点“重新刷新”或重试提交。`;
+    } else {
+      status.textContent = `已连接并收到服务器订单列表，共 ${cloudOrders.length} 张（${active.length} 张待处理）；同身份与本机订单也已明确标出。`;
+    }
+    $('#refresh-cloud-orders').hidden = !linked;
+    $('#refresh-cloud-orders').disabled = cloudPhase === 'loading';
+    $('#refresh-cloud-orders').setAttribute('aria-busy', String(cloudPhase === 'loading'));
+    renderSubmitState();
+  }
+
+  function cloudOrderText(order) {
+    const people = clampPeople(order.people);
+    const lines = [
+      `${cloudRoleName(cloudRole(order))}发来的云菜单`,
+      `${people} 人吃饭 · ${cloudStatusText(order.status)} · ${formatDateTime(order.createdAt, true)}`,
+      order.note ? `备注：${order.note}` : '备注：无',
+      ''
+    ];
+    (Array.isArray(order.items) ? order.items : []).forEach((recipe, index) => {
+      lines.push(`${index + 1}. ${recipe.name}${recipe.minutes ? `（约 ${Number(recipe.minutes)} 分钟）` : ''}`);
+      if (recipe.description) lines.push(String(recipe.description));
+      cloudIngredients(recipe, people).forEach(ingredient => {
+        lines.push(`- ${ingredient.name}：${cloudAmountText(ingredient.amount, ingredient.unit)}｜${cloudGroupLabels[ingredient.group] || ingredient.group}`);
+      });
+      lines.push('');
+    });
+    lines.push('合并采购清单（同名、同类、同单位合并）：');
+    cloudShopping(order).forEach(group => {
+      const quantity = group.flexible && group.amount === 0 ? '适量' : `${cloudAmountText(group.amount, group.unit)}${group.flexible ? '，另加适量' : ''}`;
+      lines.push(`- ${group.name}：${quantity}｜来自 ${group.sources.join('、')}`);
+    });
+    lines.push('食材基准：每道菜原始数据为 2 人份，按订单人数缩放；餐后照片和评分不在云端。');
+    return lines.join('\n');
+  }
+
+  function cloudStatusText(status) {
+    return status === 'accepted' ? '做饭中' : status === 'done' ? '已完成' : '待接收';
+  }
+
+  function renderCloudOrders() {
+    renderCloudStatus();
+    if (cloudPhase !== 'online') {
+      $('#cloud-order-list').innerHTML = `<div class="cloud-orders-empty">${icon('ticket')}<p>${cloudPhase === 'loading' ? '正在等服务器返回订单…' : '没有可确认的云订单内容'}</p><small>这里不会把本机演示订单当成对方发送的新单。</small></div>`;
+      return;
+    }
+    if (!cloudOrders.length) {
+      $('#cloud-order-list').innerHTML = `<div class="cloud-orders-empty">${icon('ticket')}<p>云端还没有订单</p><small>从已配对的另一台设备提交后，可在这里重新刷新查看。</small></div>`;
+      return;
+    }
+    const role = cloudClient?.role === 'chef' ? 'chef' : 'guest';
+    $('#cloud-order-list').innerHTML = cloudOrders.map((order, orderIndex) => {
+      const sourceRole = cloudRole(order);
+      const fromOther = sourceRole !== role;
+      const people = clampPeople(order.people);
+      const heading = fromOther ? `${cloudRoleName(sourceRole)}发来的菜单` : `本机以${cloudRoleName(sourceRole)}身份发送的菜单`;
+      const items = Array.isArray(order.items) ? order.items : [];
+      const recipes = items.map((recipe, recipeIndex) => `<details class="cloud-recipe" ${orderIndex === 0 && recipeIndex === 0 ? 'open' : ''}>
+        <summary><span><strong>${escapeHTML(recipe.name)}</strong><small>${(recipe.kind || getDish(recipe.recipeId)?.kind) === 'hotpot' ? '火锅' : '小菜'}${Number(recipe.minutes) > 0 ? ` · 约 ${Number(recipe.minutes)} 分钟` : ''}</small></span><span>逐道食材</span></summary>
+        <p>${escapeHTML(recipe.description || '这道菜没有补充简介。')}</p>
+        <ul>${cloudIngredients(recipe, people).map(ingredient => `<li><span>${escapeHTML(ingredient.name)}<small>${escapeHTML(cloudGroupLabels[ingredient.group] || ingredient.group)}</small></span><strong>${escapeHTML(cloudAmountText(ingredient.amount, ingredient.unit))}</strong></li>`).join('')}</ul>
+      </details>`).join('');
+      const shopping = cloudShopping(order).map(group => {
+        const quantity = group.flexible && group.amount === 0 ? '适量' : `${cloudAmountText(group.amount, group.unit)}${group.flexible ? '，另加适量' : ''}`;
+        return `<li><span><strong>${escapeHTML(group.name)}</strong><small>${escapeHTML(cloudGroupLabels[group.group] || group.group)} · 来自 ${escapeHTML(group.sources.join('、'))}</small></span><b>${escapeHTML(quantity)}</b></li>`;
+      }).join('');
+      const nextStatus = order.status === 'new' ? 'accepted' : order.status === 'accepted' ? 'done' : null;
+      return `<article class="cloud-order-card" data-cloud-order="${escapeHTML(order.id)}">
+        <div class="cloud-order-heading"><div><span class="cloud-source-role">${fromOther ? '对方菜单' : '本机同身份'} · ${escapeHTML(cloudRoleName(sourceRole))}</span><h3>${escapeHTML(heading)}</h3></div><span class="cloud-order-status is-${escapeHTML(order.status)}">${cloudStatusText(order.status)}</span></div>
+        <p class="cloud-order-meta"><time>${formatDateTime(order.createdAt, true)}</time> · ${people} 人吃饭 · ${items.length} 项</p>
+        <p class="cloud-order-note"><strong>口味备注：</strong>${escapeHTML(order.note || '这单没有特别备注')}</p>
+        <div class="cloud-recipe-list">${recipes || '<p>这张订单没有可显示的菜谱。</p>'}</div>
+        <details class="cloud-shopping" ${orderIndex === 0 ? 'open' : ''}><summary>整单合并采购清单 <span>不改写正在编辑的小票</span></summary><p>以每道菜 2 人份为基准 × ${people / 2}；同名、同类、同单位合并。</p><ul>${shopping}</ul></details>
+        <div class="cloud-order-actions"><button class="button button-small button-quiet" type="button" data-cloud-copy="${escapeHTML(order.id)}">${icon('copy')}复制贴微信文字</button>${nextStatus ? `<button class="button button-small button-primary" type="button" data-cloud-action="${nextStatus}" data-cloud-id="${escapeHTML(order.id)}">${nextStatus === 'accepted' ? '收到，开始准备' : '标记云端已完成'}</button>` : ''}</div>
+      </article>`;
+    }).join('');
+  }
+
+  function acceptCloudResponse(result) {
+    if (!result || result.ok === false || !result.order || typeof result.order.id !== 'string') throw new Error('服务器没有确认这次云订单操作。');
+    const rows = cloudOrderRows(result);
+    if (rows) cloudOrders = rows;
+    cloudPhase = 'online';
+    cloudErrorMessage = '';
+    cloudLastUpdated = new Date().toISOString();
+    renderCloudOrders();
+    return result;
+  }
+
+  async function refreshCloudOrders() {
+    if (!cloudIsPaired()) {
+      cloudPhase = 'unlinked';
+      renderCloudOrders();
+      return;
+    }
+    cloudPhase = 'loading';
+    renderCloudOrders();
+    try {
+      const result = await cloudClient.list();
+      const rows = cloudOrderRows(result);
+      if (!rows) throw new Error('服务器返回的订单列表格式不完整。');
+      cloudOrders = rows;
+      cloudPhase = 'online';
+      cloudErrorMessage = '';
+      cloudLastUpdated = new Date().toISOString();
+    } catch (error) {
+      cloudPhase = 'error';
+      cloudErrorMessage = cloudErrorText(error);
+    }
+    renderCloudOrders();
+  }
+
+  function switchKitchenTab(tab, refresh = true) {
+    const cloud = tab === 'cloud';
+    $$('[data-kitchen-tab]').forEach(button => {
+      const selected = (button.dataset.kitchenTab === 'cloud') === cloud;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+    $('#kitchen-local-panel').hidden = cloud;
+    $('#cloud-orders-panel').hidden = !cloud;
+    if (cloud && refresh) refreshCloudOrders();
+  }
+
+  async function handleCloudAction(id, status, button) {
+    if (!cloudClient || !['accepted', 'done'].includes(status)) return;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    try {
+      acceptCloudResponse(await cloudClient.action(id, status));
+      showToast(status === 'accepted' ? '云端已确认收到，开始准备这顿饭' : '云端已确认完成；本机评分和照片未改动');
+    } catch (error) {
+      cloudPhase = 'error';
+      cloudErrorMessage = cloudErrorText(error);
+      renderCloudOrders();
+      showToast(`云状态没有更新：${cloudErrorMessage}`);
+    }
+  }
+
+  async function copyCloudOrder(id) {
+    const order = cloudOrders.find(item => item.id === id);
+    if (!order) return;
+    const text = cloudOrderText(order);
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (error) {
+      copied = false;
+    }
+    if (copied) {
+      showToast('云菜单与采购清单已复制，可以贴到微信');
+      return;
+    }
+    const manual = $('#cloud-manual-copy');
+    manual.hidden = false;
+    manual.textContent = '浏览器未允许自动复制，请复制下面已选中的完整文字：';
+    const textarea = document.createElement('textarea');
+    textarea.rows = 8;
+    textarea.readOnly = true;
+    textarea.value = text;
+    manual.append(textarea);
+    textarea.focus();
+    textarea.select();
+    showToast('自动复制不可用，已展开完整手动复制文字');
+  }
+
+  function handleCloudSubscription(event) {
+    const type = typeof event === 'string' ? event : event?.type;
+    if (event instanceof Error || type === 'error') {
+      cloudPhase = 'error';
+      cloudErrorMessage = cloudErrorText(event?.error || event);
+      renderCloudOrders();
+      return;
+    }
+    const rows = cloudOrderRows(event) || cloudOrderRows(event?.orders) || cloudOrderRows(event?.detail);
+    if (rows || type === 'change') {
+      if (rows) cloudOrders = rows;
+      cloudPhase = 'online';
+      cloudErrorMessage = '';
+      cloudLastUpdated = new Date().toISOString();
+      renderCloudOrders();
+    }
+  }
+
+  async function initCloudOrders() {
+    if (!window.ShaheOrderSync || typeof window.ShaheOrderSync.connect !== 'function') {
+      cloudPhase = 'unlinked';
+      renderCloudOrders();
+      return;
+    }
+    try {
+      cloudClient = await window.ShaheOrderSync.connect({ resolveRecipe: resolveCloudRecipe });
+      if (cloudClient && typeof cloudClient.subscribe === 'function') cloudClient.subscribe(handleCloudSubscription);
+      cloudPhase = cloudIsPaired() ? 'loading' : 'unlinked';
+      renderCloudOrders();
+      if (cloudPhase === 'loading') await refreshCloudOrders();
+    } catch (error) {
+      cloudPhase = 'error';
+      cloudErrorMessage = cloudErrorText(error);
+      renderCloudOrders();
+    }
+  }
+
   function finishSubmissionAnimation(token) {
     if (token !== successTimer) return;
     $('#submission-scene').classList.remove('is-receiving');
@@ -943,8 +1276,9 @@
     $('#success-actions').hidden = false;
   }
 
-  function submitOrder() {
+  function submitLocalOrder() {
     if (!state.draft.length) return;
+    lastSubmissionWasCloud = false;
     const now = new Date().toISOString();
     const dishes = [...state.draft];
     const order = {
@@ -977,6 +1311,47 @@
         finishSubmissionAnimation(timer);
         $('#success-copy').textContent = `${dishes.length} 道菜、${order.people} 位吃饭。去厨房点一下「收到」，小八就正式开工。`;
       }, 1050);
+    }
+  }
+
+  async function submitOrder() {
+    if (!state.draft.length || cloudBusy) return;
+    $('#order-cloud-feedback').hidden = true;
+    if (!cloudIsPaired()) {
+      submitLocalOrder();
+      return;
+    }
+    const dishes = [...state.draft];
+    const people = state.people;
+    cloudBusy = true;
+    renderSubmitState();
+    try {
+      const result = await cloudClient.submit({ ids: dishes, people, note: state.note.trim() });
+      acceptCloudResponse(result);
+      state.draft = [];
+      state.note = '';
+      syncShoppingScope();
+      saveState();
+      renderAll();
+      lastSubmissionWasCloud = true;
+      $('#success-copy').textContent = `${dishes.length} 道菜、${people} 位吃饭。云订单已发送并收到服务器确认，对方可在“云端订单”中刷新查看。`;
+      $('#success-title').textContent = '云订单已发送并收到';
+      $('#submission-scene').classList.remove('is-receiving');
+      $('#success-actions').hidden = false;
+      clearTimeout(successTimer);
+      successTimer = null;
+      openDialog('success-dialog', $('#submit-order'));
+    } catch (error) {
+      cloudPhase = 'error';
+      cloudErrorMessage = cloudErrorText(error);
+      const feedback = $('#order-cloud-feedback');
+      feedback.textContent = `云订单未确认发送，菜单、人数和备注均保留。重试会沿用同一 clientId 做幂等处理，不会改写成本地新单。${cloudErrorMessage}`;
+      feedback.hidden = false;
+      renderCloudOrders();
+      showToast('云订单未发送成功，已保留整张菜单，可重试');
+    } finally {
+      cloudBusy = false;
+      renderSubmitState();
     }
   }
 
@@ -1164,7 +1539,25 @@
     });
     $('#open-shopping').addEventListener('click', event => openShopping(event.currentTarget));
     $('#copy-shopping').addEventListener('click', copyShoppingList);
-    $('#success-open-kitchen').addEventListener('click', event => openDialog('kitchen-dialog', event.currentTarget));
+    $('.kitchen-sync-tabs').addEventListener('click', event => {
+      const button = event.target.closest('[data-kitchen-tab]');
+      if (button) switchKitchenTab(button.dataset.kitchenTab);
+    });
+    $('#open-cloud-orders').addEventListener('click', event => {
+      switchKitchenTab('cloud');
+      openDialog('kitchen-dialog', event.currentTarget);
+    });
+    $('#refresh-cloud-orders').addEventListener('click', refreshCloudOrders);
+    $('#cloud-orders-panel').addEventListener('click', event => {
+      const action = event.target.closest('[data-cloud-action]');
+      if (action) handleCloudAction(action.dataset.cloudId, action.dataset.cloudAction, action);
+      const copy = event.target.closest('[data-cloud-copy]');
+      if (copy) copyCloudOrder(copy.dataset.cloudCopy);
+    });
+    $('#success-open-kitchen').addEventListener('click', event => {
+      switchKitchenTab(lastSubmissionWasCloud ? 'cloud' : 'local');
+      openDialog('kitchen-dialog', event.currentTarget);
+    });
     $('#feast-rate').addEventListener('click', event => {
       clearTimeout(feastTimer);
       openRating(pendingFeastMealId, event.currentTarget);
@@ -1228,6 +1621,7 @@
     syncShoppingScope();
     bindEvents();
     renderAll();
+    initCloudOrders();
     requestAnimationFrame(() => document.body.classList.add('is-ready'));
   }
 

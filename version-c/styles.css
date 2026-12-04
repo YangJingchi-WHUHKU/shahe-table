@@ -847,3 +847,67 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .menu-pagination { gap: 7px 4px; }
   .menu-pagination button { padding-inline: 7px; }
 }
+
+
+.cloud-sync-entry { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 10px; width: 100%; margin: 0 0 16px; padding: 11px 12px; color: #42677a; text-align: left; background: #f0f5f1; border: 1px dashed #8ca9ae; border-radius: 5px 12px 5px 12px; }
+.cloud-sync-entry:hover { background: #e5efec; }
+.cloud-sync-entry strong, .cloud-sync-entry small { display: block; }
+.cloud-sync-entry strong { font-size: 13px; }
+.cloud-sync-entry small { margin-top: 3px; color: #75827c; font-size: 11px; line-height: 1.45; }
+.cloud-sync-icon { display: grid; place-items: center; width: 31px; height: 31px; color: #fff; background: #7399aa; border-radius: 50%; font-size: 19px; }
+.cloud-entry-count { display: grid; place-items: center; min-width: 25px; height: 25px; padding: 0 6px; color: #fff; background: #b77a68; border-radius: 50%; font-size: 11px; }
+.kitchen-sync-tabs { display: flex; gap: 9px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 2px dashed #c8bca8; }
+.kitchen-sync-tabs button { min-height: 42px; padding: 9px 17px; color: #687b7b; background: #fbf7ed; border: 1px solid #91a9ad; border-radius: 4px 12px 4px 12px; font-weight: 700; }
+.kitchen-sync-tabs button.is-active { color: #fff; background: #6c93a4; border-color: #6c93a4; }
+.kitchen-sync-tabs button span { display: inline-block; min-width: 20px; margin-left: 4px; padding: 1px 5px; background: rgba(255,255,255,.2); border-radius: 50%; font-size: 11px; }
+.cloud-orders-toolbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+.cloud-orders-toolbar strong { color: #3e5a67; font-family: var(--serif, serif); font-size: 20px; }
+.cloud-orders-toolbar p { margin: 5px 0 0; color: #77827b; font-size: 12px; line-height: 1.55; }
+.cloud-connection-status { margin: 0 0 18px; padding: 13px 15px; color: #426873; background: #edf3ef; border-left: 3px solid #7ba5a7; font-size: 13px; line-height: 1.65; }
+.cloud-connection-status[data-state="error"] { color: #8c5443; background: #fff0e7; border-color: #c9866e; }
+.cloud-connection-status[data-state="unlinked"] { color: #777064; background: #f0eadc; border-color: #aaa08b; }
+.cloud-order-list { display: grid; gap: 18px; }
+.cloud-order-card { position: relative; padding: 20px; background: #fffdf6; border: 1px solid #cfc0a7; border-radius: 5px 16px 5px 16px; box-shadow: 3px 4px 0 #e5dcc9; }
+.cloud-order-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cloud-source-role { color: #61818d; font-size: 12px; }
+.cloud-order-heading h3 { margin: 6px 0 0; color: #3e5661; font-family: var(--serif, serif); font-size: 22px; line-height: 1.35; }
+.cloud-order-status { flex: 0 0 auto; padding: 4px 8px; color: #775b42; background: #f4e4ba; border-radius: 3px; font-size: 12px; transform: rotate(1deg); }
+.cloud-order-status.is-accepted { color: #426779; background: #dce9eb; }
+.cloud-order-status.is-done { color: #54715c; background: #e0ebdf; }
+.cloud-order-meta { margin: 9px 0 14px; color: #8a887b; font-size: 12px; }
+.cloud-order-note { padding: 10px 12px; color: #746c60; background: #f4ecd9; font-size: 13px; line-height: 1.6; }
+.cloud-recipe, .cloud-shopping { margin-top: 13px; background: #fffef9; border: 1px dashed #c9b9a0; border-radius: 5px; }
+.cloud-recipe summary, .cloud-shopping summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; cursor: pointer; list-style-position: inside; }
+.cloud-recipe summary strong, .cloud-recipe summary small { display: block; }
+.cloud-recipe summary small { margin-top: 3px; color: #7b847c; font-size: 12px; }
+.cloud-recipe summary > span:last-child, .cloud-shopping summary span { color: #81887e; font-size: 11px; }
+.cloud-recipe > p { margin: 0; padding: 0 13px 11px; color: #767d74; font-size: 13px; line-height: 1.7; }
+.cloud-recipe ul, .cloud-shopping ul { margin: 0; padding: 0 12px 12px; list-style: none; }
+.cloud-recipe li, .cloud-shopping li { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 7px 0; border-top: 1px dashed #ded2bd; font-size: 13px; }
+.cloud-recipe li small, .cloud-shopping li small { display: block; margin-top: 3px; color: #8a8c80; font-size: 11px; font-weight: 400; }
+.cloud-recipe li > strong, .cloud-shopping li > b { flex: 0 0 auto; color: #4e7482; }
+.cloud-shopping { background: #f2f3e9; }
+.cloud-shopping summary { color: #47616a; font-family: var(--serif, serif); font-weight: 700; }
+.cloud-shopping > p { margin: 0; padding: 0 13px 9px; color: #7c8277; font-size: 12px; }
+.cloud-order-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.cloud-order-actions .outline-button, .cloud-order-actions .blue-button { min-height: 40px; margin: 0; }
+.cloud-orders-empty { padding: 35px 18px; color: #7d8277; text-align: center; background: #fffdf6; border: 1px dashed #c5b79d; }
+.cloud-orders-empty .icon { width: 36px; height: 36px; }
+.cloud-orders-empty p { margin: 10px 0 5px; font-family: var(--serif, serif); font-size: 18px; }
+.cloud-orders-empty small { font-size: 12px; }
+.cloud-privacy-note { margin: 20px 0 0; color: #83877c; font-size: 12px; line-height: 1.65; }
+.cloud-manual-copy { margin-top: 16px; font-size: 13px; }
+.cloud-manual-copy textarea { display: block; width: 100%; margin-top: 8px; padding: 10px; color: #41575f; background: #fffdf6; border: 1px solid #b7a88d; font: 13px/1.55 sans-serif; }
+
+@media (max-width: 720px) {
+  .cloud-sync-entry strong { font-size: 16px; }
+  .cloud-sync-entry small, .cloud-connection-status, .cloud-order-note, .cloud-recipe > p, .cloud-recipe li, .cloud-shopping li, .cloud-privacy-note { font-size: 16px; }
+  .kitchen-sync-tabs button { min-height: 44px; padding-inline: 13px; font-size: 15px; }
+  .cloud-orders-toolbar { align-items: stretch; flex-direction: column; }
+  .cloud-orders-toolbar p, .cloud-order-meta, .cloud-source-role, .cloud-shopping > p, .cloud-orders-empty small { font-size: 14px; }
+  .cloud-order-heading { flex-direction: column; }
+  .cloud-order-card { padding: 15px; }
+  .cloud-recipe summary, .cloud-shopping summary { min-height: 48px; font-size: 16px; }
+  .cloud-recipe summary small, .cloud-recipe li small, .cloud-shopping li small, .cloud-recipe summary > span:last-child, .cloud-shopping summary span { font-size: 13px; }
+  .cloud-order-actions .outline-button, .cloud-order-actions .blue-button { min-height: 46px; font-size: 15px; }
+}
