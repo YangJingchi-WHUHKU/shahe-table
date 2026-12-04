@@ -24,6 +24,7 @@
   const choose = new URLSearchParams(window.location.search).get('choose') === '1';
 
   if (requestedVersion || !choose) {
+    if (window.__themeRedirectPending) return;
     const version = requestedVersion ? requestedVersion[1] : (Math.random() < 0.5 ? 'a' : 'c');
     const target = `./version-${version}/`;
     window.location.replace(window.location.protocol === 'file:' ? `${target}index.html` : target);

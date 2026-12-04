@@ -7,6 +7,20 @@
   <meta name="theme-color" content="#f3f1e8">
   <title>点菜｜小八的家庭食堂</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d382c'/%3E%3Cg fill='%23f0d478'%3E%3Cpath d='M12 12h17v17H12zM35 12h17v17H35zM12 35h17v17H35zM35 35h17v17H35z'/%3E%3C/g%3E%3C/svg%3E">
+  <style>.theme-redirect-pending > body { display: none; }</style>
+  <script>
+    (() => {
+      const requestedVersion = /^#version-(a|c)$/.exec(window.location.hash);
+      const choose = new URLSearchParams(window.location.search).get('choose') === '1';
+      if (requestedVersion || !choose) {
+        const version = requestedVersion ? requestedVersion[1] : (Math.random() < 0.5 ? 'a' : 'c');
+        const page = window.location.protocol === 'file:' ? 'index.html' : '';
+        window.__themeRedirectPending = true;
+        document.documentElement.classList.add('theme-redirect-pending');
+        window.location.replace(`./version-${version}/${page}${window.location.hash}`);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="gallery.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="shared/order-client.js" defer></script>
