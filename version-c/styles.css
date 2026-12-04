@@ -923,3 +923,37 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   object-position: center;
   background: #f8f3e9;
 }
+
+.lucky-dishes { perspective: 900px; }
+.lucky-dish.is-revealed { transform-origin: top center; }
+@keyframes sticker-reveal {
+  0% { opacity: 0; transform: translateY(-12px) rotateX(27deg) rotate(-5deg); }
+  65% { opacity: 1; }
+  100% { opacity: 1; transform: rotate(calc((var(--draw-order) - 1) * 1.3deg)); }
+}
+.draft-flight {
+  position: fixed;
+  z-index: 1100;
+  margin: 0;
+  padding: 4px;
+  pointer-events: none;
+  background: #fffdf4;
+  border: 1px solid #cdbf9e;
+  box-shadow: 4px 7px 0 #c8b99755;
+  opacity: 1;
+  transform: rotate(-3deg);
+  transition: transform .68s cubic-bezier(.2,.8,.22,1.08), opacity .68s ease;
+}
+.draft-flight.is-flying {
+  opacity: 0;
+  transform: translate(var(--flight-x), var(--flight-y)) rotate(4deg) scale(.26);
+}
+.draft-item.has-arrival { animation: draft-arrival .65s ease; }
+@keyframes draft-arrival {
+  0% { background: #d2dfdf; box-shadow: 3px 3px 0 #b5c9cd; }
+  100% { background: transparent; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .draft-flight { display: none !important; }
+  .draft-item.has-arrival { animation: none; }
+}

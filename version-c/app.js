@@ -623,7 +623,7 @@ function renderDraft() {
   renderSubmitState(total);
   $("draftList").innerHTML = state.draft.map((id) => {
     const dish = dishById(id);
-    return `<li class="draft-item ${dish.kind === "hotpot" ? "is-hotpot" : ""} ${lastAddedIds.includes(id) ? "is-new" : ""}"><div class="draft-item-name"><span><strong>${dish.name}</strong><small>${kindLabel(dish)} · 约 ${dish.minutes} 分钟</small></span></div><button class="remove-draft" type="button" data-remove="${dish.id}" aria-label="从今晚菜单移除${dish.name}">${icon("close")}</button></li>`;
+    return `<li class="draft-item ${dish.kind === "hotpot" ? "is-hotpot" : ""} ${lastAddedIds.includes(id) ? "is-new" : ""}" data-draft-dish="${escapeHTML(dish.id)}"><div class="draft-item-name"><span><strong>${dish.name}</strong><small>${kindLabel(dish)} · 约 ${dish.minutes} 分钟</small></span></div><button class="remove-draft" type="button" data-remove="${dish.id}" aria-label="从今晚菜单移除${dish.name}">${icon("close")}</button></li>`;
   }).join("");
   $("peopleValue").textContent = `${state.people} 人`;
   $("peopleValue").value = `${state.people} 人`;
@@ -872,8 +872,55 @@ function renderAll() {
   renderGallery();
 }
 
-function addOrRemoveDish(id) {
+const draftFlights = new Set();
+
+function captureDraftMotion(trigger, id, index = 0) {
+  const card = trigger?.closest('.dish-card, .lucky-dish') || document.querySelector(`[data-lucky-replace="${index}"]`)?.closest('.lucky-dish');
+  const element = card?.querySelector('img, svg.lucky-art, svg.dish-art, .dish-art-fallback');
+  const rect = element?.getBoundingClientRect();
+  if (!element || !rect || rect.width < 1 || rect.height < 1) return null;
+  return { element, rect, id };
+}
+
+function animateDishToDraft(snapshot) {
+  if (motionPreference.matches || !snapshot || document.hidden || !state.draft.includes(snapshot.id)) return;
+  const target = $(`[data-draft-dish="${CSS.escape(snapshot.id)}"]`) || $('draftCount');
+  const targetRect = target?.getBoundingClientRect();
+  if (!targetRect) return;
+  if (draftFlights.size >= 3) draftFlights.values().next().value.remove();
+  const { element, rect } = snapshot;
+  const flight = element.cloneNode(true);
+  flight.setAttribute('aria-hidden', 'true');
+  flight.classList.add('draft-flight');
+  const width = Math.min(rect.width, 112);
+  const height = rect.height * width / rect.width;
+  flight.style.left = `${rect.left}px`;
+  flight.style.top = `${rect.top}px`;
+  flight.style.width = `${width}px`;
+  flight.style.height = `${height}px`;
+  const x = Math.min(window.innerWidth - 24, Math.max(24, targetRect.left + targetRect.width / 2)) - rect.left - width / 2;
+  const y = Math.min(window.innerHeight - 36, Math.max(36, targetRect.top + targetRect.height / 2)) - rect.top - height / 2;
+  flight.style.setProperty('--flight-x', `${x}px`);
+  flight.style.setProperty('--flight-y', `${y}px`);
+  draftFlights.add(flight);
+  document.body.append(flight);
+  requestAnimationFrame(() => requestAnimationFrame(() => flight.classList.add('is-flying')));
+  const cleanup = () => {
+    if (!draftFlights.delete(flight)) return;
+    flight.remove();
+    target.classList.remove('has-arrival');
+  };
+  flight.addEventListener('transitionend', cleanup, { once: true });
+  window.setTimeout(cleanup, 780);
+  window.setTimeout(() => {
+    if (draftFlights.has(flight)) target.classList.add('has-arrival');
+  }, 490);
+}
+
+function addOrRemoveDish(id, trigger = null, index = 0) {
   if (!dishById(id)) return;
+  const adding = !state.draft.includes(id);
+  const snapshot = adding ? captureDraftMotion(trigger, id, index) : null;
   if (state.draft.includes(id)) {
     state.draft = state.draft.filter((dishId) => dishId !== id);
     lastAddedIds = [];
@@ -887,6 +934,7 @@ function addOrRemoveDish(id) {
   reconcileShoppingChecks();
   saveState(true);
   renderAll();
+  if (adding) animateDishToDraft(snapshot);
   document.querySelector(`[data-add="${id}"]`)?.focus({ preventScroll: true });
 }
 
@@ -1516,7 +1564,7 @@ function bindEvents() {
   });
   $("dishGrid").addEventListener("click", (event) => {
     const button = event.target.closest("[data-add]");
-    if (button) addOrRemoveDish(button.dataset.add);
+    if (button) addOrRemoveDish(button.dataset.add, button);
   });
   $("openShopping").addEventListener("click", openShoppingDialog);
   $("copyShopping").addEventListener("click", copyShoppingList);
@@ -1587,11 +1635,18 @@ function bindEvents() {
     if (luckyIds.length !== expectedCount || luckyRevealed.filter(Boolean).length !== expectedCount) return;
     const newDishes = luckyIds.filter((id) => !state.draft.includes(id));
     if (!newDishes.length) return;
+    const motions = newDishes.map((id) => {
+      const index = luckyIds.indexOf(id);
+      return captureDraftMotion(null, id, index);
+    });
     state.draft.push(...newDishes);
     lastAddedIds = newDishes;
     reconcileShoppingChecks();
     saveState(true);
     renderAll();
+    motions.forEach((snapshot, index) => {
+      window.setTimeout(() => animateDishToDraft(snapshot), index * 120);
+    });
     if (window.innerWidth <= 900) $("draftTitle").focus();
     else $("addLuckyButton").focus({ preventScroll: true });
     showToast(hotpotMode ? "火锅已夹进今晚菜单，食材也已汇入采购单。" : `${newDishes.length} 道新小菜已加入，已有的没有重复添加。`);

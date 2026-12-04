@@ -555,7 +555,7 @@ h1, h2, h3 { text-wrap: balance; }
 .shopping-entry-count { display: grid; place-items: center; min-width: 25px; height: 25px; padding: 0 6px; color: #fffdf7; background: #76928a; border-radius: 50%; font-family: Georgia, serif; font-size: 11px; }
 .receipt-item.is-new { animation: receipt-pin .65s cubic-bezier(.2,.9,.25,1.4); transform-origin: center; }
 @keyframes receipt-pin { 0% { opacity: 0; transform: translateY(-12px) rotate(-3deg); } 65% { opacity: 1; transform: translateY(2px) rotate(1deg); } 100% { opacity: 1; transform: none; } }
-.dish-flight { position: fixed; z-index: 500; margin: 0; object-fit: contain; pointer-events: none; filter: drop-shadow(0 7px 7px rgba(62,73,66,.2)); opacity: .92; transform: translate(0,0) rotate(-3deg); transition: transform .6s cubic-bezier(.3,.05,.45,1), opacity .6s ease; }
+.dish-flight { position: fixed; z-index: 500; margin: 0; object-fit: contain; pointer-events: none; filter: drop-shadow(0 7px 7px rgba(62,73,66,.2)); opacity: .92; background: #fffaf0; border: 3px solid #fffaf0; border-radius: 7px; transform: translate(0,0) rotate(-3deg); transition: transform .6s cubic-bezier(.3,.05,.45,1), opacity .6s ease; }
 .dish-flight.is-flying { opacity: .06; transform: translate(var(--flight-x),var(--flight-y)) rotate(9deg) scale(.3); }
 .ticket-count.has-bump { animation: count-bump .5s cubic-bezier(.2,.9,.25,1.5); }
 @keyframes count-bump { 40% { transform: rotate(9deg) scale(1.35); } 100% { transform: none; } }
@@ -596,7 +596,7 @@ h1, h2, h3 { text-wrap: balance; }
 .card-back .icon { width: 55px; height: 55px; stroke-width: 1.2; }
 .card-back small { font-family: Georgia,serif; font-size: 9px; letter-spacing: .2em; }
 .random-dish.is-dealing .card-back { display: flex; animation: cover-away .28s ease forwards; animation-delay: calc(var(--deal-delay) + 370ms); }
-.random-dish.is-dealing .card-front { opacity: 0; transform: translateY(20px) rotateY(-28deg); animation: deal-reveal .45s cubic-bezier(.2,.75,.3,1.2) forwards; animation-delay: calc(var(--deal-delay) + 380ms); }
+.random-dish.is-dealing .card-front { opacity: 0; transform: translateY(18px) rotateY(-58deg) rotate(-4deg); transform-origin: center; animation: deal-reveal .46s cubic-bezier(.2,.75,.3,1.08) forwards; animation-delay: calc(var(--deal-delay) + 380ms); }
 @keyframes deal-reveal { to { opacity: 1; transform: none; } }
 @keyframes cover-away { to { opacity: 0; transform: translateY(-20px) rotate(4deg); visibility: hidden; } }
 .random-dish.is-swapped .card-front { animation: swap-note .42s cubic-bezier(.2,.8,.35,1.2); }

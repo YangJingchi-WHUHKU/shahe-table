@@ -662,35 +662,62 @@
     renderCalendar();
   }
 
-  function animateDishToReceipt(trigger, id) {
-    if (reducedMotion.matches || !trigger || !trigger.isConnected) return;
-    const sourceImage = trigger.closest('.dish-card, .random-dish')?.querySelector('img');
-    const target = $('#header-draft-count');
-    if (!sourceImage || !target) return;
-    const source = sourceImage.getBoundingClientRect();
-    const destination = target.getBoundingClientRect();
-    const flight = sourceImage.cloneNode();
-    flight.alt = '';
-    flight.className = 'dish-flight';
-    flight.style.left = `${source.left}px`;
-    flight.style.top = `${source.top}px`;
-    flight.style.width = `${Math.min(source.width, 90)}px`;
-    flight.style.height = `${Math.min(source.height, 74)}px`;
-    flight.style.setProperty('--flight-x', `${destination.left + destination.width / 2 - source.left - 35}px`);
-    flight.style.setProperty('--flight-y', `${destination.top + destination.height / 2 - source.top - 30}px`);
+  const dishFlights = new Set();
+
+  function captureDishMotion(trigger, index = 0) {
+    const card = trigger?.closest('.dish-card, .random-dish') || $(`[data-random-index="${index}"]`);
+    const element = card?.querySelector('img, .dish-name-art');
+    const rect = element?.getBoundingClientRect();
+    if (!element || !rect || rect.width < 1 || rect.height < 1) return null;
+    return { element, rect };
+  }
+
+  function animateDishToReceipt(snapshot) {
+    if (reducedMotion.matches || !snapshot || document.hidden) return;
+    const id = snapshot.id;
+    if (!state.draft.includes(id)) return;
+    const target = $(`[data-receipt-dish="${CSS.escape(id)}"]`) || $('#header-draft-count');
+    const targetRect = target?.getBoundingClientRect();
+    if (!targetRect) return;
+    const { element, rect } = snapshot;
+    if (dishFlights.size >= 3) dishFlights.values().next().value.remove();
+    const flight = element.cloneNode(true);
+    flight.setAttribute('aria-hidden', 'true');
+    flight.classList.add('dish-flight');
+    const width = Math.min(rect.width, 104);
+    flight.style.left = `${rect.left}px`;
+    flight.style.top = `${rect.top}px`;
+    flight.style.width = `${width}px`;
+    const height = rect.height * width / rect.width;
+    flight.style.height = `${height}px`;
+    const x = Math.min(window.innerWidth - 24, Math.max(24, targetRect.left + targetRect.width / 2)) - rect.left - width / 2;
+    const y = Math.min(window.innerHeight - 36, Math.max(36, targetRect.top + targetRect.height / 2)) - rect.top - height / 2;
+    flight.style.setProperty('--flight-x', `${x - rect.left - width / 2}px`);
+    flight.style.setProperty('--flight-y', `${y - rect.top - width / 2}px`);
+    dishFlights.add(flight);
     document.body.append(flight);
     requestAnimationFrame(() => requestAnimationFrame(() => flight.classList.add('is-flying')));
-    flight.addEventListener('transitionend', () => flight.remove(), { once: true });
-    window.setTimeout(() => flight.remove(), 750);
-    target.classList.remove('has-bump');
-    requestAnimationFrame(() => target.classList.add('has-bump'));
-    window.setTimeout(() => target.classList.remove('has-bump'), 650);
+    const cleanup = () => {
+      if (!dishFlights.delete(flight)) return;
+      flight.remove();
+      target.classList.remove('has-bump');
+    };
+    flight.addEventListener('transitionend', cleanup, { once: true });
+    window.setTimeout(cleanup, 760);
+    window.setTimeout(() => {
+      if (dishFlights.has(flight)) target.classList.add('has-bump');
+    }, 470);
+  }
+
+  function captureRandomMotion(id) {
+    return { ...captureDishMotion(null, randomPicks.indexOf(id)), id };
   }
 
   function toggleDish(id, trigger) {
     if (!VALID_RECIPE_IDS.has(id)) return;
     const dish = getDish(id);
     const adding = !state.draft.includes(id);
+    const snapshot = adding ? { ...captureDishMotion(trigger), id } : null;
     state.draft = adding ? [...state.draft, id] : state.draft.filter(dishId => dishId !== id);
     if (adding) lastAddedDishId = id;
     syncShoppingScope(true);
@@ -699,7 +726,7 @@
     renderReceipt();
     if (!isDrawing) renderRandom();
     if (adding) {
-      animateDishToReceipt(trigger, id);
+      animateDishToReceipt(snapshot);
       showToast(`小八把「${dish.name}」别在小票上啦`);
     } else {
       showToast(`已从今晚小票拿走「${dish.name}」`);
@@ -717,13 +744,16 @@
       showToast(hotpotMode ? '这种火锅已经在小票里啦，不会重复添加' : '这两道小菜已经在小票里啦，不会重复添加');
       return;
     }
+    const motions = accepted.filter(id => !previous.has(id)).map(captureRandomMotion);
     lastAddedDishId = randomPicks[randomPicks.length - 1];
     syncShoppingScope(true);
     saveState();
     renderMenu();
     renderReceipt();
     renderRandom();
-    animateDishToReceipt(trigger, randomPicks[0]);
+    motions.forEach((snapshot, index) => {
+      window.setTimeout(() => animateDishToReceipt(snapshot), index * 110);
+    });
     showToast(`${hotpotMode ? '一种火锅' : '两道小菜'}已确认，新增：${newNames.join('、')}；已有项目没有重复计入`);
   }
 
