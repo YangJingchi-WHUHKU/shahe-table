@@ -4,7 +4,7 @@
   const root = typeof window !== 'undefined' ? window : globalThis;
   const PAIR_STORAGE_KEY = 'shahe-order-sync:pair:v1';
   const OUTBOX_STORAGE_KEY = 'shahe-order-sync:outbox:v1';
-  const DEFAULT_WORKER_URL = 'https://057fe4cc268a02.app.lhr.life';
+  const DEFAULT_WORKER_URL = 'https://fsepliodoukwjxqpolll.supabase.co/functions/v1/shahe-orders';
   const PLACEHOLDER_URL = '__ORDERS_WORKER_URL__';
   const SYNC_ENDPOINT_PATH = '../shared/sync-endpoint.json';
   const SYNC_ENDPOINT_INTERVAL = 30000;
