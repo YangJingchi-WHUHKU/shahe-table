@@ -1718,7 +1718,33 @@ function bindEvents() {
   });
 }
 
+function acceptCustomRecipe(recipe) {
+  const normalized = normaliseRecipe(recipe);
+  if (!normalized || CURRENT_BY_ID.has(normalized.id)) return;
+  CURRENT_DISHES.push(normalized);
+  if (DISHES !== CURRENT_DISHES) DISHES.push(normalized);
+  CURRENT_BY_ID.set(normalized.id, normalized);
+  MENU_SEARCH_INDEX.set(normalized.id, normalizeSearchText([normalized.name, normalized.category, normalized.description, "自己加的菜", ...normalized.ingredients.map(item => item.name)].join(" ")));
+  if (!MENU_FILTERS.some(filter => filter.id === "custom")) MENU_FILTERS.push({ id: "custom", label: "自己加的菜", kind: null, tags: ["custom"], categories: [], nonSoup: false });
+  renderFilterButtons();
+}
+
 function init() {
+  window.CustomDishes?.load().forEach(acceptCustomRecipe);
+  window.CustomDishes?.connect("journal", ({ duplicate, recipe }, addToDraft) => {
+    acceptCustomRecipe(recipe);
+    activeCategory = duplicate ? (recipe.kind === "hotpot" ? "hotpot" : "all") : "custom";
+    searchQuery = recipe.name;
+    $("menuSearch").value = recipe.name;
+    menuPage = 1;
+    renderFilterButtons();
+    if (addToDraft && !state.draft.includes(recipe.id)) addOrRemoveDish(recipe.id, document.querySelector(`[data-add="${recipe.id}"]`));
+    else {
+      renderMenu();
+      showToast(duplicate ? "这道菜已经在菜谱里了，已帮你找到。" : "已存进自己的菜谱，点“想吃”即可加入。");
+    }
+    document.querySelector(`[data-dish="${recipe.id}"]`)?.scrollIntoView({ behavior: motionPreference.matches ? "auto" : "smooth", block: "center" });
+  });
   const now = new Date();
   const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
   $("todayStamp").textContent = `${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")} / ${weekdays[now.getDay()]}`;

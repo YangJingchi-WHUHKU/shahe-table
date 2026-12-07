@@ -9,8 +9,10 @@
   <link rel="icon" href="assets/hachi-official.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="../shared/order-sync.css">
+  <link rel="stylesheet" href="../shared/custom-dishes.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="../shared/menu-data.js" defer></script>
+  <script src="../shared/custom-dishes.js" defer></script>
   <script src="../shared/order-client.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -146,6 +148,7 @@
             <p class="catalog-result-summary" id="menu-result-summary" aria-live="polite"></p>
           </div>
           <div class="filter-row" id="category-bar" role="group" aria-label="按餐品种类和标签筛选"></div>
+          <div class="custom-dish-launch-row"><button class="custom-dish-launch" data-custom-dish-open type="button">自己加一道菜</button><p class="custom-dish-launch-note">没有合适的，就自己写。</p></div>
         </div>
 
         <div id="random-results" class="random-results" hidden aria-live="polite"></div>

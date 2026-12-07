@@ -34,6 +34,20 @@
   const HOTPOTS = SHARED_RECIPES.filter(recipe => recipe.kind === 'hotpot');
   const RECIPES = [...SHARED_RECIPES, ...LEGACY_RECIPES];
   const RECIPE_BY_ID = new Map(RECIPES.map(recipe => [recipe.id, recipe]));
+
+  function acceptCustomRecipe(recipe) {
+    if (RECIPE_BY_ID.has(recipe.id)) return;
+    const dish = {
+      ...recipe,
+      seal: recipe.categoryName,
+      ingredients: recipe.ingredients.map(ingredient => food(ingredient.name, ingredient.amount, ingredient.amount === null ? '' : ingredient.unit, ingredient.group))
+    };
+    SHARED_RECIPES.push(dish);
+    DISHES.push(dish);
+    RECIPES.push(dish);
+    RECIPE_BY_ID.set(dish.id, dish);
+    VALID_RECIPE_IDS.add(dish.id);
+  }
   const CURRENT_PHOTO_ALTS = {
     sukiyaki: '寿喜锅用餐场景：火锅、蔬菜、菌菇和肉片的参考实拍',
     'coconut-chicken': '椰子鸡火锅用餐场景：火锅与新鲜蔬菜的参考实拍',
@@ -1658,6 +1672,21 @@
   }
 
   function init() {
+    window.CustomDishes?.load().forEach(acceptCustomRecipe);
+    if (!CATALOG_FILTERS.some(filter => filter.id === 'custom')) CATALOG_FILTERS.push({ id: 'custom', label: '自己加的菜', kind: null, tags: ['custom'] });
+    window.CustomDishes?.connect('cream', ({ duplicate, recipe }, addToDraft) => {
+      acceptCustomRecipe(recipe);
+      currentCategory = duplicate ? (recipe.kind === 'hotpot' ? 'hotpot' : 'all') : 'custom';
+      currentSearch = recipe.name;
+      currentMenuPage = 1;
+      showAllRecipes = false;
+      if (addToDraft && !state.draft.includes(recipe.id)) toggleDish(recipe.id, document.querySelector(`[data-add-dish="${recipe.id}"]`));
+      else {
+        renderMenu();
+        showToast(duplicate ? '这道菜已经在菜谱里了，已帮你找到。' : '已存进自己的菜谱，点“想吃”即可加入。');
+      }
+      document.querySelector(`[data-dish-card="${recipe.id}"]`)?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+    });
     syncShoppingScope();
     bindEvents();
     renderAll();
