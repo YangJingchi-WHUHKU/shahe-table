@@ -21,12 +21,13 @@
   let memoryOutbox = {};
 
   class CloudError extends Error {
-    constructor(message, code = 'REQUEST_FAILED', status = 0, clientId = '') {
+    constructor(message, code = 'REQUEST_FAILED', status = 0, clientId = '', authEvidence = null) {
       super(message);
       this.name = 'ShaheOrderError';
       this.code = code;
       this.status = status;
       this.clientId = clientId;
+      this.authEvidence = authEvidence;
     }
   }
 
@@ -674,7 +675,12 @@
           throw new CloudError('云订单返回了无法读取的内容，未视为成功。', 'BAD_RESPONSE', response.status || 0);
         }
         if (!response.ok || payload?.ok !== true) {
-          throw new CloudError(`云订单请求未成功（HTTP ${response.status || '未知'}）。`, payload?.code || 'REQUEST_FAILED', response.status || 0);
+          const authEvidence = {
+            present: response.headers.get('X-Shahe-Auth-Present'),
+            length: response.headers.get('X-Shahe-Auth-Length'),
+            fingerprint: response.headers.get('X-Shahe-Auth-Fingerprint')
+          };
+          throw new CloudError(`云订单请求未成功（HTTP ${response.status || '未知'}）。`, payload?.code || 'REQUEST_FAILED', response.status || 0, '', authEvidence);
         }
         return payload;
       } catch (error) {

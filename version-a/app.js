@@ -1034,7 +1034,12 @@
 
   function cloudErrorText(error) {
     const status = Number(error?.status || error?.statusCode);
-    if (status === 401 || status === 403) return '邀请密钥未通过验证，请使用最新邀请链接重新配对。';
+    if (status === 401 || status === 403) {
+      const evidence = error?.authEvidence;
+      if (evidence?.present === 'true') return `邀请密钥未通过验证，请使用最新邀请链接重新配对。诊断：长度 ${evidence.length}，指纹 ${evidence.fingerprint || '不可用'}。`;
+      if (evidence?.present === 'false') return '订单接口没有收到配对密钥。请把这张截图发给我，不要重填菜单。';
+      return '邀请密钥未通过验证，请使用最新邀请链接重新配对。若仍然失败，请把这张截图发给我，接口未返回配对诊断。';
+    }
     if (status === 404) return '订单服务或这张订单不存在，请核对部署地址。';
     const message = String(error?.message || error || '').trim();
     if (!message || /failed to fetch|networkerror|load failed/i.test(message)) return '网络或订单服务暂时不可用。';
